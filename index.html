@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가인지캠퍼스 팀플레이 | 기업 워크숍과 사내 대회 프로그램 (시안)</title>
+<meta name="claude:search" content="기업 워크숍, 사내 대회, 연말 행사에 쓰는 팀 프로그램 소개 사이트 시안입니다. 골든벨, 게임쇼, 시상식 같은 진행 프로그램을 고르고, 초성 퀴즈, OX 서바이벌, 돌림판 추첨 같은 레크리에이션을 화면에서 바로 실행하며 팀 점수판으로 점수를 매깁니다. 진한 파랑과 라임색의 기업 브랜드 화면입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --navy:#091b4c; --deepblue:#000f9f; --blue:#005cff; --sky:#afe3ff; --lime:#c5ff42; --mint:#00f793;
+  --g900:#222222; --g700:#414b67; --g400:#a4b1d4; --g200:#e3e8f5; --g100:#f2f6ff; --white:#fff;
+  --r:4px; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--g900);font-size:17px;line-height:1.6;background:var(--white);letter-spacing:-0.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* 시안 표시 띠 */
+.draft{background:var(--lime);color:var(--deepblue);font-size:14px;font-weight:700;text-align:center;padding:6px 12px}
+
+/* 머리 */
+header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--g200)}
+.nav{display:flex;align-items:center;gap:32px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--deepblue);font-size:18px}
+.logo img{height:22px}
+.logo span{border-left:1px solid var(--g200);padding-left:10px}
+.nav ul{display:flex;gap:24px;list-style:none;font-weight:600;color:var(--g700);font-size:16px}
+.nav ul a:hover{color:var(--blue)}
+.nav .cta{margin-left:auto;background:var(--deepblue);color:var(--white);padding:10px 18px;border-radius:var(--r);font-weight:700;font-size:15px}
+.nav .cta:hover{background:var(--blue)}
+
+/* 첫 화면 */
+.hero{background:var(--deepblue);color:var(--white);position:relative;overflow:hidden}
+.hero .wrap{padding-top:72px;padding-bottom:80px;position:relative;z-index:1}
+.hero .eyebrow{color:var(--mint);font-weight:700;font-size:16px;margin-bottom:14px}
+.hero h1{font-size:48px;line-height:1.25;font-weight:800;letter-spacing:-0.03em;color:var(--lime);max-width:760px}
+.hero p{font-size:19px;color:var(--white);margin-top:18px;max-width:600px}
+.hero .facts{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}
+.hero .facts div{border-top:1px solid rgba(255,255,255,.25);padding-top:12px;min-width:150px}
+.hero .facts b{display:block;font-size:26px;font-weight:800}
+.hero .facts small{font-size:14px;color:var(--g400)}
+.hero .slash{position:absolute;right:-120px;top:0;bottom:0;width:520px;background:var(--blue);transform:skewX(-57.7deg);transform-origin:top}
+.hero .slash2{position:absolute;right:-300px;top:0;bottom:0;width:260px;background:var(--navy);transform:skewX(-57.7deg);transform-origin:top}
+
+/* 상황별 고르기 */
+.occasions{padding:56px 0 8px}
+.sec-label{color:var(--blue);font-weight:700;font-size:15px}
+.sec-title{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-0.03em;margin:4px 0 20px}
+.occ-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.occ{border:1px solid var(--g200);border-radius:var(--r);padding:18px;text-align:left;transition:.15s}
+.occ:hover,.occ.on{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.occ b{display:block;font-size:18px;font-weight:800}
+.occ small{font-size:14px;color:var(--g700)}
+.occ:hover small,.occ.on small{color:var(--g400)}
+
+/* 필터 */
+.filters{position:sticky;top:68px;z-index:10;background:var(--white);padding:16px 0;border-bottom:1px solid var(--g200);margin-top:32px}
+.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.frow select,.frow input{font:inherit;font-size:15px;border:1px solid var(--g200);border-radius:var(--r);padding:9px 12px;background:var(--white);color:var(--g900)}
+.frow input{flex:1;min-width:200px}
+.frow .reset{font-size:15px;color:var(--g700);text-decoration:underline}
+.count{font-size:15px;color:var(--g700);margin:20px 0 12px}
+.count b{color:var(--navy)}
+
+/* 카드 */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:64px}
+.card{border:1px solid var(--g200);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.15s;background:var(--white)}
+.card:hover{transform:translateY(-3px);border-color:var(--g400)}
+.thumb{height:150px;position:relative;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.thumb .big{font-size:26px;font-weight:800;line-height:1.2;letter-spacing:-0.03em;position:relative;z-index:1;max-width:80%}
+.cut{position:absolute;right:-40px;top:0;bottom:0;width:90px;transform:skewX(-57.7deg);transform-origin:top}
+.badges{display:flex;gap:6px;position:relative;z-index:1}
+.badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:2px;background:var(--white);color:var(--navy)}
+.t-navy{background:var(--navy);color:var(--mint)} .t-navy .cut{background:var(--deepblue)}
+.t-deep{background:var(--deepblue);color:var(--lime)} .t-deep .cut{background:var(--blue)}
+.t-blue{background:var(--blue);color:var(--white)} .t-blue .cut{background:var(--navy)}
+.t-sky{background:var(--sky);color:var(--deepblue)} .t-sky .cut{background:var(--white)}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font-weight:800;color:var(--deepblue);font-size:16px}
+.price small{font-weight:500;color:var(--g700);font-size:14px}
+.card h3{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-0.03em}
+.card p{font-size:15px;color:var(--g700);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{margin-top:auto;padding-top:10px;border-top:1px solid var(--g200);display:flex;gap:14px;font-size:14px;color:var(--g700)}
+.tag-custom{font-size:12px;font-weight:700;color:var(--deepblue);background:var(--lime);padding:2px 6px;border-radius:2px;align-self:flex-start}
+.empty{grid-column:1/-1;text-align:center;color:var(--g700);padding:48px 0}
+
+/* 레크리에이션 */
+.rec{padding:64px 0 56px;border-top:1px solid var(--g200)}
+.rec-lead{color:var(--g700);margin:-8px 0 20px;max-width:760px}
+.pass{display:flex;align-items:center;gap:28px;flex-wrap:wrap;background:var(--deepblue);color:var(--white);border-radius:var(--r);padding:22px 26px;margin-bottom:24px}
+.pass .pp{font-size:36px;font-weight:800;color:var(--lime);letter-spacing:-0.03em;line-height:1.1}
+.pass .pp small{display:block;font-size:15px;color:var(--white);font-weight:600;margin-top:4px}
+.pass ul{list-style:none;flex:1;min-width:240px;font-size:16px}
+.pass li::before{content:"✓ ";color:var(--mint);font-weight:800}
+.pass .free{background:var(--lime);color:var(--deepblue);font-weight:800;font-size:14px;padding:8px 12px;border-radius:var(--r)}
+.rec-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.rec-tabs button{border:1px solid var(--g200);border-radius:var(--r);padding:8px 14px;font-size:15px;font-weight:600;color:var(--g700)}
+.rec-tabs button.on{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.rec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ri{border:1px solid var(--g200);border-radius:var(--r);padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.15s;background:var(--white)}
+.ri:hover{border-color:var(--g400);transform:translateY(-2px)}
+.ri .kind{font-size:12px;font-weight:700;color:var(--blue)}
+.ri b{font-size:18px;color:var(--navy);letter-spacing:-0.03em}
+.ri p{font-size:14px;color:var(--g700)}
+.ri .m{margin-top:auto;font-size:13px;color:var(--g700);padding-top:6px;border-top:1px solid var(--g200)}
+.ri .run{margin-top:6px;background:var(--navy);color:var(--white);font-weight:700;font-size:14px;padding:9px;border-radius:var(--r);text-align:center}
+.ri:hover .run{background:var(--blue)}
+
+/* 게임 진행 화면 */
+.game{position:fixed;inset:0;background:var(--navy);color:var(--white);z-index:100;display:none;flex-direction:column}
+.game.on{display:flex}
+.g-top{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.g-top b{font-size:22px;color:var(--lime);flex:1}
+.g-top button{border:1px solid rgba(255,255,255,.3);border-radius:var(--r);padding:8px 14px;font-weight:700}
+.g-body{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.g-rule{font-size:17px;color:var(--g400);max-width:780px}
+.g-turn{font-size:20px}
+.g-turn b{color:var(--mint)}
+.g-timer{font-size:64px;font-weight:800;color:var(--sky);font-variant-numeric:tabular-nums;line-height:1}
+.g-timer.end{color:var(--lime)}
+.g-word{font-size:clamp(40px,8vw,104px);font-weight:800;letter-spacing:-0.03em;line-height:1.15;max-width:90vw}
+.g-sub{font-size:22px;color:var(--sky)}
+.g-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.g-btns button{border:1px solid rgba(255,255,255,.35);border-radius:var(--r);padding:12px 20px;font-weight:700;font-size:17px}
+.g-btns button:disabled{opacity:.35;cursor:not-allowed}
+.g-btns .g-main{background:var(--lime);color:var(--deepblue);border-color:var(--lime)}
+.g-score{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;padding:12px 24px;background:var(--deepblue)}
+.sc{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:var(--r);padding:6px 10px}
+.sc span{font-weight:700;cursor:pointer}
+.sc-name{width:7em;font:inherit;font-size:16px;font-weight:700;padding:2px 6px;border:0;border-radius:var(--r)}
+.sc b{font-size:22px;color:var(--lime);min-width:28px;text-align:center}
+.sc button{border:1px solid rgba(255,255,255,.3);border-radius:2px;padding:2px 8px;font-size:14px}
+.sc-ctl{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--g400);margin-left:8px}
+.sc-ctl select{font:inherit;font-size:14px;padding:4px;border-radius:2px}
+.sc-ctl button{border:1px solid rgba(255,255,255,.3);border-radius:2px;padding:4px 8px;color:var(--white)}
+.react{width:min(640px,90vw);height:240px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;cursor:pointer;user-select:none;background:var(--g700)}
+.react.go{background:var(--lime);color:var(--deepblue)}
+.grid16{display:grid;grid-template-columns:repeat(4,84px);gap:8px}
+.grid16 button{height:84px;background:var(--white);color:var(--navy);font-size:30px;font-weight:800;border-radius:var(--r)}
+.grid16 button.done{background:var(--g700);color:var(--g400)}
+.grid9{display:grid;grid-template-columns:repeat(3,100px);gap:10px}
+.grid9 button{height:100px;background:var(--g700);border-radius:var(--r)}
+.grid9 button.flash{background:var(--lime)}
+.tapbtn{width:300px;height:190px;border-radius:12px;background:var(--lime);color:var(--deepblue);font-size:44px;font-weight:800;user-select:none}
+.tapbtn:active{transform:scale(.97)}
+.rlist{display:flex;flex-direction:column;gap:6px;min-width:min(360px,90vw)}
+.rlist div{display:flex;justify-content:space-between;background:rgba(255,255,255,.08);padding:8px 14px;border-radius:var(--r);font-size:18px}
+.rlist b{color:var(--lime)}
+.g-names{width:min(420px,90vw);height:110px;font:inherit;font-size:15px;border-radius:var(--r);padding:10px;border:none}
+canvas.wheel{max-width:80vw;height:auto}
+.track{width:min(900px,92vw);display:flex;flex-direction:column;gap:6px}
+.lane{position:relative;height:40px;background:rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden}
+.lane::after{content:"";position:absolute;right:40px;top:0;bottom:0;border-right:2px dashed var(--lime)}
+.runner{position:absolute;left:0;top:4px;height:32px;padding:0 10px;background:var(--sky);color:var(--deepblue);font-weight:800;border-radius:2px;display:flex;align-items:center;white-space:nowrap}
+.runner.win{background:var(--lime)}
+.podium{display:flex;flex-direction:column;gap:8px;min-width:min(520px,90vw)}
+.podium div{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:rgba(255,255,255,.08);border-radius:var(--r);font-size:22px}
+.podium .first{background:var(--lime);color:var(--deepblue);font-size:32px;font-weight:800}
+
+/* 진행 흐름 */
+.how{background:var(--g100);padding:64px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--white);border:1px solid var(--g200);border-radius:var(--r);padding:22px}
+.step .n{font-size:36px;font-weight:800;color:var(--blue);line-height:1}
+.step b{display:block;font-size:19px;margin:10px 0 4px;color:var(--navy)}
+.step p{font-size:15px;color:var(--g700)}
+
+/* FAQ */
+.faq{padding:64px 0}
+.faq details{border-bottom:1px solid var(--g200);padding:18px 0}
+.faq summary{font-weight:700;font-size:18px;cursor:pointer;color:var(--navy)}
+.faq details p{margin-top:10px;color:var(--g700)}
+
+footer{background:var(--navy);color:var(--g400);padding:40px 0;font-size:14px}
+footer b{color:var(--white)}
+
+/* 상세 */
+#detail{display:none}
+body.show-detail #list{display:none}
+body.show-detail #detail{display:block}
+.crumb{padding:20px 0;font-size:14px;color:var(--g700)}
+.crumb a{text-decoration:underline}
+.dgrid{display:grid;grid-template-columns:1fr 380px;gap:48px;padding-bottom:72px;align-items:start}
+.dhero{height:280px;border-radius:var(--r);position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
+.dhero .cut{width:200px;right:-60px}
+.dhero .big{font-size:44px;font-weight:800;letter-spacing:-0.03em;position:relative;z-index:1;line-height:1.2}
+.dhero .tagline{position:relative;z-index:1;font-size:19px;font-weight:600;margin-top:6px}
+.dfacts{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:12px;border-top:1px solid var(--g200);border-bottom:1px solid var(--g200);margin:24px 0}
+.dfacts div{padding:16px 0}
+.dfacts small{display:block;font-size:14px;color:var(--g700)}
+.dfacts b{font-size:19px;color:var(--navy)}
+.dsec{margin-top:40px}
+.dsec h2{font-size:24px;font-weight:800;color:var(--navy);margin-bottom:14px;letter-spacing:-0.03em}
+.dsec p.lead{font-size:18px}
+.timeline{display:flex;flex-direction:column;gap:8px}
+.tl{display:flex;align-items:stretch;gap:12px}
+.tl .min{width:64px;font-weight:800;color:var(--blue);font-size:15px;padding-top:12px}
+.tl .bar{flex:1;background:var(--g100);border:1px solid var(--g200);border-radius:var(--r);padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+.tl .bar b{color:var(--navy)}
+.tl .bar span{font-size:15px;color:var(--g700)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.list{list-style:none}
+.list li{padding:10px 0;border-bottom:1px solid var(--g200);font-size:16px}
+.list li b{color:var(--navy)}
+.versions{display:flex;gap:10px;flex-wrap:wrap}
+.versions span{background:var(--g100);border:1px solid var(--g200);padding:8px 12px;border-radius:var(--r);font-size:15px}
+.review-slot{border:1px dashed var(--g400);border-radius:var(--r);padding:24px;color:var(--g700);font-size:15px;text-align:center}
+
+/* 문의 패널 */
+.panel{position:sticky;top:92px;border:1px solid var(--g200);border-radius:var(--r);padding:24px;background:var(--white)}
+.panel .pp{font-size:26px;font-weight:800;color:var(--deepblue)}
+.panel .pp small{font-size:15px;color:var(--g700);font-weight:500}
+.panel .note{font-size:14px;color:var(--g700);margin-bottom:16px}
+.panel label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:14px 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg.three{grid-template-columns:1fr 1fr 1fr}
+.seg button{border:1px solid var(--g200);border-radius:var(--r);padding:9px 6px;font-size:14px;font-weight:600;color:var(--g700)}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.panel input{width:100%;font:inherit;font-size:15px;border:1px solid var(--g200);border-radius:var(--r);padding:9px 12px}
+.est{margin-top:18px;padding:14px;background:var(--g100);border-radius:var(--r);font-size:15px;display:flex;justify-content:space-between}
+.est b{color:var(--navy);font-size:18px}
+.panel .go{width:100%;margin-top:14px;background:var(--deepblue);color:var(--white);padding:14px;border-radius:var(--r);font-weight:800;font-size:17px}
+.panel .go:hover{background:var(--blue)}
+.panel .sub{font-size:13px;color:var(--g700);margin-top:8px;text-align:center}
+
+/* 알림 */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--white);padding:16px 22px;border-radius:var(--r);font-size:16px;opacity:0;transition:.25s;z-index:50;max-width:92vw}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast b{color:var(--lime)}
+
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .occ-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .dgrid{grid-template-columns:1fr}
+  .panel{position:static}
+  .nav ul{display:none}
+  .rec-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:34px}
+  .hero .slash,.hero .slash2{display:none}
+  .dfacts{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .dhero .big{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="draft">시안입니다. 가격, 인원, 프로그램은 예시이고 실제 상품이 정해지면 바꿉니다.</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" onclick="goList();return false"><img src="logo-campus.svg" alt="가인지캠퍼스"><span>팀플레이</span></a>
+    <ul>
+      <li><a href="#programs" onclick="goList()">전체 프로그램</a></li>
+      <li><a href="#occasions" onclick="goList()">행사별로 고르기</a></li>
+      <li><a href="#recreation" onclick="goList()">레크리에이션</a></li>
+      <li><a href="#how" onclick="goList()">진행 방식</a></li>
+      <li><a href="#faq" onclick="goList()">자주 묻는 질문</a></li>
+    </ul>
+    <a href="#programs" class="cta" onclick="goList()">프로그램 고르기</a>
+  </div>
+</header>
+
+<main id="list">
+  <section class="hero">
+    <div class="slash2"></div><div class="slash"></div>
+    <div class="wrap">
+      <div class="eyebrow">기업 워크숍 · 사내 대회 · 연말 행사</div>
+      <h1>워크숍 한 시간을 팀이 오래 기억하는 시간으로 만듭니다</h1>
+      <p>진행자, 문제, 도구, 시상까지 가인지캠퍼스가 준비합니다. 담당자는 날짜와 인원만 정하면 됩니다.</p>
+      <div class="facts">
+        <div><b id="fact-count">8개</b><small>바로 고를 수 있는 프로그램</small></div>
+        <div><b>8–300명</b><small>한 번에 진행하는 인원</small></div>
+        <div><b>대면 · 온라인</b><small>하이브리드도 진행합니다</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="occasions wrap" id="occasions">
+    <div class="sec-label">행사별로 고르기</div>
+    <h2 class="sec-title">어떤 자리에 쓰실 겁니까?</h2>
+    <div class="occ-grid" id="occ-grid"></div>
+  </section>
+
+  <div class="prog-block">
+  <div class="filters" id="programs">
+    <div class="wrap frow">
+      <input id="q" type="search" placeholder="프로그램 이름이나 키워드로 찾기">
+      <select id="f-size"><option value="">인원</option><option value="10">10명 이하</option><option value="30">11–30명</option><option value="100">31–100명</option><option value="300">101명 이상</option></select>
+      <select id="f-budget"><option value="">1인 예산</option><option value="20000">2만원 이하</option><option value="35000">3만 5천원 이하</option><option value="999999">상관없음</option></select>
+      <select id="f-mode"><option value="">진행 방식</option><option>대면</option><option>온라인</option><option>하이브리드</option></select>
+      <select id="f-time"><option value="">진행 시간</option><option value="60">1시간 이하</option><option value="120">2시간 이하</option><option value="999">반나절 이상</option></select>
+      <button class="reset" onclick="resetFilters()">조건 지우기</button>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  </div>
+
+  <section class="rec" id="recreation">
+    <div class="wrap">
+      <div class="sec-label">바로 실행하는 레크리에이션</div>
+      <h2 class="sec-title">이용권 하나로 레크리에이션 16종을 모두 씁니다</h2>
+      <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
+      <div class="pass">
+        <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
+        <ul><li>레크리에이션 16종 전부</li><li>팀 점수판과 종합 시상식</li><li>인원 제한 없이 큰 화면 하나로 진행</li></ul>
+        <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
+      </div>
+      <div class="rec-tabs" id="rec-tabs"></div>
+      <div class="rec-grid" id="rec-grid"></div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="sec-label">진행 방식</div>
+      <h2 class="sec-title">문의부터 시상까지 네 단계로 끝납니다</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><b>프로그램 고르기</b><p>행사 목적과 인원에 맞는 프로그램을 고르고 문의를 남깁니다.</p></div>
+        <div class="step"><div class="n">02</div><b>사전 미팅 30분</b><p>담당 매니저가 회사의 목적, 참가자, 장소를 확인하고 맞춤 문제를 정합니다.</p></div>
+        <div class="step"><div class="n">03</div><b>당일 진행</b><p>전문 진행자가 도구와 문제, 음악, 점수판을 가져와 처음부터 끝까지 진행합니다.</p></div>
+        <div class="step"><div class="n">04</div><b>시상과 결과 공유</b><p>단체 사진, 팀별 결과, 참가자 소감을 정리해 다음 날 보내드립니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq wrap" id="faq">
+    <div class="sec-label">자주 묻는 질문</div>
+    <h2 class="sec-title">담당자가 가장 많이 묻는 다섯 가지</h2>
+    <details><summary>회사 내용으로 문제를 바꿀 수 있습니까?</summary><p>"맞춤" 표시가 있는 프로그램은 회사의 역사, 제품, 핵심가치로 문제를 새로 만듭니다. 사전 미팅에서 자료를 받고 행사 1주 전에 문제를 미리 보여 드립니다.</p></details>
+    <details><summary>장소는 어디에서 진행합니까?</summary><p>회사 강당, 회의실, 연수원, 외부 행사장 어디서든 진행합니다. 온라인은 줌과 팀즈를 지원합니다.</p></details>
+    <details><summary>몇 주 전에 문의해야 합니까?</summary><p>일반 프로그램은 2주 전, 맞춤 프로그램은 4주 전까지 문의를 남기시면 여유 있게 준비합니다.</p></details>
+    <details><summary>상품과 시상은 누가 준비합니까?</summary><p>기본 시상(트로피와 상장)은 저희가 준비합니다. 상품은 회사가 정하시거나, 예산을 알려 주시면 함께 고릅니다.</p></details>
+    <details><summary>교육 프로그램과 묶을 수 있습니까?</summary><p>가인지캠퍼스의 리더십, 조직문화 교육과 묶어 하루 워크숍으로 짤 수 있습니다. 문의에 함께 적어 주십시오.</p></details>
+  </section>
+</main>
+
+<main id="detail">
+  <div class="wrap">
+    <div class="crumb"><a href="#" onclick="goList();return false">전체 프로그램</a> &nbsp;/&nbsp; <span id="d-crumb"></span></div>
+    <div class="dgrid">
+      <div>
+        <div class="dhero" id="d-hero"><div class="cut"></div><div class="big" id="d-title"></div><div class="tagline" id="d-tagline"></div></div>
+        <div class="dfacts">
+          <div><small>진행 방식</small><b id="d-mode"></b></div>
+          <div><small>인원</small><b id="d-size"></b></div>
+          <div><small>진행 시간</small><b id="d-time"></b></div>
+          <div><small>어울리는 자리</small><b id="d-occ"></b></div>
+        </div>
+        <p class="lead" id="d-desc"></p>
+
+        <div class="dsec"><h2>이렇게 진행합니다</h2><div class="timeline" id="d-timeline"></div></div>
+
+        <div class="dsec two">
+          <div><h2>포함된 것</h2><ul class="list" id="d-incl"></ul></div>
+          <div><h2>회사가 준비할 것</h2><ul class="list" id="d-need"></ul></div>
+        </div>
+
+        <div class="dsec" id="d-ver-sec"><h2>행사에 맞춘 판</h2><div class="versions" id="d-ver"></div></div>
+
+        <div class="dsec"><h2>참가한 회사의 말</h2><div class="review-slot">실제 진행 뒤 받은 후기와 회사 이름이 들어갈 자리입니다. 시안에는 지어낸 후기를 넣지 않았습니다.</div></div>
+      </div>
+
+      <aside class="panel">
+        <div class="pp" id="d-price"></div>
+        <div class="note" id="d-pnote"></div>
+        <label>진행 방식</label>
+        <div class="seg three" id="p-mode"></div>
+        <label>팀 나누기</label>
+        <div class="seg" id="p-team"><button class="on">당일 무작위</button><button>미리 명단</button></div>
+        <label>참가 인원</label>
+        <input id="p-size" type="number" min="1" value="40">
+        <label>희망 날짜</label>
+        <input id="p-date" type="date">
+        <div class="est"><span>예상 금액 (예시)</span><b id="p-est"></b></div>
+        <button class="go" onclick="submitInquiry()">견적과 가능 날짜 받기</button>
+        <div class="sub">문의를 남기면 담당 매니저가 하루 안에 연락드립니다.</div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><b>가인지캠퍼스 팀플레이</b> (가칭) &nbsp;·&nbsp; 기업 워크숍과 사내 대회 프로그램 &nbsp;·&nbsp; 시안 v1</div>
+</footer>
+<div class="toast" id="toast"></div>
+<div class="game" id="game">
+  <div class="g-top"><b id="g-title"></b><button onclick="openGame('award-show')">종합 시상식</button><button onclick="closeGame()">닫기</button></div>
+  <div class="g-body" id="g-body"></div>
+  <div class="g-score" id="g-score"></div>
+</div>
+
+<script>
+const OCCASIONS = [
+  {id:"workshop", name:"팀 워크숍", desc:"부서 단합, 분기 워크숍"},
+  {id:"contest",  name:"사내 대회", desc:"전사가 겨루는 대회"},
+  {id:"yearend",  name:"연말 행사", desc:"송년회, 시상식"},
+  {id:"onboard",  name:"신입 온보딩", desc:"입사 동기, 새 팀"},
+  {id:"leader",   name:"리더 모임", desc:"팀장 워크숍, 전략 회의"}
+];
+const P = [
+  {id:"golden-bell", name:"우리 회사 골든벨", tagline:"회사를 가장 잘 아는 사람은 누구입니까", theme:"t-deep", custom:true,
+   desc:"회사의 역사, 제품, 고객, 핵심가치로 문제를 만들어 마지막 한 사람이 남을 때까지 겨루는 퀴즈 대회입니다. 정답을 맞힐수록 회사 이야기를 다시 듣게 되어 신입과 경력이 함께 웃습니다.",
+   modes:["대면","온라인","하이브리드"], min:20, max:300, mins:60, price:25000, occ:["contest","yearend","onboard"],
+   flow:[[10,"오프닝","규칙 설명과 스마트폰 접속"],[35,"본선 30문제","OX, 객관식, 주관식 차례로 탈락"],[10,"패자부활전","탈락자 전원이 다시 도전"],[5,"골든벨 문제와 시상","최후의 1인과 우수 팀 시상"]],
+   incl:["전문 진행자 1명","회사 맞춤 문제 40개","실시간 응답 시스템","트로피와 상장","단체 사진"], need:["빔프로젝터와 마이크","참가자 스마트폰","회사 소개 자료(문제 제작용)"],
+   versions:["창립기념일 판","신입 입문 판","연말 결산 판"]},
+  {id:"bingo", name:"동료 찾기 빙고", tagline:"빙고 한 줄마다 동료 한 명을 압니다", theme:"t-sky", custom:false,
+   desc:"\"고향이 바다 근처인 사람\", \"입사 전 다른 업종에 있던 사람\" 같은 칸을 채우려고 동료를 찾아다니는 빙고입니다. 처음 만난 사이에서 30분 만에 이름과 이야기를 주고받게 됩니다.",
+   modes:["대면","온라인"], min:10, max:150, mins:40, price:15000, occ:["onboard","workshop"],
+   flow:[[5,"규칙 설명","빙고판 나눠 주기"],[25,"동료 찾기","칸마다 서명 받기"],[10,"빙고 발표","먼저 세 줄 완성한 사람 시상"]],
+   incl:["진행자 1명","인쇄 빙고판 또는 온라인 빙고","소형 상품"], need:["자유롭게 움직일 공간"],
+   versions:["신입 입문 판","부서 통합 판"]},
+  {id:"game-show", name:"연말 결산 게임쇼", tagline:"올해 우리 회사 이야기로 게임쇼를 엽니다", theme:"t-blue", custom:true,
+   desc:"올해 사내 사진, 사건, 숫자로 만든 문제를 가족오락관처럼 버저를 눌러 맞히는 게임쇼입니다. 한 해를 웃으며 돌아보고 시상으로 마무리합니다.",
+   modes:["대면","온라인","하이브리드"], min:20, max:300, mins:60, price:26000, occ:["yearend","contest"],
+   flow:[[5,"오프닝","팀 소개와 버저 테스트"],[20,"사진으로 맞히기","올해 사내 사진 속 장면 맞히기"],[20,"숫자로 맞히기","올해 회사 숫자 어림잡기"],[15,"최종 라운드와 시상","역전 가능한 두 배 점수 문제"]],
+   incl:["진행자 1명","회사 맞춤 문제","디지털 버저","트로피와 단체 사진"], need:["올해 사내 사진 30장","화면과 음향"],
+   versions:["송년회 판","상반기 결산 판"]},
+  {id:"awards", name:"동료 칭찬 시상식", tagline:"올해의 고마운 동료를 동료가 뽑습니다", theme:"t-navy", custom:true,
+   desc:"행사 2주 전부터 동료 추천을 받아 \"올해의 해결사\", \"말없이 버팀목\" 같은 부문을 만들고, 당일 사연과 함께 시상합니다. 상을 받은 사람보다 추천한 사람의 사연이 더 오래 남습니다.",
+   modes:["대면","온라인","하이브리드"], min:20, max:300, mins:60, price:22000, occ:["yearend"],
+   flow:[[0,"사전 추천 (2주)","온라인 추천 폼과 부문 만들기"],[10,"오프닝","올해를 돌아보는 영상"],[40,"부문별 시상","추천 사연 낭독과 수상 소감"],[10,"마무리","전원 단체 사진"]],
+   incl:["진행자 1명","추천 폼과 집계","부문 상장과 트로피","시상 영상"], need:["추천 기간 사내 공지"],
+   versions:["송년회 판","창립기념일 판"]},
+  {id:"olympics", name:"사무실 올림픽", tagline:"미니게임 다섯 종목으로 종합 우승을 가립니다", theme:"t-deep", custom:false,
+   desc:"종이컵 쌓기, 볼펜 컬링, 단어 릴레이처럼 사무실 물건으로 하는 미니게임 다섯 종목에서 팀 점수를 합산합니다. 운동을 못 해도 누구나 한 종목에서는 주인공이 됩니다.",
+   modes:["대면"], min:20, max:300, mins:90, price:27000, occ:["yearend","workshop","contest"],
+   flow:[[10,"개막식","팀 이름과 구호 정하기"],[65,"다섯 종목","종목당 13분, 점수판 실시간 공개"],[15,"폐막식과 시상","종합 우승과 종목별 MVP"]],
+   incl:["진행자 2명","경기 도구 일체","음향과 점수판","메달과 트로피"], need:["테이블을 치운 넓은 공간"],
+   versions:["체육대회 실내 판","송년회 판"]},
+  {id:"mission", name:"미션 원정대", tagline:"사옥 곳곳에 숨은 미션을 풉니다", theme:"t-blue", custom:true,
+   desc:"사옥, 연수원, 행사장 곳곳에 단서와 미션을 숨겨 두고 팀이 함께 풀어 최종 암호를 찾는 방탈출형 게임입니다. 부서가 섞인 팀으로 움직이면 평소 말할 일 없던 동료와 길을 찾게 됩니다.",
+   modes:["대면"], min:20, max:200, mins:90, price:32000, occ:["workshop","onboard"],
+   flow:[[10,"출정식","팀 배정과 미션북 받기"],[60,"미션 수행","장소 8곳의 퍼즐과 촬영 미션"],[20,"최종 암호와 시상","가장 빨리 푼 팀부터 순위 발표"]],
+   incl:["진행자 2명과 현장 스태프","미션북과 퍼즐 도구","실시간 순위판","팀 깃발과 시상"], need:["진행 장소 도면","미션을 둘 공간 사용 허락"],
+   versions:["연수원 판","사옥 판","야외 공원 판"]},
+  {id:"ai-challenge", name:"AI 활용 챌린지", tagline:"같은 과제, 누가 AI로 더 빨리 끝냅니까", theme:"t-navy", custom:true,
+   desc:"보고서 요약, 메일 초안, 데이터 정리처럼 실제 업무 과제를 생성형 AI로 가장 빠르고 정확하게 끝내는 팀이 이깁니다. 대회가 끝나면 팀마다 쓸 만한 프롬프트가 남습니다.",
+   modes:["대면","온라인","하이브리드"], min:10, max:200, mins:120, price:38000, occ:["contest","workshop","leader"],
+   flow:[[15,"오프닝","오늘 쓸 AI 도구와 채점 기준"],[75,"과제 5라운드","라운드마다 시간과 정확도로 점수"],[30,"베스트 프롬프트 공유와 시상","팀별 우수 프롬프트를 모아 배포"]],
+   incl:["진행자와 AI 코치","회사 업무 맞춤 과제 5개","실시간 점수판","프롬프트 모음집"], need:["참가자 노트북","사내 AI 도구 사용 권한 확인"],
+   versions:["사무직 판","영업 판","리더 판"]},
+  {id:"okr-game", name:"목표 달성 보드게임", tagline:"한 분기를 90분 안에 미리 살아 봅니다", theme:"t-sky", custom:false,
+   desc:"팀이 한 분기 목표를 세우고, 매 턴 벌어지는 돌발 상황에 자원을 나눠 쓰며 목표를 달성해 가는 시뮬레이션 보드게임입니다. 게임이 끝나면 실제 우리 팀 목표를 같은 틀로 다시 씁니다.",
+   modes:["대면"], min:8, max:80, mins:120, price:40000, occ:["leader","workshop"],
+   flow:[[15,"규칙과 목표 세우기","팀별 분기 목표 카드 고르기"],[70,"게임 4턴","턴마다 돌발 카드와 자원 배분"],[35,"우리 팀 목표 다시 쓰기","게임에서 배운 것으로 실제 목표 고치기"]],
+   incl:["퍼실리테이터 1명","보드게임 세트","목표 워크시트"], need:["팀별 테이블"],
+   versions:["팀장 판","전사 경영계획 판"]}
+];
+
+const won = n => n.toLocaleString("ko-KR")+"원";
+const minsLabel = m => m>=240 ? "반나절 ("+(m/60)+"시간)" : m>=60 ? (m%60? Math.floor(m/60)+"시간 "+(m%60)+"분" : (m/60)+"시간") : m+"분";
+const occName = id => OCCASIONS.find(o=>o.id===id).name;
+let occFilter = "";
+
+function renderOcc(){
+  document.getElementById("occ-grid").innerHTML = OCCASIONS.map(o=>
+    `<button class="occ ${occFilter===o.id?'on':''}" onclick="setOcc('${o.id}')"><b>${o.name}</b><small>${o.desc}</small></button>`).join("");
+}
+function setOcc(id){ occFilter = occFilter===id ? "" : id; renderOcc(); renderGrid(); document.getElementById("programs").scrollIntoView(); }
+
+function match(p){
+  const q = document.getElementById("q").value.trim();
+  const size = +document.getElementById("f-size").value;
+  const budget = +document.getElementById("f-budget").value;
+  const mode = document.getElementById("f-mode").value;
+  const time = +document.getElementById("f-time").value;
+  if(q && !(p.name+p.desc+p.tagline).includes(q)) return false;
+  if(occFilter && !p.occ.includes(occFilter)) return false;
+  if(size){ const lo = {10:1,30:11,100:31,300:101}[size]; if(p.max<lo || p.min>size) return false; }
+  if(budget && p.price>budget) return false;
+  if(mode && !p.modes.includes(mode)) return false;
+  if(time){ if(time===999 ? p.mins<240 : p.mins>time) return false; }
+  return true;
+}
+function card(p){
+  return `<a class="card" href="#p-${p.id}">
+    <div class="thumb ${p.theme}"><div class="cut"></div>
+      <div class="badges">${p.modes.map(m=>`<span class="badge">${m}</span>`).join("")}</div>
+      <div class="big">${p.name}</div></div>
+    <div class="body">
+      ${p.custom?'<span class="tag-custom">회사 맞춤</span>':''}
+      <div class="price">1인 ${won(p.price)} <small>(예시)</small></div>
+      <h3>${p.tagline}</h3>
+      <p>${p.desc}</p>
+      <div class="meta"><span>${p.min}–${p.max}명</span><span>${minsLabel(p.mins)}</span></div>
+    </div></a>`;
+}
+function renderGrid(){
+  const list = P.filter(match);
+  const occ = occFilter ? `<b>${occName(occFilter)}</b>에 어울리는 ` : "";
+  document.getElementById("count").innerHTML = `${occ}프로그램 <b>${list.length}개</b>`;
+  document.getElementById("grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">조건에 맞는 프로그램이 없습니다. 조건을 하나 지워 보십시오.</div>`;
+}
+function resetFilters(){ ["q","f-size","f-budget","f-mode","f-time"].forEach(id=>document.getElementById(id).value=""); occFilter=""; renderOcc(); renderGrid(); }
+["q","f-size","f-budget","f-mode","f-time"].forEach(id=>document.getElementById(id).addEventListener("input",renderGrid));
+
+let cur=null, curMode="";
+function showDetail(p){
+  cur=p; curMode=p.modes[0];
+  document.body.classList.add("show-detail");
+  document.title = p.name+" | 가인지캠퍼스 팀플레이 (시안)";
+  document.getElementById("d-crumb").textContent=p.name;
+  const hero=document.getElementById("d-hero"); hero.className="dhero "+p.theme;
+  document.getElementById("d-title").textContent=p.name;
+  document.getElementById("d-tagline").textContent=p.tagline;
+  document.getElementById("d-mode").textContent=p.modes.join(" · ");
+  document.getElementById("d-size").textContent=p.min+"–"+p.max+"명";
+  document.getElementById("d-time").textContent=minsLabel(p.mins);
+  document.getElementById("d-occ").textContent=p.occ.map(occName).join(", ");
+  document.getElementById("d-desc").textContent=p.desc;
+  const total=p.flow.reduce((s,f)=>s+f[0],0)||1;
+  document.getElementById("d-timeline").innerHTML=p.flow.map(f=>{
+    const h = f[0]===0 ? 54 : Math.max(54, Math.round(f[0]/total*260));
+    return `<div class="tl"><div class="min">${f[0]?f[0]+"분":"사전"}</div><div class="bar" style="min-height:${h}px"><b>${f[1]}</b><span>${f[2]}</span></div></div>`;}).join("");
+  document.getElementById("d-incl").innerHTML=p.incl.map(x=>`<li><b>✓</b> ${x}</li>`).join("");
+  document.getElementById("d-need").innerHTML=p.need.map(x=>`<li>${x}</li>`).join("");
+  document.getElementById("d-ver").innerHTML=p.versions.map(v=>`<span>${v}</span>`).join("");
+  document.getElementById("d-price").innerHTML=`1인 ${won(p.price)} <small>(예시)</small>`;
+  document.getElementById("d-pnote").textContent=`최소 ${p.min}명부터 진행합니다.`;
+  document.getElementById("p-mode").innerHTML=["대면","온라인","하이브리드"].map(m=>
+    `<button ${p.modes.includes(m)?'':'disabled style="opacity:.35;cursor:not-allowed"'} class="${m===curMode?'on':''}" onclick="pickMode('${m}')">${m}</button>`).join("");
+  const s=document.getElementById("p-size"); s.min=p.min; s.max=p.max; s.value=Math.min(Math.max(40,p.min),p.max);
+  updateEst(); window.scrollTo(0,0);
+}
+function pickMode(m){ curMode=m; document.querySelectorAll("#p-mode button").forEach(b=>b.classList.toggle("on",b.textContent===m)); }
+document.querySelectorAll("#p-team button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#p-team button").forEach(x=>x.classList.remove("on"));b.classList.add("on");});
+function updateEst(){
+  const n=Math.max(+document.getElementById("p-size").value||0,cur.min);
+  document.getElementById("p-est").textContent=won(n*cur.price);
+}
+document.getElementById("p-size").addEventListener("input",updateEst);
+function submitInquiry(){
+  const n=+document.getElementById("p-size").value, d=document.getElementById("p-date").value;
+  const t=document.getElementById("toast");
+  t.innerHTML = `<b>시안이라 실제로 보내지 않았습니다.</b> ${cur.name}, ${curMode}, ${n}명${d?", "+d:""} 문의가 이 자리에서 접수됩니다.`;
+  t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),4200);
+}
+function goList(){ if(location.hash.startsWith("#p-")) location.hash="top"; document.body.classList.remove("show-detail"); document.title="가인지캠퍼스 팀플레이 | 기업 워크숍과 사내 대회 프로그램 (시안)"; }
+function route(){
+  const m=location.hash.match(/^#p-(.+)$/);
+  const p=m && P.find(x=>x.id===m[1]);
+  if(p) showDetail(p); else document.body.classList.remove("show-detail");
+}
+window.addEventListener("hashchange",route);
+document.getElementById("fact-count").textContent=P.length+"개";
+/* 바로 실행하는 레크리에이션: 노트북 한 대와 큰 화면으로 진행한다 */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const toCho = s => [...s].map(c => { const k=c.charCodeAt(0)-44032; return k>=0&&k<11172 ? CHO[Math.floor(k/588)] : c; }).join("");
+
+const BODY_WORDS = ["커피 타기","복사기 고장","출근길 지하철","회식 건배","택배 받기","골프 스윙","화상 회의","졸음 참기","키보드 치기","엘리베이터","단체 사진","발표하기","넥타이 매기","라면 끓이기","노래방","낚시","요가","줄다리기","우산 펴기","택시 잡기","볼링","김장하기","청소기 돌리기","셀카 찍기"];
+const PHONE_WORDS = ["회의록","결재 서류","연차 신청","프린터","월급날","명함 교환","엑셀 함수","출장 가방","탕비실","화이트보드","포스트잇","비밀번호","스테이플러","아메리카노","주차장","노트북 충전기"];
+const FOUR_WORDS = ["점심시간","커피믹스","주간회의","연말정산","신입사원","재택근무","팀장회의","월말결산","분기목표","업무일지","출근시간","퇴근시간"];
+const CHO_WORDS = ["회의실","출장","야근","점심시간","월급날","보고서","회식","연차","워크숍","결재","명함","프린터","탕비실","포스트잇","아메리카노","주간회의","엑셀","노트북","재택근무","퇴근"];
+/* 가인지 경영 용어: 가인지고사 문제은행 "가인지경영(온스)" 탭에서 답이 짧은 명사인 문항을 골라 [답, 힌트]로 옮겼다 */
+const GAINGE_CHO = [
+  ["핵심역량", "우리 조직의 차별화된 강점이자 경쟁력"],
+  ["핵심가치", "선택의 순간에 우리가 따르는 행동 기준"],
+  ["사명", "우리가 왜 존재하는가에 대한 답"],
+  ["비전", "항상 시간을 넣어서 정하는, 우리가 진정 원하는 미래"],
+  ["이웃사랑", "가치경영이 목적으로 하는 고객가치의 다른 이름"],
+  ["상호 책임성 조직", "목표 제시와 관계 강화가 균형을 이룬 조직"],
+  ["안정감", "언더백 기업의 성공은 위기의식이 아니라 이것에서 온다"],
+  ["즐거움", "보상은 동기부여가 아니라 이것의 차원에서 접근한다"],
+  ["정체성", "핵심가치가 명확하면 조직의 이것이 분명해진다"],
+  ["조감도", "비전은 무엇을 이루었을 때 눈으로 보이는 이것이다"],
+  ["핵심습관", "핵심가치를 구성원에게 뿌리내리게 하는 방법"],
+  ["문화 캘린더", "조직문화를 만드는 강력한 도구"],
+  ["의미 채용", "중소기업이 해야 하는 채용"],
+  ["시스템", "직원의 반복적인 잘못은 이것의 결함에서 온다"],
+  ["꾸짖기", "경영자의 가장 어려운 덕목"],
+  ["피드백", "지식경영의 출발은 이것을 정착시키는 것"],
+  ["외부요인", "피드백할 때 원인으로 찾지 말아야 할 것"],
+  ["월간목표", "주간회의에서 반드시 보여 줘야 할 것"],
+  ["디바이커", "잘게 쪼개서 정복한다는 뜻의 업무 수행 방식"],
+  ["디브리핑", "상사의 지시를 자기 말로 다시 말하는 복명복창"],
+  ["인재 진단표", "인재 선발을 위해 만들어야 할 표"],
+  ["인재바인더", "인재 확보 뒤 강점을 파악하는 도구"],
+  ["자기경영노트", "새 직원이 수습 기간이나 1년 동안 익힐 것을 적은 노트"],
+  ["주피미", "주간 피드백 미팅의 줄임말"],
+  ["고객 투시경", "눈을 뜨고 고객을 만나자는 뜻의 도구"],
+  ["비전워크샵", "전 구성원이 모여 CCMV를 정리하는 프로그램"],
+  ["가치사슬", "고객에게 전달되는 모든 단계에서 가치를 높이려고 점검하는 것"],
+  ["지식 토크", "직원들과 지식경영을 실천하는 간단한 방법"],
+  ["세겹줄", "관계, 학습, 사명으로 묶인 조직"],
+  ["위임", "부름, 보여 줌, 함께함 다음에 오는 제자양육의 마지막 단계"],
+  ["액션 카드", "프로젝트 기술서, 간트 차트와 함께 쓰는 프로젝트 관리 3종 세트"],
+  ["형식지", "암묵지와 대비되는 지식"],
+  ["정보 사일로", "부서 간 지식 교류가 끊겨 중복 업무와 오류가 생기는 현상"],
+  ["플랫폼", "이해관계자를 연결해 비용을 줄이고 편의성을 높이는 이익모델"]
+];
+/* 같은 문제은행의 "OKR(온스)", "마케팅_도린", "고객경험_애덤" 탭에서 골랐다 */
+const OKR_CHO = [
+  ["이니셔티브", "가설이 담긴 실행계획"],
+  ["수직적 정렬", "단기간에 성과를 내야 하거나 상위 OKR이 확실할 때 쓰는 정렬 방식"],
+  ["유연한 정렬", "수직적 정렬과 함께 OKR 정렬 방식 두 가지 중 하나"],
+  ["팔로우업", "원온원에서 진행 상황을 다시 알려 줘 반영되었다는 느낌을 주는 것"],
+  ["골든미팅", "분기마다 리더와 팀원이 성취, 도전, 요청 사항을 나누는 미팅"],
+  ["골든북", "OKR과 평가를 잇기 위해 만든 평가와 보상 도구"],
+  ["열린 질문", "팀원이 구체적으로 답하게 하는 왜, 무엇, 어떻게 질문"],
+  ["지식카드", "실행하며 깨달은 노하우를 공유하려고 쓰는 카드"],
+  ["고맥락", "맥락을 많이 깔고 말하는 한국의 소통 문화"],
+  ["방향키", "Objective는 조직의 이것 역할을 한다"],
+  ["내비게이션", "자동차에 비유하면 KPI는 계기판, OKR은 이것"],
+  ["계기판", "자동차에 비유하면 OKR은 내비게이션, KPI는 이것"],
+  ["적응형 계획", "OKR이 목표를 생각할 때 따르는 계획 관점"],
+  ["브레인라이팅", "새 이니셔티브가 필요할 때 쓰는 아이디어 기법"],
+  ["데일리 스탠드업 미팅", "매일 업무 전 10–15분 동안 모여 일을 나누는 미팅"],
+  ["칸반보드", "할 일, 하는 일, 끝난 일로 진척을 한눈에 보는 판"],
+  ["월간 부스팅 미팅", "월마다 팀 간 아이디어를 주고받고 이슈를 푸는 미팅"],
+  ["다면피드백", "동료들의 관찰 결과를 이용한 평가"],
+  ["무평가", "대화로 성과와 성장을 확인하되 점수나 등급은 매기지 않는 방식"],
+  ["파일럿 운영", "100인 이하 기업이 전사 도입 대신 먼저 성공시키는 방식"],
+  ["애자일", "IT기업 개발 조직이 익숙해 OKR을 쉽게 받아들이게 하는 일하는 방식"],
+  ["OKR 파티", "분기를 즐겁게 마무리하고 힘차게 시작하는 행사"],
+  ["얼라인먼트 위크", "토스가 반기마다 모든 팀이 모여 성과와 계획을 나누는 시간"],
+  ["앤디 그로브", "1970년대 인텔에서 OKR을 만든 사람"],
+  ["존 도어", "OKR을 구글에 전한 사람"],
+  ["체크인", "회의 시작 때 가볍게 마음을 여는 대화"],
+  ["정성적 목표", "Objective는 정량적 목표가 아니라 이것"],
+  ["미국 육군", "AAR이 처음 시작된 곳"],
+  ["커넥팅 미팅", "마이크로소프트가 성과관리를 위해 매니저와 정기적으로 하는 미팅"]
+];
+const MKT_CHO = [
+  ["키워드 스터핑", "검색 상위에 오르려고 같은 키워드를 억지로 많이 넣는 행위"],
+  ["일사레터", "\"일은 사랑이다\"를 내건 가인지캠퍼스 뉴스레터"],
+  ["판다랭크", "키워드의 월 검색량과 발행량을 알려 주는 프로그램"],
+  ["리텐션 마케팅", "기존 고객의 이탈을 막는 마케팅"],
+  ["퍼포먼스 마케팅", "실시간 데이터로 성과를 재며 광고를 조정하는 마케팅"],
+  ["컨버전", "광고를 보고 원하는 행동을 끝낸 사용자 수"],
+  ["오가닉", "광고나 추천 링크 없이 직접 검색해서 들어온 순수 고객"],
+  ["오픈율", "뉴스레터를 연 사람의 비율"],
+  ["클릭률", "광고나 링크를 누른 사용자의 비율(CTR)"],
+  ["마케팅 믹스", "제품, 가격, 홍보, 유통을 묶어 부르는 말(4P)"],
+  ["고객 유치 비용", "새 고객 한 명을 얻는 데 드는 평균 비용(CAC)"],
+  ["고객 생애 가치", "한 고객이 평생 가져다주는 가치(LTV)"],
+  ["순추천지수", "고객이 우리를 추천할 의향으로 재는 충성도 지표(NPS)"],
+  ["네이버 인플루언서", "네이버가 2020년에 시작한 소셜 서비스"],
+  ["체류 시간", "블로그 상위 노출을 위해 5분 이상을 권하는 지표"]
+];
+const CX_CHO = [
+  ["밀러의 법칙", "사람은 단기 기억에 약 7개를 담고, 묶인 정보를 더 잘 기억한다는 법칙"],
+  ["피츠의 법칙", "대상이 작고 멀수록 누르는 데 시간이 더 걸린다는 법칙"],
+  ["제이콥의 법칙", "사용자는 다른 서비스에서 익힌 경험으로 새 서비스를 이해한다는 법칙"],
+  ["양털체크", "출시 전에 사용자가 어떻게 쓸지 시연해 보는 과정의 가인지식 이름"],
+  ["프로토타이핑", "개발 초기에 모형을 만들어 사용자가 미리 써 보게 하는 과정"],
+  ["스프린트", "애자일에서 정해진 기간 동안 개발을 끝내는 단위"],
+  ["백로그", "고객 요구사항과 개선 아이디어를 모아 관리하는 목록"],
+  ["스토리 포인트", "작업의 복잡성을 상대적으로 재는 지표"],
+  ["유저 스토리", "사용자 관점에서 원하는 가치를 짧게 적은 요구사항"],
+  ["핫픽스", "긴급하게 버그만 고쳐 바로 내보내는 배포"],
+  ["헤더", "웹사이트 맨 위 메뉴와 검색창이 있는 부분"],
+  ["브레이크 포인트", "화면 크기에 따라 레이아웃이 바뀌는 기준점"],
+  ["그리드 시스템", "요소를 일정한 간격과 비율로 배치해 일관성을 주는 틀"],
+  ["사용자 중심 설계", "사용자의 요구와 행동을 중심에 두고 만드는 방법론(UCD)"],
+  ["최소 기능 제품", "초기 가설을 검증하려고 내놓는 최소한의 제품(MVP)"],
+  ["회고", "지난 작업을 돌아보고 개선점을 찾는 시간"]
+];
+const CHO_SETS = {"가인지 경영 용어": GAINGE_CHO, "OKR 용어": OKR_CHO, "마케팅 용어": MKT_CHO, "고객경험 용어": CX_CHO, "회사 생활 단어": CHO_WORDS.map(w => [w, ""])};
+const OX_Q = [
+  ["우리나라 지폐 가운데 가장 큰 단위는 5만원권이다.", true, "2009년에 나온 5만원권이 가장 큰 단위입니다."],
+  ["낙타의 혹에는 물이 저장되어 있다.", false, "혹에는 지방이 들어 있습니다."],
+  ["번개는 같은 곳에 두 번 떨어지지 않는다.", false, "높은 건물에는 해마다 여러 번 떨어집니다."],
+  ["태양계에서 가장 큰 행성은 목성이다.", true, "목성이 가장 큽니다."],
+  ["한글을 만든 왕은 세종대왕이다.", true, "1443년에 만들고 1446년에 반포했습니다."],
+  ["문어의 심장은 세 개다.", true, "온몸으로 피를 보내는 심장 하나와 아가미 심장 둘이 있습니다."],
+  ["펭귄은 북극에 산다.", false, "펭귄은 남반구에 삽니다."],
+  ["지구에서 가장 넓은 바다는 대서양이다.", false, "가장 넓은 바다는 태평양입니다."],
+  ["올림픽 오륜기의 고리는 다섯 개다.", true, "다섯 대륙을 뜻하는 고리 다섯 개입니다."],
+  ["물은 1기압에서 섭씨 100도에 끓는다.", true, "높은 산처럼 기압이 낮으면 더 낮은 온도에서 끓습니다."],
+  ["사람 몸에서 가장 큰 장기는 간이다.", false, "가장 큰 장기는 피부입니다."],
+  ["달은 스스로 빛을 낸다.", false, "달은 햇빛을 반사해 빛납니다."]
+];
+
+const REC_KINDS = ["전체","말과 몸으로","화면으로","몸 쓰는 놀이","추첨과 시상"];
+const R = [
+  {id:"speed-body", kind:"말과 몸으로", name:"몸으로 설명하기", desc:"한 사람이 말없이 몸으로 설명하고 팀이 제시어를 맞힙니다.", place:"실내", mins:15, type:"word", words:BODY_WORDS, sec:90,
+   rule:"설명하는 사람만 화면을 봅니다. 말과 소리 없이 몸으로만 설명하고, 팀이 맞히면 정답을 누릅니다. 어려우면 패스합니다."},
+  {id:"chosung", kind:"말과 몸으로", name:"초성 퀴즈 대전", desc:"화면의 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
+  {id:"headphone", kind:"말과 몸으로", name:"헤드폰 전달 게임", desc:"큰 음악이 나오는 헤드폰을 쓰고 입 모양만으로 단어를 끝까지 전합니다.", place:"실내", mins:15, type:"word", words:PHONE_WORDS, sec:120,
+   rule:"첫 사람만 화면을 봅니다. 큰 음악이 나오는 헤드폰을 쓴 다음 사람에게 입 모양으로만 전하고, 마지막 사람이 외친 답이 맞으면 정답을 누릅니다."},
+  {id:"one-voice", kind:"말과 몸으로", name:"동시에 한 글자씩", desc:"네 명이 한 글자씩 동시에 외친 단어를 다른 팀이 맞힙니다.", place:"실내", mins:10, type:"word", words:FOUR_WORDS, sec:60,
+   rule:"외치는 팀 네 사람만 화면을 봅니다. 네 글자를 한 글자씩 나눠 맡아 동시에 외치고, 다른 팀이 맞히면 정답을 누릅니다. 맞힌 팀 점수는 아래 점수판에서 더하십시오."},
+  {id:"ox", kind:"말과 몸으로", name:"OX 서바이벌", desc:"O, X 자리로 움직여 마지막까지 남는 사람이 이깁니다.", place:"실내·실외", mins:15, type:"ox"},
+  {id:"tap", kind:"화면으로", name:"10초 연타 대결", desc:"팀 대표가 10초 동안 화면의 버튼을 가장 많이 누릅니다.", place:"실내", mins:10, type:"tap"},
+  {id:"number", kind:"화면으로", name:"숫자 순서 찾기", desc:"뒤섞인 1부터 16까지를 순서대로 가장 빨리 누릅니다.", place:"실내", mins:10, type:"number"},
+  {id:"react", kind:"화면으로", name:"반응 속도 대결", desc:"화면 색이 바뀌는 순간 가장 빨리 누른 팀이 이깁니다.", place:"실내", mins:10, type:"react"},
+  {id:"memory", kind:"화면으로", name:"순서 기억 게임", desc:"반짝인 칸의 순서를 기억해 그대로 누릅니다. 맞힐수록 길어집니다.", place:"실내", mins:10, type:"memory"},
+  {id:"newspaper", kind:"몸 쓰는 놀이", name:"신문지 위에 서기", desc:"라운드마다 접히는 신문지 위에 팀원이 모두 올라섭니다.", place:"실내", mins:10, type:"timer", sec:30,
+   rule:"팀마다 신문지 한 장을 펴고 팀원이 모두 올라섭니다. 30초를 버티면 신문지를 반으로 접어 다음 라운드를 합니다. 끝까지 버틴 팀이 이깁니다."},
+  {id:"balloon", kind:"몸 쓰는 놀이", name:"풍선 릴레이", desc:"두 사람이 몸 사이에 풍선을 끼우고 반환점을 돌아옵니다.", place:"실내·실외", mins:15, type:"timer", sec:120,
+   rule:"두 사람이 손을 쓰지 않고 몸 사이에 풍선을 끼워 반환점을 돌아옵니다. 2분 안에 가장 많이 왕복한 팀이 이깁니다. 풍선을 떨어뜨리면 그 자리에서 다시 시작합니다."},
+  {id:"flip", kind:"몸 쓰는 놀이", name:"판 뒤집기", desc:"정해진 시간 동안 우리 팀 색으로 판을 더 많이 뒤집습니다.", place:"실내·실외", mins:10, type:"timer", sec:60,
+   rule:"양면 색이 다른 판을 바닥에 깔고, 두 팀이 1분 동안 자기 팀 색으로 뒤집습니다. 끝났을 때 자기 색 판이 더 많은 팀이 이깁니다."},
+  {id:"jumprope", kind:"몸 쓰는 놀이", name:"단체 줄넘기", desc:"팀 전원이 한 줄에서 가장 많이 넘은 횟수로 겨룹니다.", place:"실외", mins:15, type:"timer", sec:120,
+   rule:"팀마다 2분 동안 여러 번 도전하고 가장 많이 이어서 넘은 횟수를 기록합니다. 횟수가 가장 많은 팀이 이깁니다."},
+  {id:"wheel", kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
+  {id:"race-draw", kind:"추첨과 시상", name:"경주 추첨", desc:"이름이 달린 말이 화면에서 달려 1등이 경품을 받습니다.", place:"실내", mins:10, type:"race"},
+  {id:"award-show", kind:"추첨과 시상", name:"종합 시상식", desc:"오늘 모든 종목의 팀 점수를 합산해 순위를 하나씩 공개합니다.", place:"실내·실외", mins:10, type:"award"}
+];
+
+/* 팀 점수판: 모든 종목에 이어서 쌓이고 브라우저에 저장된다 */
+const TEAM_KEY = "teamplay-teams";
+const makeTeams = n => Array.from({length:n}, (_,i) => ({name:(i+1)+"팀", score:0}));
+let teams = (() => { try { return JSON.parse(localStorage.getItem(TEAM_KEY)) || makeTeams(4); } catch(e){ return makeTeams(4); } })();
+function saveTeams(){ try { localStorage.setItem(TEAM_KEY, JSON.stringify(teams)); } catch(e){} renderScore(); }
+function renderScore(){
+  $("g-score").innerHTML = teams.map((t,i) =>
+    `<div class="sc"><span title="눌러서 이름 바꾸기" onclick="renameTeam(${i},this)">${esc(t.name)}</span><b>${t.score}</b><button onclick="addScore(${i},1)">+1</button><button onclick="addScore(${i},-1)">−1</button></div>`).join("")
+    + `<div class="sc-ctl"><select onchange="setTeamCount(+this.value)">${[2,3,4,5,6,7,8,9,10].map(n=>`<option ${n===teams.length?"selected":""}>${n}</option>`).join("")}</select>팀 <button id="sc-reset" onclick="resetScores(this)">점수 0으로</button></div>`;
+}
+function addScore(i,d){ if(!teams[i]) return; teams[i].score += d; saveTeams(); }
+function renameTeam(i,el){ const inp=document.createElement("input"); inp.value=teams[i].name; inp.maxLength=12; inp.className="sc-name"; inp.setAttribute("aria-label","팀 이름"); el.replaceWith(inp); inp.focus(); inp.select(); let done=false; const fin=ok=>{ if(done) return; done=true; const n=inp.value.trim(); if(ok && n) teams[i].name=n.slice(0,12); saveTeams(); }; inp.onkeydown=e=>{ e.stopPropagation(); if(e.key==="Enter") fin(true); if(e.key==="Escape") fin(false); }; inp.onblur=()=>fin(true); }
+function setTeamCount(n){ const old = teams; teams = makeTeams(n).map((t,i) => old[i] || t); saveTeams(); }
+function resetScores(b){ if(!b.dataset.arm){ b.dataset.arm="1"; b.textContent="한 번 더 누르면 0점"; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.arm; b.textContent="점수 0으로"; } },3000); return; } teams.forEach(t => t.score = 0); saveTeams(); }
+const curTeam = turn => turn % teams.length;
+
+/* 공용 타이머와 결과표 */
+let timerId = null, cleanup = null;
+function stopTimer(){ clearInterval(timerId); timerId = null; }
+function runTimer(sec, el, onEnd){
+  stopTimer(); let left = sec; el.textContent = left; el.classList.remove("end");
+  timerId = setInterval(() => { left--; el.textContent = left; if(left <= 0){ stopTimer(); el.classList.add("end"); onEnd && onEnd(); } }, 1000);
+}
+function showResults(id, rec, fmt, cmp){
+  const rows = Object.entries(rec).map(([k,v]) => [teams[k] ? teams[k].name : k, v]).sort((a,b) => cmp(a[1],b[1]));
+  $(id).innerHTML = rows.map((r,i) => `<div><span>${i+1}위 ${esc(r[0])}</span><b>${fmt(r[1])}</b></div>`).join("");
+}
+
+const GAMES = {
+  word(g){
+    let deck = shuffle(g.words), i = 0, turn = 0, got = 0;
+    $("g-body").innerHTML = `<p class="g-rule">${g.rule}</p>
+      <div class="g-turn">지금 차례 <b id="w-team"></b> · 맞힌 개수 <b id="w-got">0</b></div>
+      <div class="g-timer" id="w-timer">${g.sec}</div>
+      <div class="g-word" id="w-word">시작을 누르십시오</div>
+      <div class="g-btns"><button class="g-main" id="w-start">시작</button><button id="w-ok" disabled>정답 +1</button><button id="w-pass" disabled>패스</button><button id="w-next">다음 팀</button></div>`;
+    const show = () => { $("w-team").textContent = teams[curTeam(turn)].name; $("w-got").textContent = got; };
+    const nextWord = () => { if(i >= deck.length){ deck = shuffle(g.words); i = 0; } $("w-word").textContent = deck[i++]; };
+    const setLive = v => { $("w-ok").disabled = !v; $("w-pass").disabled = !v; $("w-start").disabled = v; };
+    $("w-start").onclick = () => { got = 0; show(); setLive(true); nextWord();
+      runTimer(g.sec, $("w-timer"), () => { setLive(false); $("w-word").textContent = `시간 끝, ${got}개를 맞혔습니다`; }); };
+    $("w-ok").onclick = () => { got++; addScore(curTeam(turn), 1); show(); nextWord(); };
+    $("w-pass").onclick = nextWord;
+    $("w-next").onclick = () => { stopTimer(); setLive(false); turn++; got = 0; show();
+      $("w-timer").textContent = g.sec; $("w-timer").classList.remove("end"); $("w-word").textContent = "시작을 누르십시오"; };
+    show();
+  },
+  cho(){
+    let setName = Object.keys(CHO_SETS)[0], deck = [], i = 0, n = 0, word = "", hint = "", scored = false;
+    $("g-body").innerHTML = `<p class="g-rule">초성을 보고 답을 먼저 외친 팀이 1점을 얻습니다. 어려우면 힌트를 여십시오. 맞힌 팀의 버튼을 누르십시오.</p>
+      <div class="g-btns" id="c-sets">${Object.keys(CHO_SETS).map(s => `<button data-s="${s}">${s} (${CHO_SETS[s].length})</button>`).join("")}</div>
+      <div class="g-sub" id="c-n"></div><div class="g-word" id="c-q"></div>
+      <div class="g-rule" id="c-h" style="font-size:24px;color:var(--white)">&nbsp;</div>
+      <div class="g-sub" id="c-a" style="font-size:30px;font-weight:800;color:var(--lime)">&nbsp;</div>
+      <div class="g-btns" id="c-teams">${teams.map((t,k) => `<button data-k="${k}">${esc(t.name)} 맞힘</button>`).join("")}</div>
+      <div class="g-btns"><button id="c-hint">힌트 보기</button><button id="c-show">정답 보기</button><button class="g-main" id="c-next">다음 문제</button></div>`;
+    const markSet = () => [...$("c-sets").children].forEach(b => b.classList.toggle("g-main", b.dataset.s === setName));
+    const next = () => { if(i >= deck.length){ deck = shuffle(CHO_SETS[setName]); i = 0; } [word, hint] = deck[i++]; n++; scored = false;
+      $("c-n").textContent = `${setName} · ${n}번 문제`; $("c-q").textContent = toCho(word);
+      $("c-h").innerHTML = "&nbsp;"; $("c-a").innerHTML = "&nbsp;"; $("c-hint").disabled = !hint; };
+    $("c-sets").onclick = e => { const s = e.target.dataset.s; if(!s) return; setName = s; deck = []; i = 0; n = 0; markSet(); next(); };
+    $("c-teams").onclick = e => { const k = e.target.dataset.k; if(k === undefined || scored) return; scored = true;
+      addScore(+k, 1); $("c-a").textContent = `${word} · ${teams[k].name} +1`; };
+    $("c-hint").onclick = () => { $("c-h").textContent = "힌트: " + hint; };
+    $("c-show").onclick = () => { $("c-a").textContent = word; };
+    $("c-next").onclick = next; markSet(); next();
+  },
+  ox(){
+    let qs = shuffle(OX_Q), i = 0, cur = null;
+    $("g-body").innerHTML = `<p class="g-rule">모두 일어나 O 또는 X 쪽으로 움직입니다. 정답을 공개하면 틀린 사람은 자리에 앉습니다. 마지막까지 서 있는 사람이 이깁니다.</p>
+      <div class="g-sub" id="o-n"></div><div class="g-word" id="o-q" style="font-size:clamp(28px,4.5vw,56px)"></div>
+      <div class="g-word" id="o-a">&nbsp;</div><div class="g-sub" id="o-e">&nbsp;</div>
+      <div class="g-btns"><button id="o-show">정답 공개</button><button class="g-main" id="o-next">다음 문제</button></div>`;
+    const next = () => { if(i >= qs.length){ qs = shuffle(OX_Q); i = 0; } cur = qs[i++];
+      $("o-n").textContent = i + "번 문제"; $("o-q").textContent = cur[0]; $("o-a").innerHTML = "&nbsp;"; $("o-e").innerHTML = "&nbsp;"; };
+    $("o-show").onclick = () => { $("o-a").textContent = cur[1] ? "O" : "X"; $("o-a").style.color = cur[1] ? "var(--mint)" : "var(--lime)"; $("o-e").textContent = cur[2]; };
+    $("o-next").onclick = next; next();
+  },
+  tap(){
+    let turn = 0, count = 0, state = "ready"; const rec = {};
+    $("g-body").innerHTML = `<p class="g-rule">팀 대표가 나와 10초 동안 버튼을 최대한 많이 누릅니다. 키보드 스페이스바도 됩니다. 첫 번째 누름에서 시간이 시작됩니다.</p>
+      <div class="g-turn">지금 차례 <b id="t-team"></b></div><div class="g-timer" id="t-timer">10</div>
+      <button class="tapbtn" id="t-btn">누르면 시작</button>
+      <div class="g-btns"><button id="t-again">같은 팀 다시</button><button class="g-main" id="t-next">다음 팀</button></div><div class="rlist" id="t-res"></div>`;
+    const show = () => { $("t-team").textContent = teams[curTeam(turn)].name; };
+    const reset = () => { stopTimer(); state = "ready"; count = 0; $("t-btn").textContent = "누르면 시작"; $("t-timer").textContent = 10; $("t-timer").classList.remove("end"); show(); };
+    const hit = () => {
+      if(state === "done") return;
+      if(state === "ready"){ state = "live"; count = 0;
+        runTimer(10, $("t-timer"), () => { state = "done"; const k = curTeam(turn); rec[k] = Math.max(rec[k] || 0, count);
+          $("t-btn").textContent = count + "번"; showResults("t-res", rec, v => v + "번", (a,b) => b - a); }); }
+      count++; $("t-btn").textContent = count;
+    };
+    $("t-btn").onclick = hit;
+    const key = e => { if(e.code === "Space"){ e.preventDefault(); hit(); } };
+    document.addEventListener("keydown", key); cleanup = () => document.removeEventListener("keydown", key);
+    $("t-again").onclick = reset; $("t-next").onclick = () => { turn++; reset(); };
+    show();
+  },
+  number(){
+    let turn = 0, nextN = 1, t0 = 0, raf = null; const rec = {};
+    $("g-body").innerHTML = `<p class="g-rule">팀 대표가 1부터 16까지 순서대로 누릅니다. 1을 누르는 순간 시간이 시작됩니다.</p>
+      <div class="g-turn">지금 차례 <b id="n-team"></b> · 기록 <b id="n-time">0.00초</b></div><div class="grid16" id="n-grid"></div>
+      <div class="g-btns"><button id="n-again">같은 팀 다시</button><button class="g-main" id="n-next">다음 팀</button></div><div class="rlist" id="n-res"></div>`;
+    const board = () => { nextN = 1; cancelAnimationFrame(raf); $("n-time").textContent = "0.00초"; $("n-team").textContent = teams[curTeam(turn)].name;
+      $("n-grid").innerHTML = shuffle([...Array(16)].map((_,i) => i+1)).map(n => `<button data-n="${n}">${n}</button>`).join(""); };
+    const tick = () => { $("n-time").textContent = ((performance.now()-t0)/1000).toFixed(2) + "초"; raf = requestAnimationFrame(tick); };
+    $("n-grid").onclick = e => { const n = +e.target.dataset.n; if(!n || n !== nextN) return; e.target.classList.add("done");
+      if(n === 1){ t0 = performance.now(); tick(); }
+      if(n === 16){ cancelAnimationFrame(raf); const s = (performance.now()-t0)/1000; $("n-time").textContent = s.toFixed(2) + "초";
+        const k = curTeam(turn); rec[k] = Math.min(rec[k] ?? 1e9, s); showResults("n-res", rec, v => v.toFixed(2) + "초", (a,b) => a - b); }
+      nextN++; };
+    $("n-again").onclick = board; $("n-next").onclick = () => { turn++; board(); };
+    board(); cleanup = () => cancelAnimationFrame(raf);
+  },
+  react(){
+    let turn = 0, state = "idle", t0 = 0, to = null; const rec = {};
+    $("g-body").innerHTML = `<p class="g-rule">팀 대표가 아래 판을 누르면 준비가 시작됩니다. 판이 라임색으로 바뀌는 순간 다시 누르십시오. 너무 일찍 누르면 다시 합니다.</p>
+      <div class="g-turn">지금 차례 <b id="r-team"></b></div><div class="react" id="r-pad">눌러서 준비</div>
+      <div class="g-btns"><button class="g-main" id="r-next">다음 팀</button></div><div class="rlist" id="r-res"></div>`;
+    const pad = $("r-pad"); const show = () => { $("r-team").textContent = teams[curTeam(turn)].name; };
+    pad.onclick = () => {
+      if(state === "idle" || state === "done"){ state = "wait"; pad.className = "react"; pad.textContent = "기다리십시오";
+        to = setTimeout(() => { state = "go"; pad.className = "react go"; pad.textContent = "지금!"; t0 = performance.now(); }, 1500 + Math.random()*2500); }
+      else if(state === "wait"){ clearTimeout(to); state = "idle"; pad.textContent = "너무 빨랐습니다. 눌러서 다시"; }
+      else if(state === "go"){ const ms = Math.round(performance.now()-t0); state = "done"; pad.className = "react"; pad.textContent = ms + "ms · 눌러서 다시";
+        const k = curTeam(turn); rec[k] = Math.min(rec[k] ?? 1e9, ms); showResults("r-res", rec, v => v + "ms", (a,b) => a - b); }
+    };
+    $("r-next").onclick = () => { clearTimeout(to); state = "idle"; pad.className = "react"; pad.textContent = "눌러서 준비"; turn++; show(); };
+    show(); cleanup = () => clearTimeout(to);
+  },
+  memory(){
+    let turn = 0, seq = [], pos = 0, busy = false, tos = []; const rec = {};
+    $("g-body").innerHTML = `<p class="g-rule">"보여 주기"를 누르면 칸이 차례로 반짝입니다. 팀 대표가 같은 순서로 누릅니다. 맞히면 한 칸씩 길어집니다.</p>
+      <div class="g-turn">지금 차례 <b id="m-team"></b> · 길이 <b id="m-len">3</b></div>
+      <div class="grid9" id="m-grid">${[...Array(9)].map((_,i) => `<button data-i="${i}"></button>`).join("")}</div>
+      <div class="g-sub" id="m-msg">&nbsp;</div>
+      <div class="g-btns"><button class="g-main" id="m-show">보여 주기</button><button id="m-next">다음 팀</button></div><div class="rlist" id="m-res"></div>`;
+    const cells = [...$("m-grid").children];
+    const clear = () => { tos.forEach(clearTimeout); tos = []; cells.forEach(c => c.classList.remove("flash")); };
+    const show = () => { $("m-team").textContent = teams[curTeam(turn)].name; };
+    const rnd = () => Math.floor(Math.random()*9);
+    const play = () => { busy = true; pos = 0; $("m-len").textContent = seq.length; $("m-msg").textContent = "잘 보십시오";
+      seq.forEach((c,i) => { tos.push(setTimeout(() => cells[c].classList.add("flash"), i*700+300)); tos.push(setTimeout(() => cells[c].classList.remove("flash"), i*700+800)); });
+      tos.push(setTimeout(() => { busy = false; $("m-msg").textContent = "이제 누르십시오"; }, seq.length*700+400)); };
+    $("m-show").onclick = () => { if(busy) return; if(!seq.length) seq = [rnd(), rnd(), rnd()]; play(); };
+    $("m-grid").onclick = e => { const d = e.target.dataset.i; if(d === undefined || busy || !seq.length) return; const c = +d;
+      e.target.classList.add("flash"); setTimeout(() => e.target.classList.remove("flash"), 200);
+      if(c !== seq[pos]){ const k = curTeam(turn), lvl = seq.length - 1; rec[k] = Math.max(rec[k] || 0, lvl);
+        showResults("m-res", rec, v => v + "칸", (a,b) => b - a); $("m-msg").textContent = `틀렸습니다. ${lvl}칸까지 성공했습니다`; seq = []; return; }
+      pos++;
+      if(pos === seq.length){ $("m-msg").textContent = "정답입니다. 한 칸 늘어납니다"; seq.push(rnd()); busy = true; tos.push(setTimeout(play, 900)); } };
+    $("m-next").onclick = () => { clear(); busy = false; seq = []; turn++; show(); $("m-msg").innerHTML = "&nbsp;"; $("m-len").textContent = 3; };
+    show(); cleanup = clear;
+  },
+  timer(g){
+    $("g-body").innerHTML = `<p class="g-rule">${g.rule}</p><div class="g-timer" id="p-timer" style="font-size:120px">${g.sec}</div>
+      <div class="g-btns"><button class="g-main" id="p-start">시작</button><button id="p-reset">다시</button></div>
+      <div class="g-sub">끝나면 아래 팀 점수판에서 이긴 팀 점수를 더하십시오.</div>`;
+    $("p-start").onclick = () => runTimer(g.sec, $("p-timer"), () => { $("p-timer").textContent = "끝!"; });
+    $("p-reset").onclick = () => { stopTimer(); $("p-timer").classList.remove("end"); $("p-timer").textContent = g.sec; };
+  },
+  wheel(){
+    $("g-body").innerHTML = `<p class="g-rule">아래 칸에 한 줄에 한 명씩 이름을 적고 돌리기를 누르십시오.</p>
+      <canvas class="wheel" id="wh" width="420" height="420"></canvas><div class="g-word" id="wh-res" style="font-size:44px">&nbsp;</div>
+      <div class="g-btns"><button class="g-main" id="wh-spin">돌리기</button><button id="wh-remove">당첨자 빼기</button></div>
+      <textarea class="g-names" id="wh-names">${teams.map(t => esc(t.name)).join("\n")}</textarea>`;
+    const ctx = $("wh").getContext("2d"); let ang = 0, spinning = false, raf = null, last = "";
+    const COLORS = ["#000f9f","#005cff","#afe3ff","#00f793","#c5ff42","#ffffff"];
+    const names = () => $("wh-names").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const draw = () => { const ns = names(), n = Math.max(ns.length,1), r = 200, s = 2*Math.PI/n; ctx.clearRect(0,0,420,420);
+      ns.forEach((nm,i) => { const a0 = ang + i*s, a1 = a0 + s;
+        ctx.beginPath(); ctx.moveTo(210,210); ctx.arc(210,210,r,a0,a1); ctx.closePath(); ctx.fillStyle = COLORS[i%COLORS.length]; ctx.fill();
+        ctx.save(); ctx.translate(210,210); ctx.rotate((a0+a1)/2); ctx.fillStyle = i%COLORS.length >= 2 ? "#091b4c" : "#ffffff";
+        ctx.font = "bold 18px Pretendard, sans-serif"; ctx.textAlign = "right"; ctx.fillText(nm.slice(0,10), r-14, 6); ctx.restore(); });
+      ctx.fillStyle = "#c5ff42"; ctx.beginPath(); ctx.moveTo(196,0); ctx.lineTo(224,0); ctx.lineTo(210,28); ctx.closePath(); ctx.fill(); };
+    const winner = () => { const ns = names(), s = 2*Math.PI/ns.length; const a = ((-Math.PI/2 - ang) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI); return ns[Math.floor(a/s)]; };
+    $("wh-spin").onclick = () => { if(spinning || names().length < 2) return; spinning = true; $("wh-res").innerHTML = "&nbsp;";
+      const start = ang, total = 8*Math.PI + Math.random()*2*Math.PI, dur = 4000, t0 = performance.now();
+      const step = t => { const p = Math.min((t-t0)/dur, 1); ang = start + total*(1 - Math.pow(1-p, 3)); draw();
+        if(p < 1) raf = requestAnimationFrame(step); else { spinning = false; last = winner(); $("wh-res").textContent = last + " 당첨!"; } };
+      raf = requestAnimationFrame(step); };
+    $("wh-remove").onclick = () => { if(!last) return; const ns = names(), i = ns.indexOf(last); if(i >= 0){ ns.splice(i,1); $("wh-names").value = ns.join("\n"); } last = ""; $("wh-res").innerHTML = "&nbsp;"; draw(); };
+    $("wh-names").oninput = draw; draw(); cleanup = () => cancelAnimationFrame(raf);
+  },
+  race(){
+    $("g-body").innerHTML = `<p class="g-rule">아래 칸에 한 줄에 한 명씩 이름을 적고 출발을 누르십시오(최대 12명). 결승선을 먼저 넘은 사람이 당첨입니다.</p>
+      <div class="track" id="rc-track"></div><div class="g-word" id="rc-res" style="font-size:44px">&nbsp;</div>
+      <div class="g-btns"><button class="g-main" id="rc-go">출발</button></div>
+      <textarea class="g-names" id="rc-names">${teams.map(t => esc(t.name)).join("\n")}</textarea>`;
+    let iv = null;
+    const names = () => $("rc-names").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0,12);
+    const lay = () => { $("rc-track").innerHTML = names().map(n => `<div class="lane"><div class="runner">${esc(n)}</div></div>`).join(""); };
+    $("rc-go").onclick = () => { if(iv || names().length < 2) return; lay(); $("rc-res").innerHTML = "&nbsp;";
+      const rs = [...$("rc-track").querySelectorAll(".runner")], pos = rs.map(() => 0), W = $("rc-track").clientWidth - 40;
+      iv = setInterval(() => {
+        rs.forEach((r,i) => { pos[i] += Math.random()*18; r.style.left = pos[i] + "px"; });
+        const ends = rs.map((r,i) => pos[i] + r.offsetWidth);
+        const best = Math.max(...ends);
+        if(best >= W){ clearInterval(iv); iv = null; const w = ends.indexOf(best); rs[w].classList.add("win"); $("rc-res").textContent = rs[w].textContent + " 당첨!"; }
+      }, 60); };
+    $("rc-names").oninput = () => { if(!iv) lay(); }; lay(); cleanup = () => { clearInterval(iv); iv = null; };
+  },
+  award(){
+    const order = teams.map(t => ({...t})).sort((a,b) => b.score - a.score); let shown = 0;
+    $("g-body").innerHTML = `<p class="g-rule">오늘 모든 종목의 팀 점수를 합산한 순위입니다. 아래 순위부터 하나씩 공개합니다.</p>
+      <div class="podium" id="aw"></div><div class="g-btns"><button class="g-main" id="aw-next">다음 순위 공개</button></div>`;
+    const draw = () => { const vis = order.map((t,i) => ({...t, rank:i+1})).slice(order.length - shown);
+      $("aw").innerHTML = vis.length ? vis.map(t => `<div class="${t.rank===1?"first":""}"><span>${t.rank}위 ${esc(t.name)}${t.rank===1?" 종합 우승":""}</span><b>${t.score}점</b></div>`).join("")
+        : `<div><span>"다음 순위 공개"를 누르십시오</span></div>`;
+      $("aw-next").disabled = shown >= order.length; };
+    $("aw-next").onclick = () => { shown++; draw(); }; draw();
+  }
+};
+
+function openGame(id){
+  if(cleanup){ cleanup(); cleanup = null; } stopTimer();
+  const g = R.find(r => r.id === id);
+  $("g-title").textContent = g.name;
+  $("game").classList.add("on"); document.body.style.overflow = "hidden";
+  renderScore(); GAMES[g.type](g);
+}
+function closeGame(){
+  if(cleanup){ cleanup(); cleanup = null; } stopTimer();
+  $("game").classList.remove("on"); document.body.style.overflow = "";
+}
+document.addEventListener("keydown", e => { if(e.key === "Escape" && $("game").classList.contains("on")) closeGame(); });
+
+let recTab = "전체";
+function renderRec(){
+  $("rec-tabs").innerHTML = REC_KINDS.map(k => `<button class="${k===recTab?"on":""}" onclick="recTab='${k}';renderRec()">${k}</button>`).join("");
+  $("rec-grid").innerHTML = R.filter(r => recTab === "전체" || r.kind === recTab).map(r =>
+    `<button class="ri" onclick="openGame('${r.id}')"><span class="kind">${r.kind}</span><b>${r.name}</b><p>${r.desc}</p>
+      <div class="m">${r.place} · ${r.mins}분</div><span class="run">바로 실행</span></button>`).join("");
+}
+
+renderOcc(); renderGrid(); renderRec(); route();
+</script>
+</body>
+</html>
