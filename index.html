@@ -644,7 +644,15 @@ const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.flo
 const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 const toCho = s => [...s].map(c => { const k=c.charCodeAt(0)-44032; return k>=0&&k<11172 ? CHO[Math.floor(k/588)] : c; }).join("");
 
-const BODY_WORDS = ["커피 타기","복사기 고장","출근길 지하철","회식 건배","택배 받기","골프 스윙","화상 회의","졸음 참기","키보드 치기","엘리베이터","단체 사진","발표하기","넥타이 매기","라면 끓이기","노래방","낚시","요가","줄다리기","우산 펴기","택시 잡기","볼링","김장하기","청소기 돌리기","셀카 찍기"];
+const BODY_TOPICS = {
+  "회사 생활": ["커피 타기","복사기 고장","출근길 지하철","회식 건배","택배 받기","화상 회의","졸음 참기","키보드 치기","엘리베이터","단체 사진","발표하기","넥타이 매기","야근하기","명함 교환","결재 받기","점심 메뉴 고르기"],
+  "운동과 스포츠": ["골프 스윙","볼링","줄다리기","수영","양궁","펜싱","역도","컬링","스키","탁구","배드민턴","태권도","피겨스케이팅","농구 덩크슛","축구 승부차기","야구 홈런"],
+  "동물": ["펭귄","캥거루","고릴라","코끼리","기린","뱀","독수리","거북이","문어","원숭이","토끼","사자","닭","게","나무늘보","강아지"],
+  "직업": ["소방관","요리사","치과의사","지휘자","마술사","미용사","택배기사","경찰관","사진작가","바리스타","비행기 조종사","발레리나","화가","목수","아나운서","농부"],
+  "집안일과 일상": ["라면 끓이기","김장하기","청소기 돌리기","셀카 찍기","우산 펴기","택시 잡기","빨래 널기","설거지","이불 개기","양치질","머리 말리기","다림질","장보기","계란 프라이","화분 물 주기","아기 재우기"],
+  "취미와 놀이": ["노래방","낚시","요가","텐트 치기","등산","피아노 치기","기타 치기","드럼 치기","뜨개질","춤추기","줄넘기","연날리기","눈사람 만들기","썰매 타기","모래성 쌓기","보드게임"],
+  "명절과 연말": ["산타클로스","케이크 촛불 끄기","선물 포장","수상 소감","폭죽 터뜨리기","제야의 종","떡국 먹기","세배","윷놀이","송편 빚기","트리 장식","눈싸움","건배사","레드카펫 걷기","새해 일출 보기","복주머니"]
+};
 const PHONE_WORDS = ["회의록","결재 서류","연차 신청","프린터","월급날","명함 교환","엑셀 함수","출장 가방","탕비실","화이트보드","포스트잇","비밀번호","스테이플러","아메리카노","주차장","노트북 충전기"];
 const FOUR_WORDS = ["점심시간","커피믹스","주간회의","연말정산","신입사원","재택근무","팀장회의","월말결산","분기목표","업무일지","출근시간","퇴근시간"];
 const CHO_WORDS = ["회의실","출장","야근","점심시간","월급날","보고서","회식","연차","워크숍","결재","명함","프린터","탕비실","포스트잇","아메리카노","주간회의","엑셀","노트북","재택근무","퇴근"];
@@ -770,8 +778,8 @@ const OX_Q = [
 
 const REC_KINDS = ["전체","말과 몸으로","화면으로","몸 쓰는 놀이","추첨과 시상"];
 const R = [
-  {id:"speed-body", kind:"말과 몸으로", name:"몸으로 설명하기", desc:"한 사람이 말없이 몸으로 설명하고 팀이 제시어를 맞힙니다.", place:"실내", mins:15, type:"word", words:BODY_WORDS, sec:90,
-   rule:"설명하는 사람만 화면을 봅니다. 말과 소리 없이 몸으로만 설명하고, 팀이 맞히면 정답을 누릅니다. 어려우면 패스합니다."},
+  {id:"speed-body", kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
+   rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
   {id:"chosung", kind:"말과 몸으로", name:"초성 퀴즈 대전", desc:"화면의 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
   {id:"headphone", kind:"말과 몸으로", name:"헤드폰 전달 게임", desc:"큰 음악이 나오는 헤드폰을 쓰고 입 모양만으로 단어를 끝까지 전합니다.", place:"실내", mins:15, type:"word", words:PHONE_WORDS, sec:120,
    rule:"첫 사람만 화면을 봅니다. 큰 음악이 나오는 헤드폰을 쓴 다음 사람에게 입 모양으로만 전하고, 마지막 사람이 외친 답이 맞으면 정답을 누릅니다."},
@@ -825,21 +833,28 @@ function showResults(id, rec, fmt, cmp){
 
 const GAMES = {
   word(g){
-    let deck = shuffle(g.words), i = 0, turn = 0, got = 0;
+    const T = g.topics, ALL = "전체 섞기";
+    let topic = "", words = T ? [] : g.words, deck = shuffle(words), i = 0, turn = 0, got = 0;
     $("g-body").innerHTML = `<p class="g-rule">${g.rule}</p>
+      ${T ? `<div class="g-btns" id="w-topics">${[...Object.keys(T), ALL].map(t => `<button data-t="${t}">${t}${t===ALL?"":" ("+T[t].length+")"}</button>`).join("")}</div><div class="g-sub" id="w-topic">주제를 먼저 고르십시오</div>` : ""}
       <div class="g-turn">지금 차례 <b id="w-team"></b> · 맞힌 개수 <b id="w-got">0</b></div>
       <div class="g-timer" id="w-timer">${g.sec}</div>
-      <div class="g-word" id="w-word">시작을 누르십시오</div>
-      <div class="g-btns"><button class="g-main" id="w-start">시작</button><button id="w-ok" disabled>정답 +1</button><button id="w-pass" disabled>패스</button><button id="w-next">다음 팀</button></div>`;
+      <div class="g-word" id="w-word">${T ? "주제를 고르십시오" : "시작을 누르십시오"}</div>
+      <div class="g-btns"><button class="g-main" id="w-start" ${T ? "disabled" : ""}>시작</button><button id="w-ok" disabled>정답 +1</button><button id="w-pass" disabled>패스</button><button id="w-next">다음 팀</button></div>`;
     const show = () => { $("w-team").textContent = teams[curTeam(turn)].name; $("w-got").textContent = got; };
-    const nextWord = () => { if(i >= deck.length){ deck = shuffle(g.words); i = 0; } $("w-word").textContent = deck[i++]; };
-    const setLive = v => { $("w-ok").disabled = !v; $("w-pass").disabled = !v; $("w-start").disabled = v; };
+    const nextWord = () => { if(i >= deck.length){ deck = shuffle(words); i = 0; } $("w-word").textContent = deck[i++]; };
+    let live = false;
+    const setLive = v => { live = v; $("w-ok").disabled = !v; $("w-pass").disabled = !v; $("w-start").disabled = v || (T && !topic); };
+    if(T) $("w-topics").onclick = e => { const t = e.target.dataset.t; if(!t || live) return;
+      topic = t; words = t === ALL ? Object.values(T).flat() : T[t]; deck = shuffle(words); i = 0;
+      [...$("w-topics").children].forEach(b => b.classList.toggle("g-main", b.dataset.t === t));
+      $("w-topic").textContent = "주제: " + t; $("w-word").textContent = "시작을 누르십시오"; setLive(false); };
     $("w-start").onclick = () => { got = 0; show(); setLive(true); nextWord();
       runTimer(g.sec, $("w-timer"), () => { setLive(false); $("w-word").textContent = `시간 끝, ${got}개를 맞혔습니다`; }); };
     $("w-ok").onclick = () => { got++; addScore(curTeam(turn), 1); show(); nextWord(); };
     $("w-pass").onclick = nextWord;
     $("w-next").onclick = () => { stopTimer(); setLive(false); turn++; got = 0; show();
-      $("w-timer").textContent = g.sec; $("w-timer").classList.remove("end"); $("w-word").textContent = "시작을 누르십시오"; };
+      $("w-timer").textContent = g.sec; $("w-timer").classList.remove("end"); $("w-word").textContent = (T && !topic) ? "주제를 고르십시오" : "시작을 누르십시오"; };
     show();
   },
   cho(){
