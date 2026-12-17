@@ -104,6 +104,10 @@ header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1p
 .ri{border:1px solid var(--g200);border-radius:var(--r);padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.15s;background:var(--white)}
 .ri:hover{border-color:var(--g400);transform:translateY(-2px)}
 .ri .kind{font-size:12px;font-weight:700;color:var(--blue)}
+.ri .tags{display:flex;gap:6px;flex-wrap:wrap}
+.ri .org{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--deepblue);color:var(--deepblue);background:var(--white);font-size:12px;font-weight:800;padding:2px 8px 2px 3px;border-radius:999px}
+.ri .org i{font-style:normal;width:16px;height:16px;border-radius:50%;background:var(--deepblue);color:var(--lime);font-size:10px;display:grid;place-items:center}
+.ri.orig{background:linear-gradient(180deg,#f2f5ff 0,var(--white) 60%)}
 .ri.best{border:2px solid var(--navy)}
 .ri .bdg{align-self:flex-start;background:var(--lime);color:var(--navy);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px}
 .ri b{font-size:18px;color:var(--navy);letter-spacing:-0.03em}
@@ -117,6 +121,7 @@ header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1p
 .game.on{display:flex}
 .g-top{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.18)}
 .g-top b{font-size:22px;color:var(--lime);flex:1}
+.g-top .g-org{display:inline-block;margin-left:10px;vertical-align:middle;border:1px solid var(--lime);color:var(--lime);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
 .g-top button{border:1px solid rgba(255,255,255,.3);border-radius:var(--r);padding:8px 14px;font-weight:700}
 .g-body{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
 .g-rule{font-size:17px;color:var(--g400);max-width:780px}
@@ -806,7 +811,7 @@ const REC_KINDS = ["전체","말과 몸으로","화면으로","몸 쓰는 놀이
 const R = [
   {id:"speed-body", best:1, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
-  {id:"chosung", best:3, kind:"말과 몸으로", name:"초성 퀴즈 대전", desc:"화면의 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
+  {id:"chosung", best:3, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
   {id:"headphone", kind:"말과 몸으로", name:"헤드폰 전달 게임", desc:"큰 음악이 나오는 헤드폰을 쓰고 입 모양만으로 단어를 끝까지 전합니다.", place:"실내", mins:15, type:"word", words:PHONE_WORDS, sec:120,
    rule:"첫 사람만 화면을 봅니다. 큰 음악이 나오는 헤드폰을 쓴 다음 사람에게 입 모양으로만 전하고, 마지막 사람이 외친 답이 맞으면 정답을 누릅니다."},
   {id:"one-voice", kind:"말과 몸으로", name:"동시에 한 글자씩", desc:"네 명이 한 글자씩 동시에 외친 단어를 다른 팀이 맞힙니다.", place:"실내", mins:10, type:"word", words:FOUR_WORDS, sec:60,
@@ -1065,7 +1070,7 @@ const GAMES = {
 function openGame(id){
   if(cleanup){ cleanup(); cleanup = null; } stopTimer();
   const g = R.find(r => r.id === id);
-  $("g-title").textContent = g.name;
+  $("g-title").innerHTML = esc(g.name) + (g.orig ? `<span class="g-org">가인지 오리지널</span>` : "");
   $("game").classList.add("on"); document.body.style.overflow = "hidden";
   renderScore(); GAMES[g.type](g);
 }
@@ -1081,7 +1086,7 @@ function renderRec(){
   const list = R.filter(r => recTab === "전체" || r.kind === recTab)
     .map((r, i) => [r, i]).sort((a, b) => (a[0].best || 99) - (b[0].best || 99) || a[1] - b[1]).map(x => x[0]);
   $("rec-grid").innerHTML = list.map(r =>
-    `<button class="ri${r.best?" best":""}" onclick="openGame('${r.id}')">${r.best?`<span class="bdg">베스트 ${r.best}</span>`:""}<span class="kind">${r.kind}</span><b>${r.name}</b><p>${r.desc}</p>
+    `<button class="ri${r.best?" best":""}${r.orig?" orig":""}" onclick="openGame('${r.id}')">${r.best||r.orig?`<span class="tags">${r.best?`<span class="bdg">베스트 ${r.best}</span>`:""}${r.orig?`<span class="org"><i>G</i>가인지 오리지널</span>`:""}</span>`:""}<span class="kind">${r.kind}</span><b>${r.name}</b><p>${r.desc}</p>
       <div class="m">${r.place} · ${r.mins}분</div><span class="run">바로 실행</span></button>`).join("");
 }
 
