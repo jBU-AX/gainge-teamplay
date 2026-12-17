@@ -308,6 +308,74 @@ body.show-detail #detail{display:block}
   .two{grid-template-columns:1fr}
   .dhero .big{font-size:34px}
 }
+/* 우리 회사 맞춤 설정 */
+.cust{border:1px solid var(--g200);border-radius:var(--r);background:var(--white);margin-bottom:24px}
+.cust summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 20px}
+.cust summary::-webkit-details-marker{display:none}
+.cust summary b{font-size:18px;color:var(--navy)}
+.cust summary .nw{background:var(--deepblue);color:var(--lime);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px}
+.cust summary #cu-sum{flex:1;font-size:14px;color:var(--g700);min-width:220px}
+.cust summary::after{content:"열기";font-size:14px;font-weight:700;color:var(--blue)}
+.cust[open] summary::after{content:"닫기"}
+.cust-body{padding:0 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cust-body label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--navy)}
+.cust-body label.wide{grid-column:1/-1}
+.cust-body small{font-weight:500;color:var(--g700)}
+.cust-body input,.cust-body textarea{font:inherit;font-size:15px;font-weight:400;border:1px solid var(--g200);border-radius:var(--r);padding:10px;color:var(--navy)}
+.cust-btns{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cust-btns button{border:1px solid var(--g200);border-radius:var(--r);padding:10px 16px;font-weight:700}
+.cust-btns .pri{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.cust-btns span{font-size:14px;color:var(--blue);font-weight:600}
+.cust-note{grid-column:1/-1;font-size:13px;color:var(--g700)}
+.ri .bdg.nw{background:var(--deepblue);color:var(--lime)}
+.g-top .g-ev{display:block;font-size:13px;color:var(--sky);font-weight:600}
+/* 휴대폰 참여 퀴즈: 진행 화면 */
+.lv-join{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.lv-qr{width:220px;height:220px;background:var(--white);border-radius:var(--r);padding:8px}
+.lv-qr svg{width:100%;height:100%;display:block}
+.lv-info{text-align:left;display:flex;flex-direction:column;gap:10px}
+.lv-url{font-size:18px;color:var(--white);word-break:break-all;max-width:440px}
+.lv-code{font-size:20px;color:var(--sky)}
+.lv-code b{font-size:40px;color:var(--lime);letter-spacing:.12em;margin-left:8px}
+.lv-bar{font-size:15px;color:var(--sky)}
+.lv-players{display:flex;flex-direction:column;gap:6px;max-width:900px;font-size:15px}
+.lv-players div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.lv-players span{background:rgba(255,255,255,.1);padding:3px 10px;border-radius:999px}
+.lv-players span.off{opacity:.4}
+.lv-empty{color:var(--g400)}
+.rlist small{color:var(--sky);font-size:14px;margin-left:6px}
+/* 휴대폰 참여 퀴즈: 참가자 휴대폰 화면 */
+.phone-app{display:none}
+body.phone{background:var(--navy)}
+body.phone > *:not(#phone){display:none !important}
+body.phone .phone-app{display:flex !important;flex-direction:column;min-height:100vh;color:var(--white);background:var(--navy)}
+.ph-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.18)}
+.ph-top b{color:var(--lime);font-size:18px}
+.ph-top span{flex:1;font-size:14px;color:var(--sky);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-top small{font-size:12px;color:var(--g400)}
+.ph-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 20px;text-align:center}
+.ph-main h2{font-size:22px}
+.ph-in{font:inherit;font-size:20px;padding:14px;border-radius:var(--r);border:none;width:100%;text-align:center}
+.ph-teams{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ph-teams button,.ph-btn{border:1px solid rgba(255,255,255,.35);border-radius:var(--r);padding:14px;font-weight:700;font-size:17px;color:var(--white)}
+.ph-teams button.on{background:var(--sky);color:var(--deepblue);border-color:var(--sky)}
+.ph-btn{background:var(--lime);color:var(--deepblue);border-color:var(--lime);font-size:19px}
+.ph-btn:disabled{opacity:.4}
+.ph-msg{font-size:18px;color:var(--g400)}
+.ph-ok{font-size:24px;font-weight:800;color:var(--mint)}
+.ph-n{font-size:15px;color:var(--sky)}
+.ph-q{font-size:22px;font-weight:700;line-height:1.4}
+.ph-cho{font-size:44px;font-weight:800;letter-spacing:.1em}
+.ph-ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph-ox button{aspect-ratio:1;border-radius:16px;font-size:72px;font-weight:900;color:var(--white)}
+.ph-ox .o{background:var(--blue)}
+.ph-ox .x{background:#e5484d}
+.ph-big{font-size:44px;font-weight:900}
+.ph-big.ok{color:var(--lime)}
+.ph-big.no{color:#ff8a8a}
+.ph-score{font-size:20px;font-weight:700;color:var(--lime)}
+.ph-sm{font-size:15px;color:var(--g400)}
+@media(max-width:560px){.cust-body{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -338,7 +406,7 @@ body.show-detail #detail{display:block}
           <div class="tag">A · 직접 진행</div>
           <h2>레크리에이션 이용권</h2>
           <div class="who">담당자가 노트북 한 대로 바로 진행합니다. 상담이 필요 없습니다.</div>
-          <ul><li>게임 16종과 팀 점수판, 종합 시상식</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
+          <ul><li>게임 17종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
           <div class="pr"><div><b>59,000원</b><small>한 행사 이용권 (예시)</small></div><a class="go2" href="#recreation">레크리에이션 바로 쓰기</a></div>
         </div>
         <div class="path svc">
@@ -356,7 +424,7 @@ body.show-detail #detail{display:block}
     <div class="zone-head z-self"><div class="wrap"><div class="zh"><span class="zl">A · 직접 진행</span><b>레크리에이션 이용권</b><span class="d">상담 없이 오늘 바로 씁니다</span></div></div></div>
     <section class="rec">
       <div class="wrap">
-        <h2 class="sec-title">이용권 하나로 레크리에이션 16종을 모두 씁니다</h2>
+        <h2 class="sec-title">이용권 하나로 레크리에이션 17종을 모두 씁니다</h2>
         <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
         <div class="steps3">
           <div class="step"><div class="n">01</div><b>이용권 받기</b><p>결제하면 바로 모든 종목이 열립니다.</p></div>
@@ -365,9 +433,21 @@ body.show-detail #detail{display:block}
         </div>
         <div class="pass">
           <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
-          <ul><li>레크리에이션 16종 전부</li><li>팀 점수판과 종합 시상식</li><li>인원 제한 없이 큰 화면 하나로 진행</li></ul>
+          <ul><li>레크리에이션 17종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
           <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
         </div>
+        <details class="cust" id="cust">
+          <summary><b>우리 회사 맞춤 설정</b><span class="nw">맞춤</span><span id="cu-sum"></span></summary>
+          <div class="cust-body">
+            <label>회사 이름<input id="cu-company" maxlength="20" placeholder="예: 가나다상사"></label>
+            <label>행사 이름<input id="cu-event" maxlength="30" placeholder="예: 2026 송년회"></label>
+            <label class="wide">초성 퀴즈 문제 <small>한 줄에 하나씩 "정답 / 힌트"로 적습니다. 힌트는 빼도 됩니다.</small><textarea id="cu-cho" rows="5" placeholder="핵심가치 / 우리 회사가 가장 중요하게 여기는 행동 기준&#10;탕비실 / 커피와 간식이 있는 곳"></textarea></label>
+            <label class="wide">OX 문제 <small>한 줄에 하나씩 "문장 / O 또는 X / 해설"로 적습니다.</small><textarea id="cu-ox" rows="4" placeholder="주간 회의는 월요일 아침에 한다 / O / 매주 월요일 9시에 모입니다"></textarea></label>
+            <label class="wide">몸으로 설명할 단어 <small>한 줄에 하나씩 적거나 쉼표로 나눕니다.</small><textarea id="cu-body" rows="3" placeholder="주간 회의, 법인카드 결제, 회식 건배사"></textarea></label>
+            <div class="cust-btns"><button class="pri" id="cu-save">저장하고 게임에 넣기</button><button id="cu-sample">예시로 채우기</button><button id="cu-clear">모두 비우기</button><span id="cu-msg"></span></div>
+            <p class="cust-note">회사 이름과 행사 이름은 진행 화면 위쪽에 뜹니다. 넣은 문제는 초성 퀴즈, OX 서바이벌, 몸으로 설명하기, 휴대폰 참여 퀴즈에 회사 이름 묶음으로 들어갑니다. 입력한 내용은 이 노트북의 브라우저에만 저장됩니다.</p>
+          </div>
+        </details>
         <div class="rec-tabs" id="rec-tabs"></div>
         <div class="rec-grid" id="rec-grid"></div>
         <div class="cross"><span>진행자까지 맡기고 싶으십니까? 가인지 진행자가 현장에서 처음부터 끝까지 진행합니다.</span><a href="#workshop">B · 워크숍 진행 의뢰 보기</a></div>
@@ -489,6 +569,7 @@ body.show-detail #detail{display:block}
   <div class="g-score" id="g-score"></div>
 </div>
 
+<div class="phone-app" id="phone"><div class="ph-top"><b>팀플레이</b><span id="ph-title"></span><small>코드 <span id="ph-code"></span></small></div><div class="ph-main" id="ph-main"></div></div>
 <script>
 const OCCASIONS = [
   {id:"workshop", name:"팀 워크숍", desc:"부서 단합, 분기 워크숍"},
@@ -807,16 +888,17 @@ const OX_LEVELS = [
   ]}
 ];
 
-const REC_KINDS = ["전체","말과 몸으로","화면으로","몸 쓰는 놀이","추첨과 시상"];
+const REC_KINDS = ["전체","휴대폰 참여","말과 몸으로","화면으로","몸 쓰는 놀이","추첨과 시상"];
 const R = [
-  {id:"speed-body", best:1, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
+  {id:"live-quiz", best:1, isNew:true, kind:"휴대폰 참여", name:"휴대폰 참여 퀴즈", desc:"참가자가 QR로 들어와 각자 휴대폰으로 OX와 초성 문제를 풉니다. 맞힌 사람과 순위가 큰 화면에 바로 뜹니다.", place:"실내", mins:20, type:"live"},
+  {id:"speed-body", best:2, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
   {id:"chosung", best:3, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
   {id:"headphone", kind:"말과 몸으로", name:"헤드폰 전달 게임", desc:"큰 음악이 나오는 헤드폰을 쓰고 입 모양만으로 단어를 끝까지 전합니다.", place:"실내", mins:15, type:"word", words:PHONE_WORDS, sec:120,
    rule:"첫 사람만 화면을 봅니다. 큰 음악이 나오는 헤드폰을 쓴 다음 사람에게 입 모양으로만 전하고, 마지막 사람이 외친 답이 맞으면 정답을 누릅니다."},
   {id:"one-voice", kind:"말과 몸으로", name:"동시에 한 글자씩", desc:"네 명이 한 글자씩 동시에 외친 단어를 다른 팀이 맞힙니다.", place:"실내", mins:10, type:"word", words:FOUR_WORDS, sec:60,
    rule:"외치는 팀 네 사람만 화면을 봅니다. 네 글자를 한 글자씩 나눠 맡아 동시에 외치고, 다른 팀이 맞히면 정답을 누릅니다. 맞힌 팀 점수는 아래 점수판에서 더하십시오."},
-  {id:"ox", best:2, kind:"말과 몸으로", name:"OX 서바이벌", desc:"O, X 자리로 움직여 마지막까지 남는 사람이 이깁니다. 문제가 쉬움, 보통, 어려움 순서로 점점 어려워집니다.", place:"실내·실외", mins:15, type:"ox"},
+  {id:"ox", kind:"말과 몸으로", name:"OX 서바이벌", desc:"O, X 자리로 움직여 마지막까지 남는 사람이 이깁니다. 문제가 쉬움, 보통, 어려움 순서로 점점 어려워집니다.", place:"실내·실외", mins:15, type:"ox"},
   {id:"tap", kind:"화면으로", name:"10초 연타 대결", desc:"팀 대표가 10초 동안 화면의 버튼을 가장 많이 누릅니다.", place:"실내", mins:10, type:"tap"},
   {id:"number", kind:"화면으로", name:"숫자 순서 찾기", desc:"뒤섞인 1부터 16까지를 순서대로 가장 빨리 누릅니다.", place:"실내", mins:10, type:"number"},
   {id:"react", kind:"화면으로", name:"반응 속도 대결", desc:"화면 색이 바뀌는 순간 가장 빨리 누른 팀이 이깁니다.", place:"실내", mins:10, type:"react"},
@@ -864,7 +946,7 @@ function showResults(id, rec, fmt, cmp){
 
 const GAMES = {
   word(g){
-    const T = g.topics, ALL = "전체 섞기";
+    const T = g.topics ? bodyTopics() : null, ALL = "전체 섞기";
     let topic = "", words = T ? [] : g.words, deck = shuffle(words), i = 0, turn = 0, got = 0;
     $("g-body").innerHTML = `<p class="g-rule">${g.rule}</p>
       ${T ? `<div class="g-btns" id="w-topics">${[...Object.keys(T), ALL].map(t => `<button data-t="${t}">${t}${t===ALL?"":" ("+T[t].length+")"}</button>`).join("")}</div><div class="g-sub" id="w-topic">주제를 먼저 고르십시오</div>` : ""}
@@ -889,6 +971,7 @@ const GAMES = {
     show();
   },
   cho(){
+    const CHO_SETS = choSets();
     let setName = Object.keys(CHO_SETS)[0], deck = [], i = 0, n = 0, word = "", hint = "", scored = false;
     $("g-body").innerHTML = `<p class="g-rule">초성을 보고 답을 먼저 외친 팀이 1점을 얻습니다. 어려우면 힌트를 여십시오. 맞힌 팀의 버튼을 누르십시오.</p>
       <div class="g-btns" id="c-sets">${Object.keys(CHO_SETS).map(s => `<button data-s="${s}">${s} (${CHO_SETS[s].length})</button>`).join("")}</div>
@@ -909,6 +992,7 @@ const GAMES = {
     $("c-next").onclick = next; markSet(); next();
   },
   ox(){
+    const OX_LEVELS = oxLevels();
     let lv = 0, qs = shuffle(OX_LEVELS[0].q), i = 0, cur = null, total = 0;
     $("g-body").innerHTML = `<p class="g-rule">모두 일어나 O 또는 X 쪽으로 움직입니다. 정답을 공개하면 틀린 사람은 자리에 앉습니다. 문제는 쉬움, 보통, 어려움 순서로 어려워지고, 마지막까지 서 있는 사람이 이깁니다.</p>
       <div class="g-btns" id="o-lv">${OX_LEVELS.map((L,k) => `<button data-l="${k}">${L.name} (${L.q.length})</button>`).join("")}</div>
@@ -1067,10 +1151,269 @@ const GAMES = {
   }
 };
 
+/* 우리 회사 맞춤 설정: 이 브라우저에만 저장한다 */
+const CUST_KEY = "teamplay-custom";
+let CUST = (() => { try { return JSON.parse(localStorage.getItem(CUST_KEY)) || {}; } catch(e){ return {}; } })();
+const custName = () => (CUST.company || "").trim();
+const custLabel = () => [CUST.company, CUST.event].map(s => (s || "").trim()).filter(Boolean).join(" · ");
+const custTag = () => custName() || "우리 회사";
+const splitLines = s => String(s || "").split("\n").map(l => l.trim()).filter(Boolean);
+const clean = s => String(s || "").replace(/[<>"&]/g, "").trim();
+function parseCust(raw){
+  const bad = [];
+  const cho = splitLines(raw.cho).map(l => { const [w, h = ""] = l.split("/").map(clean); return w ? [w, h] : null; }).filter(Boolean);
+  const ox = splitLines(raw.ox).map(l => {
+    const [s, a = "", e = ""] = l.split("/").map(clean);
+    const v = /^(o|ㅇ|참|맞)/i.test(a) ? true : /^(x|거짓|틀)/i.test(a) ? false : null;
+    if(!s || v === null){ bad.push(l); return null; } return [s, v, e];
+  }).filter(Boolean);
+  const body = splitLines(raw.body).flatMap(l => l.split(",")).map(clean).filter(Boolean);
+  return {company: clean(raw.company).slice(0, 20), event: clean(raw.event).slice(0, 30), cho, ox, body, bad};
+}
+const choSets = () => (CUST.cho && CUST.cho.length) ? Object.assign({[custTag() + " 문제"]: CUST.cho}, CHO_SETS) : CHO_SETS;
+const oxLevels = () => (CUST.ox && CUST.ox.length) ? [...OX_LEVELS, {name: "보너스 · " + custTag(), q: CUST.ox}] : OX_LEVELS;
+const bodyTopics = () => (CUST.body && CUST.body.length) ? Object.assign({[custTag()]: CUST.body}, BODY_TOPICS) : BODY_TOPICS;
+function custSummary(msg){
+  const c = (CUST.cho || []).length, o = (CUST.ox || []).length, b = (CUST.body || []).length;
+  $("cu-sum").textContent = (c + o + b) ? `${custTag()} 문제 ${c + o + b}개가 들어가 있습니다. 초성 ${c}, OX ${o}, 몸으로 ${b}`
+    : "회사 이름과 사내 용어를 넣으면 초성 퀴즈, OX, 몸으로 설명하기, 휴대폰 퀴즈에 우리 회사 문제가 나옵니다.";
+  if(msg !== undefined) $("cu-msg").textContent = msg;
+}
+function fillCust(c){
+  const r = c.raw || {};
+  $("cu-company").value = c.company || ""; $("cu-event").value = c.event || "";
+  $("cu-cho").value = r.cho || ""; $("cu-ox").value = r.ox || ""; $("cu-body").value = r.body || "";
+}
+function saveCust(){
+  const raw = {company: $("cu-company").value, event: $("cu-event").value, cho: $("cu-cho").value, ox: $("cu-ox").value, body: $("cu-body").value};
+  const p = parseCust(raw);
+  CUST = {company: p.company, event: p.event, cho: p.cho, ox: p.ox, body: p.body, raw: {cho: raw.cho, ox: raw.ox, body: raw.body}};
+  try { localStorage.setItem(CUST_KEY, JSON.stringify(CUST)); } catch(e){}
+  custSummary(p.bad.length ? `저장했습니다. OX ${p.bad.length}줄은 O 또는 X를 찾지 못해 뺐습니다.` : "저장했습니다. 게임을 열면 바로 나옵니다.");
+}
+const CUST_SAMPLE = {company: "가나다상사", event: "2026 송년회", raw: {
+  cho: "핵심가치 / 우리 회사가 가장 중요하게 여기는 행동 기준\n주간 회의 / 매주 월요일 아침에 하는 회의\n탕비실 / 커피와 간식이 있는 곳\n법인카드 / 회사 비용을 낼 때 쓰는 카드\n분기 워크숍 / 석 달에 한 번 모이는 자리\n신입사원 / 올해 새로 들어온 동료\n연차 / 쉬고 싶을 때 쓰는 휴가",
+  ox: "우리 회사 탕비실에는 커피 머신이 있다 / O / 예시 문제입니다. 우리 회사 사실로 바꾸십시오.\n주간 회의는 금요일 오후에 한다 / X / 예시 문제입니다. 월요일 아침에 합니다.\n올해 우리 회사에 새로 들어온 사람은 10명이 넘는다 / O / 예시 문제입니다.",
+  body: "주간 회의, 법인카드 결제, 회식 건배사, 탕비실 커피 타기, 엘리베이터 인사, 연차 신청"}};
+function initCust(){
+  if(!$("cust")) return;
+  fillCust(CUST); custSummary("");
+  $("cu-save").onclick = saveCust;
+  $("cu-sample").onclick = () => { fillCust(CUST_SAMPLE); saveCust(); };
+  $("cu-clear").onclick = () => { fillCust({}); custSummary("비웠습니다. 저장을 누르면 게임에서도 빠집니다."); };
+}
+
+/* 휴대폰 참여 퀴즈: 진행자 노트북이 방을 열고 휴대폰이 직접(P2P) 접속한다. 서버 없이 PeerJS 공개 중계로 서로를 찾는다 */
+const LIBS = {peer: "https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js", qr: "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"};
+const loadedJS = {};
+const loadJS = src => loadedJS[src] || (loadedJS[src] = new Promise((ok, no) => {
+  const s = document.createElement("script"); s.src = src; s.onload = ok;
+  s.onerror = () => { delete loadedJS[src]; s.remove(); no(new Error("load")); }; document.head.appendChild(s); }));
+const LIVE_PREFIX = "gainge-teamplay-";
+const newCode = () => Array.from({length: 5}, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join("");
+const normAns = s => String(s).replace(/[\s.,!?·()'"\-]/g, "").toLowerCase();
+const LIVE_SEC = {ox: 10, cho: 20};
+
+GAMES.live = function(){
+  let peer = null, code = "", dead = false, mode = "ox", setIdx = 0, deck = [], di = 0, q = null, qn = 0, open = false, t0 = 0, reflected = false;
+  const players = new Map();
+  $("g-body").innerHTML = `<p class="g-rule">참가자가 각자 휴대폰으로 답합니다. 맞히면 100점이고 빨리 맞힐수록 최대 50점을 더 받습니다. 마지막에 팀별 평균 점수로 팀 점수판에 3, 2, 1점을 더합니다.</p>
+    <div class="lv-join" id="lv-join"><div class="lv-qr" id="lv-qr"></div><div class="lv-info"><div class="g-sub">휴대폰 카메라로 QR을 찍으면 바로 들어옵니다</div><div class="lv-url" id="lv-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="lv-code">-----</b></div></div></div>
+    <div class="lv-bar" id="lv-bar" style="display:none"></div><div class="lv-players" id="lv-players"></div>
+    <div id="lv-setup"><div class="g-btns" id="lv-mode"><button data-m="ox">OX 퀴즈</button><button data-m="cho">초성 퀴즈</button></div><div class="g-btns" id="lv-sets" style="margin-top:10px"></div></div>
+    <div id="lv-stage" style="display:none;flex-direction:column;align-items:center;gap:12px"><div class="g-sub" id="lv-n"></div><div class="g-word" id="lv-q" style="font-size:clamp(30px,5vw,64px)"></div><div class="g-rule" id="lv-h"></div><div class="g-timer" id="lv-timer"></div><div class="g-sub" id="lv-cnt"></div><div class="g-sub" id="lv-a" style="font-size:30px;font-weight:800;color:var(--lime)"></div><div class="rlist" id="lv-top"></div></div>
+    <div class="g-btns"><button class="g-main" id="lv-go" disabled>첫 문제 내기</button><button id="lv-hint" style="display:none">힌트 보기</button><button id="lv-lock" disabled>마감</button><button id="lv-rank" disabled>전체 순위</button><button id="lv-team" disabled>팀 점수에 반영</button><button id="lv-lobby" style="display:none">참여 화면, 문제 종류</button></div>`;
+  const send = (c, m) => { try { if(c && c.open) c.send(m); } catch(e){} };
+  const all = m => players.forEach(p => send(p.conn, m));
+  const list = () => [...players.values()];
+  const ranked = () => list().sort((a, b) => b.score - a.score);
+  const live = p => p.conn && p.conn.open;
+  const sets = () => mode === "ox" ? [{name: "쉬움부터 순서대로", q: null}, ...oxLevels()] : Object.entries(choSets()).map(([name, q]) => ({name, q}));
+  const makeDeck = () => { const s = sets()[setIdx]; return (mode === "ox" && !s.q) ? oxLevels().flatMap(L => shuffle(L.q)) : shuffle(s.q); };
+  const renderSets = () => {
+    [...$("lv-mode").children].forEach(b => b.classList.toggle("g-main", b.dataset.m === mode));
+    $("lv-sets").innerHTML = sets().map((s, k) => `<button data-k="${k}" class="${k === setIdx ? "g-main" : ""}">${esc(s.name)}${s.q ? " (" + s.q.length + ")" : ""}</button>`).join("");
+  };
+  const renderPlayers = () => {
+    const ps = list();
+    $("lv-players").innerHTML = teams.map((t, k) => { const m = ps.filter(p => p.team === k);
+      return m.length ? `<div><b>${esc(t.name)} ${m.length}명</b>${m.map(p => `<span class="${live(p) ? "" : "off"}">${esc(p.name)}</span>`).join("")}</div>` : ""; }).join("")
+      || `<div class="lv-empty">아직 들어온 사람이 없습니다</div>`;
+    $("lv-bar").textContent = code ? `참여 코드 ${code} · ${ps.filter(live).length}명 접속 중` : "";
+    if(!open) $("lv-go").disabled = !peer || !ps.length;
+  };
+  const view = stage => { $("lv-join").style.display = stage ? "none" : ""; $("lv-bar").style.display = stage ? "" : "none"; $("lv-setup").style.display = stage ? "none" : "";
+    $("lv-stage").style.display = stage ? "flex" : "none"; $("lv-lobby").style.display = (stage && qn) ? "" : "none"; };
+  const qMsg = () => ({t: "q", qid: qn, kind: mode, text: mode === "ox" ? q[0] : toCho(q[0]), sec: LIVE_SEC[mode]});
+  const updateCnt = () => { const ps = list().filter(live);
+    $("lv-cnt").textContent = `${list().filter(p => p.ans).length} / ${ps.length}명 답함`;
+    if(open && ps.length && ps.every(p => p.ans)) lock(); };
+  const ask = () => {
+    if(di >= deck.length){ deck = makeDeck(); di = 0; }
+    q = deck[di++]; qn++; open = true; t0 = performance.now();
+    players.forEach(p => { p.ans = null; });
+    view(true);
+    $("lv-n").textContent = `${sets()[setIdx].name} · ${qn}번 문제`;
+    $("lv-q").textContent = mode === "ox" ? q[0] : toCho(q[0]);
+    $("lv-h").textContent = ""; $("lv-a").innerHTML = ""; $("lv-top").innerHTML = "";
+    $("lv-hint").style.display = (mode === "cho" && q[1]) ? "" : "none";
+    $("lv-go").disabled = true; $("lv-lock").disabled = false; $("lv-rank").disabled = true; $("lv-lobby").style.display = "none";
+    runTimer(LIVE_SEC[mode], $("lv-timer"), lock);
+    all(qMsg()); updateCnt();
+  };
+  const lock = () => {
+    if(!open) return; open = false; stopTimer();
+    const lim = LIVE_SEC[mode] * 1000;
+    const right = p => !!p.ans && (mode === "ox" ? p.ans.v === q[1] : normAns(p.ans.v) === normAns(q[0]));
+    const wins = [];
+    players.forEach(p => { const ok = right(p); const gain = ok ? 100 + Math.round(50 * Math.max(0, 1 - p.ans.ms / lim)) : 0;
+      p.score += gain; p.last = {ok, gain}; if(ok) wins.push(p); });
+    const order = ranked();
+    players.forEach(p => send(p.conn, {t: "res", qid: qn, ok: p.last.ok, gain: p.last.gain, answered: !!p.ans,
+      ans: mode === "ox" ? (q[1] ? "O" : "X") : q[0], expl: (mode === "ox" ? q[2] : q[1]) || "", score: p.score, rank: order.indexOf(p) + 1, total: order.length}));
+    if(mode === "ox"){
+      const o = list().filter(p => p.ans && p.ans.v === true).length, x = list().filter(p => p.ans && p.ans.v === false).length;
+      $("lv-a").innerHTML = `정답 ${q[1] ? "O" : "X"} <span style="font-size:20px;color:var(--sky);font-weight:600">· O ${o}명, X ${x}명</span>`;
+      $("lv-h").textContent = q[2] || "";
+    } else $("lv-a").textContent = "정답 " + q[0];
+    wins.sort((a, b) => a.ans.ms - b.ans.ms);
+    $("lv-cnt").textContent = `${list().filter(p => p.ans).length}명 답함 · ${wins.length}명 정답 · 가장 빨리 맞힌 사람`;
+    $("lv-top").innerHTML = wins.slice(0, 5).map((p, i) => `<div><span>${i + 1}. ${esc(p.name)}<small>${esc((teams[p.team] || {}).name || "")}</small></span><b>${(p.ans.ms / 1000).toFixed(1)}초</b></div>`).join("")
+      || `<div><span>맞힌 사람이 없습니다</span><b></b></div>`;
+    $("lv-go").textContent = "다음 문제"; $("lv-go").disabled = false; $("lv-lock").disabled = true; $("lv-rank").disabled = false;
+    $("lv-team").disabled = reflected; $("lv-lobby").style.display = "";
+  };
+  const showRank = () => {
+    const order = ranked(); view(true);
+    $("lv-n").textContent = `${qn}문제 진행`; $("lv-q").textContent = "전체 순위"; $("lv-h").textContent = "";
+    $("lv-timer").textContent = ""; $("lv-a").textContent = ""; $("lv-cnt").textContent = `${order.length}명 참여`;
+    $("lv-top").innerHTML = order.slice(0, 10).map((p, i) => `<div><span>${i + 1}위 ${esc(p.name)}<small>${esc((teams[p.team] || {}).name || "")}</small></span><b>${p.score}점</b></div>`).join("");
+    players.forEach(p => send(p.conn, {t: "rank", rank: order.indexOf(p) + 1, total: order.length, score: p.score}));
+  };
+  const reflect = () => {
+    if(reflected || open) return;
+    const avg = teams.map((t, k) => { const m = list().filter(p => p.team === k); return [k, m.length ? m.reduce((s, p) => s + p.score, 0) / m.length : -1]; })
+      .filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]);
+    avg.slice(0, 3).forEach(([k], i) => addScore(k, 3 - i)); reflected = true; $("lv-team").disabled = true; view(true);
+    $("lv-n").textContent = "팀별 평균 점수"; $("lv-q").textContent = "팀 순위"; $("lv-h").textContent = ""; $("lv-timer").textContent = ""; $("lv-a").textContent = ""; $("lv-cnt").textContent = "아래 팀 점수판에 더했습니다";
+    $("lv-top").innerHTML = avg.map(([k, v], i) => `<div><span>${i + 1}위 ${esc(teams[k].name)}</span><b>평균 ${Math.round(v)}점${i < 3 ? " · +" + (3 - i) : ""}</b></div>`).join("");
+  };
+  const onConn = conn => {
+    let pid = null;
+    conn.on("open", () => send(conn, {t: "hello", title: custLabel() || "가인지캠퍼스 팀플레이", teams: teams.map(t => t.name)}));
+    conn.on("data", m => {
+      if(dead || !m || typeof m !== "object") return;
+      if(m.t === "join"){
+        pid = String(m.pid || "").slice(0, 40); if(!pid) return;
+        const name = clean(m.name).slice(0, 12) || "참가자";
+        const team = Math.min(Math.max(0, Math.floor(+m.team) || 0), teams.length - 1);
+        const p = players.get(pid) || {pid, score: 0, ans: null};
+        Object.assign(p, {name, team, conn}); players.set(pid, p);
+        send(conn, {t: "joined", name, team: teams[team].name, score: p.score});
+        if(open && q && !p.ans) send(conn, qMsg());
+        renderPlayers(); if(open) updateCnt();
+      } else if(m.t === "ans" && pid){
+        const p = players.get(pid);
+        if(!p || !open || !q || m.qid !== qn || p.ans) return;
+        const v = mode === "ox" ? m.v === true : String(m.v || "").slice(0, 30);
+        p.ans = {v, ms: performance.now() - t0}; updateCnt();
+      }
+    });
+    conn.on("close", () => { if(!dead){ renderPlayers(); if(open) updateCnt(); } });
+  };
+  const start = async () => {
+    try { await Promise.all([loadJS(LIBS.peer), loadJS(LIBS.qr)]); }
+    catch(e){ $("lv-url").textContent = "연결 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 여십시오."; return; }
+    if(dead) return;
+    const boot = tries => {
+      code = newCode(); peer = new Peer(LIVE_PREFIX + code);
+      peer.on("open", () => {
+        if(dead) return;
+        const url = location.origin + location.pathname + "#join=" + code;
+        $("lv-url").textContent = url.replace(/^https?:\/\//, ""); $("lv-code").textContent = code;
+        const qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("lv-qr").innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true});
+        renderPlayers();
+      });
+      peer.on("connection", onConn);
+      peer.on("error", err => { if(dead) return;
+        if(err.type === "unavailable-id" && tries < 3){ peer.destroy(); boot(tries + 1); }
+        else if(err.type !== "peer-unavailable") $("lv-url").textContent = "연결에 문제가 생겼습니다(" + err.type + "). 이 게임을 닫았다가 다시 여십시오."; });
+      peer.on("disconnected", () => { if(!dead && !peer.destroyed) peer.reconnect(); });
+    };
+    boot(0);
+  };
+  $("lv-mode").onclick = e => { const m = e.target.dataset.m; if(!m) return; mode = m; setIdx = 0; deck = []; di = 0; renderSets(); };
+  $("lv-sets").onclick = e => { const k = e.target.dataset.k; if(k === undefined) return; setIdx = +k; deck = []; di = 0; renderSets(); };
+  $("lv-go").onclick = ask; $("lv-lock").onclick = lock; $("lv-rank").onclick = showRank; $("lv-team").onclick = reflect;
+  $("lv-hint").onclick = () => { if(q && q[1]) $("lv-h").textContent = "힌트: " + q[1]; };
+  $("lv-lobby").onclick = () => { view(false); $("lv-lobby").style.display = "none"; };
+  renderSets(); renderPlayers(); start();
+  cleanup = () => { dead = true; stopTimer(); if(peer){ all({t: "bye"}); setTimeout(() => peer.destroy(), 300); } };
+};
+
+/* 참가자 휴대폰 화면: 주소 끝이 #join=코드 이면 이 화면만 보인다 */
+function phoneBoot(code){
+  document.body.classList.add("phone"); document.title = "팀플레이 참여";
+  $("ph-code").textContent = code;
+  let pid = ""; try { pid = localStorage.getItem("teamplay-pid") || ""; } catch(e){}
+  if(!pid){ pid = Math.random().toString(36).slice(2) + Date.now().toString(36); try { localStorage.setItem("teamplay-pid", pid); } catch(e){} }
+  const meKey = "teamplay-me-" + code;
+  let conn = null, cur = null, sent = false, ended = false;
+  const view = html => { $("ph-main").innerHTML = html; };
+  const retry = msg => view(`<p class="ph-msg">${msg}</p><button class="ph-btn" onclick="location.reload()">다시 연결</button>`);
+  const waitMsg = () => view(`<p class="ph-ok">답을 냈습니다</p><p class="ph-msg">정답 공개를 기다리십시오.</p>`);
+  const join = (name, team) => { try { sessionStorage.setItem(meKey, JSON.stringify({name, team})); } catch(e){} conn.send({t: "join", pid, name, team}); };
+  const answer = v => { if(sent || !cur) return; sent = true; conn.send({t: "ans", qid: cur.qid, v}); waitMsg(); };
+  const onMsg = m => {
+    if(!m || typeof m !== "object") return;
+    if(m.t === "hello"){
+      $("ph-title").textContent = m.title || "";
+      let saved = null; try { saved = JSON.parse(sessionStorage.getItem(meKey) || "null"); } catch(e){}
+      if(saved && saved.name) return join(saved.name, saved.team);
+      view(`<h2>이름과 팀을 고르십시오</h2><input class="ph-in" id="ph-name" maxlength="12" placeholder="이름 또는 닉네임" autocomplete="off">
+        <div class="ph-teams" id="ph-teams">${(m.teams || []).map((t, k) => `<button data-k="${k}">${esc(t)}</button>`).join("")}</div><button class="ph-btn" id="ph-join" disabled>참여하기</button>`);
+      let tk = null; const chk = () => { $("ph-join").disabled = !($("ph-name").value.trim() && tk !== null); };
+      $("ph-teams").onclick = e => { const k = e.target.dataset.k; if(k === undefined) return; tk = +k;
+        [...$("ph-teams").children].forEach(b => b.classList.toggle("on", +b.dataset.k === tk)); chk(); };
+      $("ph-name").oninput = chk;
+      $("ph-join").onclick = () => join($("ph-name").value.trim(), tk);
+    } else if(m.t === "joined"){
+      view(`<p class="ph-ok">${esc(m.name)} · ${esc(m.team)}</p><p class="ph-msg">들어왔습니다. 큰 화면에 문제가 나오면 여기서 답하십시오.</p><p class="ph-score">${m.score}점</p>`);
+    } else if(m.t === "q"){
+      cur = m; sent = false;
+      if(m.kind === "ox"){
+        view(`<p class="ph-n">${m.qid}번 문제</p><p class="ph-q">${esc(m.text)}</p><div class="ph-ox" id="ph-ox"><button class="o" data-v="1">O</button><button class="x" data-v="0">X</button></div>`);
+        $("ph-ox").onclick = e => { const v = e.target.dataset.v; if(v !== undefined) answer(v === "1"); };
+      } else {
+        view(`<p class="ph-n">${m.qid}번 문제 · 초성</p><p class="ph-cho">${esc(m.text)}</p><input class="ph-in" id="ph-ans" maxlength="30" placeholder="정답 입력" autocomplete="off"><button class="ph-btn" id="ph-send">제출</button><p class="ph-sm">답은 한 번만 낼 수 있습니다.</p>`);
+        const go = () => { const v = $("ph-ans").value.trim(); if(v) answer(v.slice(0, 30)); };
+        $("ph-send").onclick = go; $("ph-ans").onkeydown = e => { if(e.key === "Enter") go(); };
+      }
+    } else if(m.t === "res"){
+      cur = null;
+      view(`<p class="ph-big ${m.ok ? "ok" : "no"}">${m.ok ? "정답!" : m.answered ? "아쉽습니다" : "시간이 끝났습니다"}</p><p class="ph-msg">정답 ${esc(m.ans)}${m.ok ? " · +" + m.gain + "점" : ""}</p>${m.expl ? `<p class="ph-sm">${esc(m.expl)}</p>` : ""}<p class="ph-score">${m.score}점 · ${m.total}명 중 ${m.rank}위</p>`);
+    } else if(m.t === "rank"){
+      view(`<p class="ph-msg">지금 순위</p><p class="ph-big ok">${m.rank}위</p><p class="ph-score">${m.score}점 · ${m.total}명 중</p>`);
+    } else if(m.t === "bye"){
+      ended = true; view(`<p class="ph-ok">퀴즈를 마쳤습니다</p><p class="ph-msg">함께해 주셔서 고맙습니다.</p>`);
+    }
+  };
+  view(`<p class="ph-msg">진행 화면에 연결하고 있습니다</p>`);
+  loadJS(LIBS.peer).then(() => {
+    const peer = new Peer();
+    peer.on("open", () => {
+      conn = peer.connect(LIVE_PREFIX + code, {reliable: true});
+      conn.on("data", onMsg);
+      conn.on("close", () => { if(!ended) retry("진행 화면과 연결이 끊겼습니다."); });
+    });
+    peer.on("error", e => { if(!ended) retry(e.type === "peer-unavailable" ? "진행 화면을 찾지 못했습니다. 참여 코드를 확인하거나 진행자에게 QR을 다시 보여 달라고 하십시오." : "연결에 문제가 생겼습니다."); });
+  }, () => retry("연결 도구를 불러오지 못했습니다. 인터넷 연결을 확인하십시오."));
+}
+
 function openGame(id){
   if(cleanup){ cleanup(); cleanup = null; } stopTimer();
   const g = R.find(r => r.id === id);
-  $("g-title").innerHTML = esc(g.name) + (g.orig ? `<span class="g-org">가인지 오리지널</span>` : "");
+  $("g-title").innerHTML = (custLabel() ? `<span class="g-ev">${esc(custLabel())}</span>` : "") + esc(g.name) + (g.orig ? `<span class="g-org">가인지 오리지널</span>` : "");
   $("game").classList.add("on"); document.body.style.overflow = "hidden";
   renderScore(); GAMES[g.type](g);
 }
@@ -1086,11 +1429,12 @@ function renderRec(){
   const list = R.filter(r => recTab === "전체" || r.kind === recTab)
     .map((r, i) => [r, i]).sort((a, b) => (a[0].best || 99) - (b[0].best || 99) || a[1] - b[1]).map(x => x[0]);
   $("rec-grid").innerHTML = list.map(r =>
-    `<button class="ri${r.best?" best":""}${r.orig?" orig":""}" onclick="openGame('${r.id}')">${r.best||r.orig?`<span class="tags">${r.best?`<span class="bdg">베스트 ${r.best}</span>`:""}${r.orig?`<span class="org"><i>G</i>가인지 오리지널</span>`:""}</span>`:""}<span class="kind">${r.kind}</span><b>${r.name}</b><p>${r.desc}</p>
+    `<button class="ri${r.best?" best":""}${r.orig?" orig":""}" onclick="openGame('${r.id}')">${r.best||r.orig||r.isNew?`<span class="tags">${r.best?`<span class="bdg">베스트 ${r.best}</span>`:""}${r.isNew?`<span class="bdg nw">새 기능</span>`:""}${r.orig?`<span class="org"><i>G</i>가인지 오리지널</span>`:""}</span>`:""}<span class="kind">${r.kind}</span><b>${r.name}</b><p>${r.desc}</p>
       <div class="m">${r.place} · ${r.mins}분</div><span class="run">바로 실행</span></button>`).join("");
 }
 
-renderOcc(); renderGrid(); renderRec(); route();
+initCust(); renderOcc(); renderGrid(); renderRec(); route();
+if(location.hash.startsWith("#join=")) phoneBoot(decodeURIComponent(location.hash.slice(6)).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8));
 </script>
 </body>
 </html>
