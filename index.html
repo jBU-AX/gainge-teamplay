@@ -104,6 +104,8 @@ header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1p
 .ri{border:1px solid var(--g200);border-radius:var(--r);padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:.15s;background:var(--white)}
 .ri:hover{border-color:var(--g400);transform:translateY(-2px)}
 .ri .kind{font-size:12px;font-weight:700;color:var(--blue)}
+.ri.best{border:2px solid var(--navy)}
+.ri .bdg{align-self:flex-start;background:var(--lime);color:var(--navy);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px}
 .ri b{font-size:18px;color:var(--navy);letter-spacing:-0.03em}
 .ri p{font-size:14px;color:var(--g700)}
 .ri .m{margin-top:auto;font-size:13px;color:var(--g700);padding-top:6px;border-top:1px solid var(--g200)}
@@ -802,14 +804,14 @@ const OX_LEVELS = [
 
 const REC_KINDS = ["전체","말과 몸으로","화면으로","몸 쓰는 놀이","추첨과 시상"];
 const R = [
-  {id:"speed-body", kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
+  {id:"speed-body", best:1, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
-  {id:"chosung", kind:"말과 몸으로", name:"초성 퀴즈 대전", desc:"화면의 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
+  {id:"chosung", best:3, kind:"말과 몸으로", name:"초성 퀴즈 대전", desc:"화면의 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
   {id:"headphone", kind:"말과 몸으로", name:"헤드폰 전달 게임", desc:"큰 음악이 나오는 헤드폰을 쓰고 입 모양만으로 단어를 끝까지 전합니다.", place:"실내", mins:15, type:"word", words:PHONE_WORDS, sec:120,
    rule:"첫 사람만 화면을 봅니다. 큰 음악이 나오는 헤드폰을 쓴 다음 사람에게 입 모양으로만 전하고, 마지막 사람이 외친 답이 맞으면 정답을 누릅니다."},
   {id:"one-voice", kind:"말과 몸으로", name:"동시에 한 글자씩", desc:"네 명이 한 글자씩 동시에 외친 단어를 다른 팀이 맞힙니다.", place:"실내", mins:10, type:"word", words:FOUR_WORDS, sec:60,
    rule:"외치는 팀 네 사람만 화면을 봅니다. 네 글자를 한 글자씩 나눠 맡아 동시에 외치고, 다른 팀이 맞히면 정답을 누릅니다. 맞힌 팀 점수는 아래 점수판에서 더하십시오."},
-  {id:"ox", kind:"말과 몸으로", name:"OX 서바이벌", desc:"O, X 자리로 움직여 마지막까지 남는 사람이 이깁니다. 문제가 쉬움, 보통, 어려움 순서로 점점 어려워집니다.", place:"실내·실외", mins:15, type:"ox"},
+  {id:"ox", best:2, kind:"말과 몸으로", name:"OX 서바이벌", desc:"O, X 자리로 움직여 마지막까지 남는 사람이 이깁니다. 문제가 쉬움, 보통, 어려움 순서로 점점 어려워집니다.", place:"실내·실외", mins:15, type:"ox"},
   {id:"tap", kind:"화면으로", name:"10초 연타 대결", desc:"팀 대표가 10초 동안 화면의 버튼을 가장 많이 누릅니다.", place:"실내", mins:10, type:"tap"},
   {id:"number", kind:"화면으로", name:"숫자 순서 찾기", desc:"뒤섞인 1부터 16까지를 순서대로 가장 빨리 누릅니다.", place:"실내", mins:10, type:"number"},
   {id:"react", kind:"화면으로", name:"반응 속도 대결", desc:"화면 색이 바뀌는 순간 가장 빨리 누른 팀이 이깁니다.", place:"실내", mins:10, type:"react"},
@@ -822,7 +824,7 @@ const R = [
    rule:"양면 색이 다른 판을 바닥에 깔고, 두 팀이 1분 동안 자기 팀 색으로 뒤집습니다. 끝났을 때 자기 색 판이 더 많은 팀이 이깁니다."},
   {id:"jumprope", kind:"몸 쓰는 놀이", name:"단체 줄넘기", desc:"팀 전원이 한 줄에서 가장 많이 넘은 횟수로 겨룹니다.", place:"실외", mins:15, type:"timer", sec:120,
    rule:"팀마다 2분 동안 여러 번 도전하고 가장 많이 이어서 넘은 횟수를 기록합니다. 횟수가 가장 많은 팀이 이깁니다."},
-  {id:"wheel", kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
+  {id:"wheel", best:4, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
   {id:"race-draw", kind:"추첨과 시상", name:"경주 추첨", desc:"이름이 달린 말이 화면에서 달려 1등이 경품을 받습니다.", place:"실내", mins:10, type:"race"},
   {id:"award-show", kind:"추첨과 시상", name:"종합 시상식", desc:"오늘 모든 종목의 팀 점수를 합산해 순위를 하나씩 공개합니다.", place:"실내·실외", mins:10, type:"award"}
 ];
@@ -1076,8 +1078,10 @@ document.addEventListener("keydown", e => { if(e.key === "Escape" && $("game").c
 let recTab = "전체";
 function renderRec(){
   $("rec-tabs").innerHTML = REC_KINDS.map(k => `<button class="${k===recTab?"on":""}" onclick="recTab='${k}';renderRec()">${k}</button>`).join("");
-  $("rec-grid").innerHTML = R.filter(r => recTab === "전체" || r.kind === recTab).map(r =>
-    `<button class="ri" onclick="openGame('${r.id}')"><span class="kind">${r.kind}</span><b>${r.name}</b><p>${r.desc}</p>
+  const list = R.filter(r => recTab === "전체" || r.kind === recTab)
+    .map((r, i) => [r, i]).sort((a, b) => (a[0].best || 99) - (b[0].best || 99) || a[1] - b[1]).map(x => x[0]);
+  $("rec-grid").innerHTML = list.map(r =>
+    `<button class="ri${r.best?" best":""}" onclick="openGame('${r.id}')">${r.best?`<span class="bdg">베스트 ${r.best}</span>`:""}<span class="kind">${r.kind}</span><b>${r.name}</b><p>${r.desc}</p>
       <div class="m">${r.place} · ${r.mins}분</div><span class="run">바로 실행</span></button>`).join("");
 }
 
