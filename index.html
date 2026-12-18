@@ -473,6 +473,21 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
 .ph-card.liar small{color:#ffe1e1}
 .ph-card.hid{background:rgba(255,255,255,.12);color:var(--white)}
 .ph-card.hid b{font-size:22px}
+.nb-cards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:1100px}
+.nb-cards div{min-width:140px;padding:16px 20px;border-radius:10px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);text-align:center}
+.nb-cards div b{display:block;font-size:30px;font-weight:900}
+.nb-cards div small{font-size:14px;color:var(--sky)}
+.nb-cards div.win{background:var(--lime);border-color:var(--lime);color:var(--deepblue)}
+.nb-cards div.win small{color:var(--deepblue)}
+.nb-cards div.no{opacity:.35}
+.ph-num{font-size:30px !important;font-weight:800}
+.ph-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph-cards button{padding:14px 8px;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid transparent;color:var(--white);font-size:20px;font-weight:800}
+.ph-cards button small{display:block;font-size:12px;color:var(--sky);font-weight:600}
+.ph-cards button.on{background:var(--sky);color:var(--deepblue)}
+.ph-stakes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ph-stakes button{padding:12px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.35);color:var(--white);font-weight:800;font-size:16px}
+.ph-stakes button.on{background:var(--lime);color:var(--deepblue);border-color:var(--lime)}
 #lv-c{margin:4px 0}
 #lv-c:empty{display:none}
 .ph-big{font-size:44px;font-weight:900}
@@ -511,7 +526,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
           <div class="tag">A · 직접 진행</div>
           <h2>레크리에이션 이용권</h2>
           <div class="who">담당자가 노트북 한 대로 바로 진행합니다. 상담이 필요 없습니다.</div>
-          <ul><li>게임 21종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈, 라이어 게임</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
+          <ul><li>게임 22종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈, 라이어 게임, 숫자 배팅</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
           <div class="pr"><div><b>59,000원</b><small>한 행사 이용권 (예시)</small></div><a class="go2" href="#recreation">레크리에이션 바로 쓰기</a></div>
         </div>
         <div class="path svc">
@@ -529,7 +544,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
     <div class="zone-head z-self"><div class="wrap"><div class="zh"><span class="zl">A · 직접 진행</span><b>레크리에이션 이용권</b><span class="d">상담 없이 오늘 바로 씁니다</span></div></div></div>
     <section class="rec">
       <div class="wrap">
-        <h2 class="sec-title">이용권 하나로 레크리에이션 21종을 모두 씁니다</h2>
+        <h2 class="sec-title">이용권 하나로 레크리에이션 22종을 모두 씁니다</h2>
         <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
         <div class="steps3">
           <div class="step"><div class="n">01</div><b>이용권 받기</b><p>결제하면 바로 모든 종목이 열립니다.</p></div>
@@ -538,7 +553,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
         </div>
         <div class="pass">
           <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
-          <ul><li>레크리에이션 21종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
+          <ul><li>레크리에이션 22종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
           <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
         </div>
         <details class="cust" id="cust">
@@ -549,9 +564,10 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
             <label class="wide">초성 퀴즈 문제 <small>한 줄에 하나씩 "정답 / 힌트"로 적습니다. 힌트는 빼도 됩니다.</small><textarea id="cu-cho" rows="5" placeholder="핵심가치 / 우리 회사가 가장 중요하게 여기는 행동 기준&#10;탕비실 / 커피와 간식이 있는 곳"></textarea></label>
             <label class="wide">OX 문제 <small>한 줄에 하나씩 "문장 / O 또는 X / 해설"로 적습니다.</small><textarea id="cu-ox" rows="4" placeholder="주간 회의는 월요일 아침에 한다 / O / 매주 월요일 9시에 모입니다"></textarea></label>
             <label class="wide">4지선다 문제 <small>한 줄에 하나씩 "문제 / 정답 / 오답 / 오답 / 오답 / 해설"로 적습니다. 해설은 빼도 됩니다. 보기 순서는 화면에서 섞입니다.</small><textarea id="cu-mc" rows="4" placeholder="우리 회사가 세워진 해는? / 2015년 / 2010년 / 2018년 / 2020년 / 올해로 11년째입니다"></textarea></label>
+            <label class="wide">숫자 문제 <small>한 줄에 하나씩 "문제 / 정답 숫자 / 단위 / 해설"로 적습니다. 단위와 해설은 빼도 됩니다.</small><textarea id="cu-num" rows="3" placeholder="우리 회사 올해 신규 고객 수는? / 128 / 곳 / 작년보다 30곳 늘었습니다"></textarea></label>
             <label class="wide">몸으로 설명할 단어 <small>한 줄에 하나씩 적거나 쉼표로 나눕니다.</small><textarea id="cu-body" rows="3" placeholder="주간 회의, 법인카드 결제, 회식 건배사"></textarea></label>
             <div class="cust-btns"><button class="pri" id="cu-save">저장하고 게임에 넣기</button><button id="cu-sample">예시로 채우기</button><button id="cu-clear">모두 비우기</button><span id="cu-msg"></span></div>
-            <p class="cust-note">회사 이름과 행사 이름은 진행 화면 위쪽에 뜹니다. 넣은 문제는 초성 퀴즈, OX 서바이벌, AI 지식 테스트, 몸으로 설명하기, 휴대폰 참여 퀴즈에 회사 이름 묶음으로 들어갑니다. 입력한 내용은 이 노트북의 브라우저에만 저장됩니다.</p>
+            <p class="cust-note">회사 이름과 행사 이름은 진행 화면 위쪽에 뜹니다. 넣은 문제는 초성 퀴즈, OX 서바이벌, AI 지식 테스트, 숫자 맞히기 배팅, 몸으로 설명하기, 휴대폰 참여 퀴즈에 회사 이름 묶음으로 들어갑니다. 입력한 내용은 이 노트북의 브라우저에만 저장됩니다.</p>
           </div>
         </details>
         <div class="rec-tabs" id="rec-tabs"></div>
@@ -1000,6 +1016,7 @@ const R = [
   {id:"live-vote", best:2, isNew:true, kind:"휴대폰 참여", name:"실시간 투표와 올해의 동료상", desc:"참가자가 QR로 들어와 휴대폰으로 투표합니다. 올해의 동료상은 3위부터 차례로 공개하고, 선택 투표는 막대그래프로, 한 단어 질문은 워드클라우드로 큰 화면에 뜹니다.", place:"실내", mins:15, type:"vote"},
   {id:"tmi-quiz", best:3, isNew:true, kind:"휴대폰 참여", name:"우리 회사 TMI 퀴즈", desc:"참가자가 휴대폰으로 남들은 모르는 자기 이야기를 하나씩 보냅니다. 큰 화면에 TMI가 뜨면 모두 휴대폰으로 주인공을 맞힙니다. 서로를 알게 되는 팀빌딩 게임입니다.", place:"실내", mins:20, type:"tmi"},
   {id:"liar", best:4, isNew:true, kind:"휴대폰 참여", name:"라이어 게임", desc:"휴대폰마다 제시어가 몰래 뜨고 라이어 한 명만 제시어를 모릅니다. 돌아가며 한 마디씩 설명한 뒤 휴대폰 투표로 라이어를 찾습니다.", place:"실내", mins:20, type:"liar"},
+  {id:"num-bet", isNew:true, kind:"휴대폰 참여", name:"숫자 맞히기 배팅", desc:"\"우리 회사 직원은 몇 명일까요?\" 같은 숫자 문제에 각자 휴대폰으로 답을 적고, 모인 답 가운데 정답에 가장 가까울 것 같은 답에 점수를 겁니다. 몰라도 남의 답에 걸어 이길 수 있습니다.", place:"실내", mins:20, type:"guess"},
   {id:"speed-body", best:5, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
   {id:"chosung", best:6, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
@@ -1403,8 +1420,12 @@ function parseCust(raw){
     const [qq, ...rest] = l.split("/").map(clean); const op = rest.slice(0, 4), e = rest[4] || "";
     if(!qq || op.length < 4 || op.some(x => !x) || new Set(op).size < 4){ bad.push(l); return null; } return [qq, op, e];
   }).filter(Boolean);
+  const num = splitLines(raw.num).map(l => {
+    const [qq, a = "", u = "", e = ""] = l.split("/").map(clean); const v = parseFloat(a.replace(/[,\s]/g, ""));
+    if(!qq || !isFinite(v)){ bad.push(l); return null; } return [qq, v, u.slice(0, 6), e];
+  }).filter(Boolean);
   const body = splitLines(raw.body).flatMap(l => l.split(",")).map(clean).filter(Boolean);
-  return {company: clean(raw.company).slice(0, 20), event: clean(raw.event).slice(0, 30), cho, ox, mc, body, bad};
+  return {company: clean(raw.company).slice(0, 20), event: clean(raw.event).slice(0, 30), cho, ox, mc, num, body, bad};
 }
 const choSets = () => (CUST.cho && CUST.cho.length) ? Object.assign({[custTag() + " 문제"]: CUST.cho}, CHO_SETS) : CHO_SETS;
 const oxLevels = () => (CUST.ox && CUST.ox.length) ? [...OX_LEVELS, {name: "보너스 · " + custTag(), q: CUST.ox}] : OX_LEVELS;
@@ -1412,27 +1433,28 @@ const custMc = () => (CUST.mc && CUST.mc.length) ? {name: custTag() + " 문제",
 const mcLevels = () => custMc() ? [...AI_LEVELS, Object.assign({}, custMc(), {name: "보너스 · " + custTag()})] : AI_LEVELS;
 const bodyTopics = () => (CUST.body && CUST.body.length) ? Object.assign({[custTag()]: CUST.body}, BODY_TOPICS) : BODY_TOPICS;
 function custSummary(msg){
-  const c = (CUST.cho || []).length, o = (CUST.ox || []).length, m = (CUST.mc || []).length, b = (CUST.body || []).length;
-  $("cu-sum").textContent = (c + o + m + b) ? `${custTag()} 문제 ${c + o + m + b}개가 들어가 있습니다. 초성 ${c}, OX ${o}, 4지선다 ${m}, 몸으로 ${b}`
+  const c = (CUST.cho || []).length, o = (CUST.ox || []).length, m = (CUST.mc || []).length, nu = (CUST.num || []).length, b = (CUST.body || []).length;
+  $("cu-sum").textContent = (c + o + m + nu + b) ? `${custTag()} 문제 ${c + o + m + nu + b}개가 들어가 있습니다. 초성 ${c}, OX ${o}, 4지선다 ${m}, 숫자 ${nu}, 몸으로 ${b}`
     : "회사 이름과 사내 용어를 넣으면 초성 퀴즈, OX, 4지선다, 몸으로 설명하기, 휴대폰 퀴즈에 우리 회사 문제가 나옵니다.";
   if(msg !== undefined) $("cu-msg").textContent = msg;
 }
 function fillCust(c){
   const r = c.raw || {};
   $("cu-company").value = c.company || ""; $("cu-event").value = c.event || "";
-  $("cu-cho").value = r.cho || ""; $("cu-ox").value = r.ox || ""; $("cu-mc").value = r.mc || ""; $("cu-body").value = r.body || "";
+  $("cu-cho").value = r.cho || ""; $("cu-ox").value = r.ox || ""; $("cu-mc").value = r.mc || ""; $("cu-num").value = r.num || ""; $("cu-body").value = r.body || "";
 }
 function saveCust(){
-  const raw = {company: $("cu-company").value, event: $("cu-event").value, cho: $("cu-cho").value, ox: $("cu-ox").value, mc: $("cu-mc").value, body: $("cu-body").value};
+  const raw = {company: $("cu-company").value, event: $("cu-event").value, cho: $("cu-cho").value, ox: $("cu-ox").value, mc: $("cu-mc").value, num: $("cu-num").value, body: $("cu-body").value};
   const p = parseCust(raw);
-  CUST = {company: p.company, event: p.event, cho: p.cho, ox: p.ox, mc: p.mc, body: p.body, raw: {cho: raw.cho, ox: raw.ox, mc: raw.mc, body: raw.body}};
+  CUST = {company: p.company, event: p.event, cho: p.cho, ox: p.ox, mc: p.mc, num: p.num, body: p.body, raw: {cho: raw.cho, ox: raw.ox, mc: raw.mc, num: raw.num, body: raw.body}};
   try { localStorage.setItem(CUST_KEY, JSON.stringify(CUST)); } catch(e){}
-  custSummary(p.bad.length ? `저장했습니다. 형식이 맞지 않는 ${p.bad.length}줄은 뺐습니다: ${p.bad.slice(0, 2).map(l => "\"" + l.slice(0, 18) + (l.length > 18 ? "…" : "") + "\"").join(", ")}. OX는 O 또는 X, 4지선다는 정답 하나와 서로 다른 오답 셋이 있어야 합니다.` : "저장했습니다. 게임을 열면 바로 나옵니다.");
+  custSummary(p.bad.length ? `저장했습니다. 형식이 맞지 않는 ${p.bad.length}줄은 뺐습니다: ${p.bad.slice(0, 2).map(l => "\"" + l.slice(0, 18) + (l.length > 18 ? "…" : "") + "\"").join(", ")}. OX는 O 또는 X, 4지선다는 정답 하나와 서로 다른 오답 셋, 숫자 문제는 정답 숫자가 있어야 합니다.` : "저장했습니다. 게임을 열면 바로 나옵니다.");
 }
 const CUST_SAMPLE = {company: "가나다상사", event: "2026 송년회", raw: {
   cho: "핵심가치 / 우리 회사가 가장 중요하게 여기는 행동 기준\n주간 회의 / 매주 월요일 아침에 하는 회의\n탕비실 / 커피와 간식이 있는 곳\n법인카드 / 회사 비용을 낼 때 쓰는 카드\n분기 워크숍 / 석 달에 한 번 모이는 자리\n신입사원 / 올해 새로 들어온 동료\n연차 / 쉬고 싶을 때 쓰는 휴가",
   ox: "우리 회사 탕비실에는 커피 머신이 있다 / O / 예시 문제입니다. 우리 회사 사실로 바꾸십시오.\n주간 회의는 금요일 오후에 한다 / X / 예시 문제입니다. 월요일 아침에 합니다.\n올해 우리 회사에 새로 들어온 사람은 10명이 넘는다 / O / 예시 문제입니다.",
   mc: "가나다상사의 핵심가치가 아닌 것은? / 빠른 보고 / 고객 우선 / 정직 / 함께 성장 / 예시 문제입니다. 우리 회사 핵심가치로 바꾸십시오.\n우리 회사 탕비실에 없는 것은? / 안마의자 / 커피 머신 / 정수기 / 과자 바구니 / 예시 문제입니다.\n올해 송년회 장소는 어디일까요? / 본사 대회의실 / 한강 유람선 / 제주도 리조트 / 회사 옥상 / 예시 문제입니다.",
+  num: "가나다상사 직원은 모두 몇 명일까요? / 128 / 명 / 예시 문제입니다. 우리 회사 숫자로 바꾸십시오.\n올해 우리 회사가 새로 만난 고객사는 몇 곳일까요? / 47 / 곳 / 예시 문제입니다.\n본사 사무실 커피 머신이 올해 내린 커피는 몇 잔일까요? / 18250 / 잔 / 예시 문제입니다.",
   body: "주간 회의, 법인카드 결제, 회식 건배사, 탕비실 커피 타기, 엘리베이터 인사, 연차 신청"}};
 function initCust(){
   if(!$("cust")) return;
@@ -2039,6 +2061,155 @@ GAMES.liar = function(){
   cleanup = () => { dead = true; stopTimer(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
 };
 
+/* 숫자 맞히기 배팅: 1) 각자 숫자를 적는다 2) 모인 답 카드 가운데 하나에 점수를 건다 3) 정답에 가장 가까운 카드가 이긴다 */
+const NUM_SETS = {
+  "상식": [
+    ["사람 성인의 뼈는 모두 몇 개일까요?", 206, "개", "아기 때는 300개쯤인데 자라면서 붙어 206개가 됩니다."],
+    ["피아노 건반은 모두 몇 개일까요?", 88, "개", "흰 건반 52개, 검은 건반 36개입니다."],
+    ["바둑판의 가로 줄은 몇 줄일까요?", 19, "줄", "19줄 곱하기 19줄, 교차점은 361개입니다."],
+    ["롯데월드타워의 높이는 몇 미터일까요?", 555, "m", "123층, 국내에서 가장 높은 건물입니다."],
+    ["한라산의 높이는 몇 미터일까요?", 1947, "m", "남한에서 가장 높은 산입니다."],
+    ["세종대왕이 훈민정음을 반포한 해는?", 1446, "년", "훈민정음 해례본이 나온 해입니다."],
+    ["첫 근대 올림픽이 열린 해는?", 1896, "년", "그리스 아테네에서 열렸습니다."],
+    ["사랑니를 포함한 성인의 치아는 몇 개일까요?", 32, "개", "사랑니 4개를 빼면 28개입니다."],
+    ["지구에서 달까지 평균 거리는 몇 km일까요?", 384400, "km", "빛으로는 약 1.3초 걸립니다."],
+    ["마라톤 풀코스는 몇 km일까요?", 42.195, "km", "1908년 런던 올림픽 코스에서 정해졌습니다."],
+    ["축구공(전통적인 흑백 공)의 검은 오각형 조각은 몇 개일까요?", 12, "개", "흰 육각형은 20개입니다."],
+    ["카카오톡이 처음 나온 해는?", 2010, "년", "2010년 3월에 출시됐습니다."]]
+};
+const numSets = () => { const b = NUM_SETS; return (CUST.num && CUST.num.length) ? Object.assign({[custTag() + " 문제"]: CUST.num}, b) : b; };
+const fmtNum = v => (Math.round(v * 1000) / 1000).toLocaleString("ko-KR");
+const NUM_START = 100, NUM_WRITE = 50;
+GAMES.guess = function(){
+  let cli = null, code = "", base = "", dead = false, beat = null, set = Object.keys(numSets())[0], deck = [], di = 0, qn = 0, q = null, phase = "", cards = [], reflected = false;
+  const players = new Map();
+  $("g-body").innerHTML = `<p class="g-rule">각자 휴대폰으로 숫자를 적습니다. 모인 답이 카드로 뜨면 정답에 가장 가까울 것 같은 카드에 점수를 겁니다. 맞으면 건 점수만큼 더 받고, 틀리면 잃습니다. 자기가 쓴 답이 가장 가까우면 ${NUM_WRITE}점을 더 받습니다. 모두 ${NUM_START}점으로 시작합니다.</p>
+    <div class="lv-join" id="nb-join"><div class="lv-qr" id="nb-qr"></div><div class="lv-info"><div class="g-sub">휴대폰 카메라로 QR을 찍으면 바로 들어옵니다</div><div class="lv-url" id="nb-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="nb-code">-----</b></div></div></div>
+    <div class="lv-bar" id="nb-bar" style="display:none"></div><div class="lv-players" id="nb-players"></div>
+    <div class="g-btns" id="nb-sets"></div>
+    <div id="nb-stage" style="display:none;flex-direction:column;align-items:center;gap:16px;width:100%">
+      <div class="g-sub" id="nb-n"></div><div class="g-word" id="nb-q" style="font-size:clamp(28px,4.2vw,56px);max-width:1100px"></div>
+      <div class="g-timer" id="nb-timer" style="font-size:44px"></div><div class="vt-cnt" id="nb-cnt"></div><div class="nb-cards" id="nb-cards"></div>
+      <div class="g-sub" id="nb-a" style="font-size:30px;font-weight:800;color:var(--lime)"></div><div class="g-sub" id="nb-e"></div><div class="rlist" id="nb-top"></div></div>
+    <div class="g-btns"><button class="g-main" id="nb-go" disabled>첫 문제 내기</button><button class="g-main" id="nb-bet" style="display:none">답 마감, 배팅 시작</button><button class="g-main" id="nb-show" style="display:none">배팅 마감, 정답 공개</button><button id="nb-rank" style="display:none">전체 순위</button><button id="nb-team" style="display:none">팀 점수에 반영</button></div>
+    <div class="g-sub" id="nb-msg" style="font-size:15px;min-height:1em"></div>`;
+  const sendTo = (pid, m) => pub(cli, base + "/p/" + pid, m);
+  const all = m => pub(cli, base + "/all", m);
+  const list = () => [...players.values()];
+  const live = p => Date.now() - p.seen < 25000;
+  const ranked = () => list().sort((a, b) => b.score - a.score);
+  const unit = () => q && q[2] ? " " + q[2] : "";
+  const btns = on => ["nb-bet", "nb-show", "nb-rank", "nb-team"].forEach(id => { $(id).style.display = on.includes(id) ? "" : "none"; });
+  const renderSets = () => { $("nb-sets").innerHTML = Object.entries(numSets()).map(([k, v]) => `<button data-s="${esc(k)}" class="${k === set ? "g-main" : ""}">${esc(k)} (${v.length})</button>`).join(""); };
+  const renderPlayers = () => {
+    const ps = list();
+    $("nb-players").innerHTML = teams.map((t, k) => { const m = ps.filter(p => p.team === k);
+      return m.length ? `<div><b>${esc(t.name)} ${m.length}명</b>${m.map(p => `<span class="${live(p) ? "" : "off"}">${esc(p.name)}</span>`).join("")}</div>` : ""; }).join("")
+      || `<div class="lv-empty">아직 들어온 사람이 없습니다</div>`;
+    $("nb-bar").textContent = code ? `참여 코드 ${code} · ${ps.filter(live).length}명 접속 중` : "";
+    if(!phase) $("nb-go").disabled = !cli || !ps.length; cnt();
+  };
+  const view = stage => { ["nb-join", "nb-players", "nb-sets"].forEach(id => { $(id).style.display = stage ? "none" : ""; }); $("nb-bar").style.display = stage ? "" : "none"; $("nb-stage").style.display = stage ? "flex" : "none"; };
+  const cnt = () => { const n = list().filter(live).length;
+    if(phase === "write") $("nb-cnt").innerHTML = `<b>${list().filter(p => p.num !== null && p.num !== undefined).length}</b>/ ${n}명 답함`;
+    else if(phase === "bet") $("nb-cnt").innerHTML = `<b>${list().filter(p => p.bet).length}</b>/ ${n}명 배팅`; };
+  const askMsg = () => ({t: "nq", n: qn, text: q[0], unit: q[2] || ""});
+  const betMsg = p => ({t: "nbet", n: qn, text: q[0], unit: q[2] || "", cards: cards.map((c, k) => ({k, v: c.v})), chips: p.score});
+  const ask = () => {
+    const pool = numSets()[set] || []; if(!pool.length) return;
+    if(di >= deck.length){ deck = shuffle(pool.filter(x => x[1] !== null)); di = 0; } if(!deck.length) return;
+    q = deck[di++]; qn++; phase = "write"; cards = [];
+    players.forEach(p => { p.num = null; p.bet = null; });
+    view(true); $("nb-n").textContent = `${set} · ${qn}번 문제 · 1단계 숫자 적기`; $("nb-q").textContent = q[0] + (q[2] ? ` (${q[2]})` : "");
+    $("nb-cards").innerHTML = ""; $("nb-a").textContent = ""; $("nb-e").textContent = ""; $("nb-top").innerHTML = "";
+    $("nb-go").style.display = "none"; btns(["nb-bet"]); runTimer(40, $("nb-timer"), () => { $("nb-timer").textContent = "시간 끝"; });
+    all(askMsg()); cnt();
+  };
+  const toBet = () => {
+    if(phase !== "write") return; stopTimer();
+    const vals = list().filter(p => p.num !== null && p.num !== undefined).map(p => p.num);
+    if(!vals.length){ $("nb-msg").textContent = "아직 아무도 답하지 않았습니다."; return; } $("nb-msg").textContent = "";
+    const uniq = [...new Set(vals)].sort((a, b) => a - b); cards = uniq.map(v => ({v, n: vals.filter(x => x === v).length}));
+    phase = "bet"; $("nb-n").textContent = `${set} · ${qn}번 문제 · 2단계 배팅`;
+    $("nb-cards").innerHTML = cards.map(c => `<div><b>${fmtNum(c.v)}</b><small>${c.n}명이 쓴 답</small></div>`).join("");
+    btns(["nb-show"]); runTimer(30, $("nb-timer"), () => { $("nb-timer").textContent = "시간 끝"; });
+    players.forEach(p => sendTo(p.pid, betMsg(p))); cnt();
+  };
+  const reveal = () => {
+    if(phase !== "bet") return; stopTimer(); phase = "done";
+    const ans = q[1], best = Math.min(...cards.map(c => Math.abs(c.v - ans)));
+    const wins = cards.map((c, k) => Math.abs(c.v - ans) === best ? k : -1).filter(k => k >= 0);
+    [...$("nb-cards").children].forEach((d, k) => d.classList.add(wins.includes(k) ? "win" : "no"));
+    const rows = [];
+    players.forEach(p => { let d = 0; const wrote = p.num !== null && p.num !== undefined && wins.some(k => cards[k].v === p.num);
+      if(p.bet){ d += wins.includes(p.bet.k) ? p.bet.s : -Math.min(p.bet.s, p.score); }
+      if(wrote) d += NUM_WRITE; p.score = Math.max(0, p.score + d); p.last = {d, wrote, ok: !!p.bet && wins.includes(p.bet.k)}; if(d > 0) rows.push(p); });
+    const order = ranked();
+    players.forEach(p => sendTo(p.pid, {t: "nres", n: qn, ans: fmtNum(ans) + unit(), ok: p.last.ok, wrote: p.last.wrote, bet: !!p.bet, delta: p.last.d, score: p.score, rank: order.indexOf(p) + 1, total: order.length, expl: q[3] || ""}));
+    const writers = list().filter(p => p.last.wrote);
+    $("nb-n").textContent = `${set} · ${qn}번 문제 · 정답`; $("nb-timer").textContent = ""; $("nb-cnt").innerHTML = "";
+    $("nb-a").textContent = `정답 ${fmtNum(ans)}${unit()}`; $("nb-e").textContent = (writers.length ? `가장 가까운 답을 쓴 사람: ${writers.map(p => p.name).join(", ")} (+${NUM_WRITE}점)  ` : "") + (q[3] || "");
+    rows.sort((a, b) => b.last.d - a.last.d);
+    $("nb-top").innerHTML = rows.slice(0, 5).map(p => `<div><span>${esc(p.name)}<small>${esc((teams[p.team] || {}).name || "")}</small></span><b>+${p.last.d}점</b></div>`).join("") || `<div><span>이번 문제에서 점수를 얻은 사람이 없습니다</span><b></b></div>`;
+    $("nb-go").style.display = ""; $("nb-go").textContent = "다음 문제"; $("nb-go").disabled = false; btns(["nb-rank", "nb-team"]); $("nb-team").disabled = reflected;
+  };
+  const showRank = () => { if(phase !== "done") return; const order = ranked();
+    $("nb-n").textContent = `${qn}문제 진행`; $("nb-q").textContent = "전체 순위"; $("nb-cards").innerHTML = ""; $("nb-a").textContent = ""; $("nb-e").textContent = "";
+    $("nb-top").innerHTML = order.slice(0, 10).map((p, i) => `<div><span>${i + 1}위 ${esc(p.name)}<small>${esc((teams[p.team] || {}).name || "")}</small></span><b>${p.score}점</b></div>`).join("");
+    players.forEach(p => sendTo(p.pid, {t: "rank", rank: order.indexOf(p) + 1, total: order.length, score: p.score})); };
+  const reflect = () => { if(reflected || phase !== "done") return;
+    const avg = teams.map((t, k) => { const m = list().filter(p => p.team === k); return [k, m.length ? m.reduce((s, p) => s + p.score, 0) / m.length : -1]; }).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]);
+    avg.slice(0, 3).forEach(([k], i) => addScore(k, 3 - i)); reflected = true; $("nb-team").disabled = true;
+    $("nb-n").textContent = "팀별 평균 점수"; $("nb-q").textContent = "팀 순위"; $("nb-cards").innerHTML = ""; $("nb-a").textContent = ""; $("nb-e").textContent = "아래 팀 점수판에 더했습니다";
+    $("nb-top").innerHTML = avg.map(([k, v], i) => `<div><span>${i + 1}위 ${esc(teams[k].name)}</span><b>평균 ${Math.round(v)}점${i < 3 ? " · +" + (3 - i) : ""}</b></div>`).join(""); };
+  const onMsg = (topic, buf) => {
+    if(dead) return;
+    const m = parseMsg(buf); if(!m || !okPid(m.pid)) return;
+    const pid = m.pid, p0 = players.get(pid);
+    if(p0) p0.seen = Date.now();
+    if(m.t === "hi"){
+      sendTo(pid, {t: "hello", title: custLabel() || "가인지캠퍼스 팀플레이", teams: teams.map(t => t.name)});
+    } else if(m.t === "join"){
+      const name = clean(m.name).slice(0, 12) || "참가자";
+      const team = Math.min(Math.max(0, Math.floor(+m.team) || 0), teams.length - 1);
+      const p = p0 || {pid, score: NUM_START, num: null, bet: null};
+      Object.assign(p, {name, team, seen: Date.now()}); players.set(pid, p);
+      sendTo(pid, {t: "joined", name, team: teams[team].name, score: p.score});
+      if(phase === "write" && (p.num === null || p.num === undefined)) sendTo(pid, askMsg());
+      if(phase === "bet" && !p.bet) sendTo(pid, betMsg(p));
+      renderPlayers();
+    } else if(m.t === "num" && p0){
+      if(phase !== "write" || m.n !== qn || (p0.num !== null && p0.num !== undefined)) return;
+      const v = parseFloat(String(m.v).replace(/[,\s]/g, "")); if(!isFinite(v) || Math.abs(v) > 1e12) return;
+      p0.num = v; sendTo(pid, {t: "ngot", n: qn}); cnt();
+    } else if(m.t === "bet" && p0){
+      if(phase !== "bet" || m.n !== qn || p0.bet) return;
+      const k = Math.floor(+m.k); if(!(k >= 0 && k < cards.length)) return;
+      let st = Math.floor(+m.s); if(!(st > 0)) return; st = Math.min(st, Math.max(p0.score, 10));
+      p0.bet = {k, s: st}; sendTo(pid, {t: "ngot", n: qn}); cnt();
+    }
+  };
+  const fail = t => { if(!dead) $("nb-url").textContent = t; };
+  const start = async () => {
+    try { await Promise.all([loadJS(LIBS.mqtt), loadJS(LIBS.qr)]); }
+    catch(e){ return fail("연결 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 여십시오."); }
+    if(dead) return;
+    code = newCode(); base = TOPIC + code;
+    relayConnect(c => {
+      if(dead){ c.end(true); return; }
+      cli = c; c.on("message", onMsg); c.subscribe(base + "/up", {qos: 1});
+      const url = location.origin + location.pathname + "#join=" + code;
+      $("nb-url").textContent = url.replace(/^https?:\/\//, ""); $("nb-code").textContent = code;
+      const qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("nb-qr").innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true});
+      renderPlayers(); beat = setInterval(renderPlayers, 5000);
+    }, () => fail("중계 서버에 연결하지 못했습니다. 회사 와이파이가 막고 있을 수 있습니다. 노트북을 휴대폰 핫스팟에 연결하고 다시 여십시오."));
+  };
+  $("nb-sets").onclick = e => { const b = e.target.closest("button[data-s]"); if(!b) return; set = b.dataset.s; deck = []; di = 0; renderSets(); };
+  $("nb-go").onclick = ask; $("nb-bet").onclick = toBet; $("nb-show").onclick = reveal; $("nb-rank").onclick = showRank; $("nb-team").onclick = reflect;
+  renderSets(); renderPlayers(); start();
+  cleanup = () => { dead = true; stopTimer(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
+};
+
 /* 참가자 휴대폰 화면: 주소 끝이 #join=코드 이면 이 화면만 보인다 */
 function phoneBoot(code){
   document.body.classList.add("phone"); document.title = "팀플레이 참여";
@@ -2046,7 +2217,7 @@ function phoneBoot(code){
   let pid = ""; try { pid = localStorage.getItem("teamplay-pid") || ""; } catch(e){}
   if(!okPid(pid)){ pid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "").slice(0, 24); try { localStorage.setItem("teamplay-pid", pid); } catch(e){} }
   const base = TOPIC + code, meKey = "teamplay-me-" + code;
-  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false, tmiN = 0;
+  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false, tmiN = 0, numN = 0, betN = 0;
   const view = (html, s) => { $("ph-main").innerHTML = html; step = s || ""; };
   const up = m => pub(cli, base + "/up", Object.assign({pid}, m));
   const waitMsg = () => view(`<p class="ph-ok">답을 냈습니다</p><p class="ph-msg">정답 공개를 기다리십시오.</p>`);
@@ -2129,6 +2300,26 @@ function phoneBoot(code){
     } else if(m.t === "lres"){
       poll = null;
       view(`<p class="ph-msg">라이어는</p><p class="ph-big ok" style="font-size:36px">${(m.liars || []).map(esc).join(", ")}</p><p class="ph-msg">제시어 ${esc(m.word || "")}</p>${m.result ? `<p class="ph-ok">${esc(m.result)}</p>` : ""}`, "res");
+    } else if(m.t === "nq"){
+      if(numN === m.n) return;
+      view(`<p class="ph-n">${m.n}번 문제 · 숫자 적기</p><p class="ph-q">${esc(m.text)}</p><input class="ph-in ph-num" id="ph-nv" inputmode="decimal" placeholder="숫자${m.unit ? " (" + esc(m.unit) + ")" : ""}" autocomplete="off"><button class="ph-btn" id="ph-nsend">보내기</button><p class="ph-sm">몰라도 짐작해서 적으십시오. 다음 단계에서 남의 답에 걸 수 있습니다.</p>`, "q");
+      const go = () => { const v = parseFloat($("ph-nv").value.replace(/[,\s]/g, "")); if(!isFinite(v)) return; numN = m.n; up({t: "num", n: m.n, v}); view(`<p class="ph-ok">${esc(v.toLocaleString("ko-KR"))}${m.unit ? " " + esc(m.unit) : ""}</p><p class="ph-msg">적었습니다. 모두 적으면 배팅을 시작합니다.</p>`, "in"); };
+      $("ph-nsend").onclick = go; $("ph-nv").onkeydown = e => { if(e.key === "Enter") go(); };
+    } else if(m.t === "nbet"){
+      if(betN === m.n) return;
+      const cs = Array.isArray(m.cards) ? m.cards : [], chips = Math.max(+m.chips || 0, 0);
+      const stakes = [...new Set([10, 30, 50].filter(x => x <= Math.max(chips, 10)).concat(chips > 0 ? [chips] : []))];
+      let ck = null, sk = null;
+      view(`<p class="ph-n">${m.n}번 문제 · 배팅 · 내 점수 ${chips}점</p><p class="ph-q" style="font-size:18px">${esc(m.text)}</p><div class="ph-cards" id="ph-cs">${cs.map(c => `<button data-k="${c.k}">${esc((+c.v).toLocaleString("ko-KR"))}<small>${esc(m.unit || "")}</small></button>`).join("")}</div>
+        <div class="ph-stakes" id="ph-st">${stakes.map(x => `<button data-s="${x}">${x === chips && chips > 50 ? "올인 " + x : x + "점"}</button>`).join("")}</div><button class="ph-btn" id="ph-bsend" disabled>걸기</button><p class="ph-sm">정답에 가장 가까울 것 같은 답을 고르고 걸 점수를 고르십시오. 맞으면 건 만큼 더 받고 틀리면 잃습니다.</p>`, "q");
+      const chk = () => { $("ph-bsend").disabled = ck === null || sk === null; };
+      $("ph-cs").onclick = e => { const b = e.target.closest("button[data-k]"); if(!b) return; ck = +b.dataset.k; [...$("ph-cs").children].forEach(x => x.classList.toggle("on", x === b)); chk(); };
+      $("ph-st").onclick = e => { const b = e.target.closest("button[data-s]"); if(!b) return; sk = +b.dataset.s; [...$("ph-st").children].forEach(x => x.classList.toggle("on", x === b)); chk(); };
+      $("ph-bsend").onclick = () => { if(ck === null || sk === null) return; betN = m.n; up({t: "bet", n: m.n, k: ck, s: sk}); view(`<p class="ph-ok">${sk}점을 걸었습니다</p><p class="ph-msg">큰 화면에서 정답을 기다리십시오.</p>`, "in"); };
+    } else if(m.t === "ngot"){
+      /* 진행 화면이 받았다 */
+    } else if(m.t === "nres"){
+      view(`<p class="ph-msg">정답</p><p class="ph-big ok" style="font-size:38px">${esc(m.ans)}</p><p class="ph-ok" style="color:${m.delta > 0 ? "var(--mint)" : m.delta < 0 ? "#ff8a8a" : "var(--g400)"}">${m.delta > 0 ? "+" + m.delta : m.delta}점</p><p class="ph-msg">${[m.bet ? (m.ok ? "건 답이 맞았습니다" : "건 답이 틀렸습니다") : "걸지 않았습니다", m.wrote ? "내 답이 가장 가까웠습니다" : ""].filter(Boolean).join(" · ")}</p>${m.expl ? `<p class="ph-sm">${esc(m.expl)}</p>` : ""}<p class="ph-score">${m.score}점 · ${m.total}명 중 ${m.rank}위</p>`, "res");
     } else if(m.t === "tmigot"){
       /* 진행 화면이 TMI를 받았다 */
     } else if(m.t === "res" && m.own){
