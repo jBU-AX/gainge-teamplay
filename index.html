@@ -158,7 +158,55 @@ header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1p
 .rlist div{display:flex;justify-content:space-between;background:rgba(255,255,255,.08);padding:8px 14px;border-radius:var(--r);font-size:18px}
 .rlist b{color:var(--lime)}
 .g-names{width:min(420px,90vw);height:110px;font:inherit;font-size:15px;border-radius:var(--r);padding:10px;border:none}
-canvas.wheel{max-width:80vw;height:auto}
+canvas.wheel{width:min(64vh,100%);height:auto;aspect-ratio:1;cursor:pointer;display:block}
+.wh-wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;width:min(1180px,96vw);align-items:center;text-align:left}
+.wh-stage{display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;min-width:0}
+.wh-pop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(9,27,76,.88);border-radius:12px;text-align:center;cursor:pointer}
+.wh-pop.on{display:flex;animation:whpop .35s ease-out}
+.wh-pop small{font-size:20px;color:var(--sky);font-weight:700}
+.wh-pop b{font-size:clamp(44px,7vw,96px);color:var(--lime);font-weight:800;letter-spacing:-0.03em;line-height:1.1;max-width:90%;word-break:keep-all}
+.wh-pop span{font-size:15px;color:var(--g400)}
+@keyframes whpop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.ros{background:var(--white);color:var(--navy);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ros-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ros-h b{font-size:20px}
+.ros-h span{color:var(--deepblue);font-weight:800;font-size:16px}
+.ros-add{display:flex;gap:8px}
+.ros-add input{flex:1;min-width:0;height:54px;font:inherit;font-size:19px;border:2px solid var(--g200);border-radius:8px;padding:0 14px;color:var(--navy)}
+.ros-add input:focus{outline:none;border-color:var(--blue)}
+.ros-add button{height:54px;padding:0 22px;background:var(--deepblue);color:var(--white);border-radius:8px;font-weight:800;font-size:18px;flex:none}
+.ros-tip{font-size:13px;color:var(--g700);margin-top:-4px}
+.ros-msg{font-size:13px;color:#c2410c;min-height:1em;margin-top:-6px}
+.ros-quick{display:flex;gap:6px;flex-wrap:wrap}
+.ros-quick button{border:1px solid var(--g200);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:700;background:var(--g100)}
+.ros-quick button:hover{border-color:var(--blue);color:var(--blue)}
+.g-body{justify-content:safe center}
+.aq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(1040px,94vw)}
+.aq-grid div{display:flex;align-items:center;gap:14px;text-align:left;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:8px;padding:16px 20px;font-size:clamp(18px,2.1vw,27px);font-weight:700;line-height:1.3;transition:opacity .3s}
+.aq-grid div b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sky);color:var(--deepblue);display:flex;align-items:center;justify-content:center;font-size:22px}
+.aq-grid div.ok{background:var(--lime);border-color:var(--lime);color:var(--deepblue)}
+.aq-grid div.ok b{background:var(--deepblue);color:var(--lime)}
+.aq-grid div.no{opacity:.3}
+@media(max-width:700px){.aq-grid{grid-template-columns:1fr}}
+.ros-list{list-style:none;max-height:max(150px,calc(100vh - 580px));overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.ros-list li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border-radius:8px;background:var(--g100);font-size:18px;font-weight:700}
+.ros-list li.won{opacity:.45;text-decoration:line-through}
+.ros-list li i{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(9,27,76,.25)}
+.ros-list li em{font-style:normal;font-size:13px;color:var(--g700);font-weight:600;flex:none;width:22px}
+.ros-list li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ros-list li button{width:40px;height:40px;border-radius:6px;font-size:22px;line-height:1;color:var(--g700);flex:none}
+.ros-list li button:hover{background:#ffe4e4;color:#c00}
+.ros-empty{padding:22px 12px;text-align:center;color:var(--g700);background:var(--g100);border-radius:8px;font-size:15px;line-height:1.5}
+.ros-opt{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;cursor:pointer}
+.ros-opt input{width:20px;height:20px;accent-color:var(--deepblue)}
+.ros-won{border-top:1px solid var(--g200);padding-top:10px;font-size:15px;display:none}
+.ros-won.on{display:block}
+.ros-won b{display:block;font-size:14px;color:var(--g700);margin-bottom:6px}
+.ros-won ol{padding-left:22px;display:flex;flex-direction:column;gap:2px;max-height:120px;overflow:auto;font-weight:700}
+.rc-wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;width:min(1280px,96vw);align-items:center;text-align:left}
+.rc-wrap .track{width:100%}
+.rc-stage{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
+@media(max-width:900px){.wh-wrap,.rc-wrap{grid-template-columns:1fr}canvas.wheel{width:min(80vw,460px)}}
 .track{width:min(900px,92vw);display:flex;flex-direction:column;gap:6px}
 .lane{position:relative;height:40px;background:rgba(255,255,255,.08);border-radius:var(--r);overflow:hidden}
 .lane::after{content:"";position:absolute;right:40px;top:0;bottom:0;border-right:2px dashed var(--lime)}
@@ -406,7 +454,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
           <div class="tag">A · 직접 진행</div>
           <h2>레크리에이션 이용권</h2>
           <div class="who">담당자가 노트북 한 대로 바로 진행합니다. 상담이 필요 없습니다.</div>
-          <ul><li>게임 17종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
+          <ul><li>게임 18종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
           <div class="pr"><div><b>59,000원</b><small>한 행사 이용권 (예시)</small></div><a class="go2" href="#recreation">레크리에이션 바로 쓰기</a></div>
         </div>
         <div class="path svc">
@@ -424,7 +472,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
     <div class="zone-head z-self"><div class="wrap"><div class="zh"><span class="zl">A · 직접 진행</span><b>레크리에이션 이용권</b><span class="d">상담 없이 오늘 바로 씁니다</span></div></div></div>
     <section class="rec">
       <div class="wrap">
-        <h2 class="sec-title">이용권 하나로 레크리에이션 17종을 모두 씁니다</h2>
+        <h2 class="sec-title">이용권 하나로 레크리에이션 18종을 모두 씁니다</h2>
         <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
         <div class="steps3">
           <div class="step"><div class="n">01</div><b>이용권 받기</b><p>결제하면 바로 모든 종목이 열립니다.</p></div>
@@ -433,7 +481,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
         </div>
         <div class="pass">
           <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
-          <ul><li>레크리에이션 17종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
+          <ul><li>레크리에이션 18종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
           <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
         </div>
         <details class="cust" id="cust">
@@ -911,6 +959,7 @@ const R = [
    rule:"양면 색이 다른 판을 바닥에 깔고, 두 팀이 1분 동안 자기 팀 색으로 뒤집습니다. 끝났을 때 자기 색 판이 더 많은 팀이 이깁니다."},
   {id:"jumprope", kind:"몸 쓰는 놀이", name:"단체 줄넘기", desc:"팀 전원이 한 줄에서 가장 많이 넘은 횟수로 겨룹니다.", place:"실외", mins:15, type:"timer", sec:120,
    rule:"팀마다 2분 동안 여러 번 도전하고 가장 많이 이어서 넘은 횟수를 기록합니다. 횟수가 가장 많은 팀이 이깁니다."},
+  {id:"ai-quiz", best:5, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
   {id:"wheel", best:4, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
   {id:"race-draw", kind:"추첨과 시상", name:"경주 추첨", desc:"이름이 달린 말이 화면에서 달려 1등이 경품을 받습니다.", place:"실내", mins:10, type:"race"},
   {id:"award-show", kind:"추첨과 시상", name:"종합 시상식", desc:"오늘 모든 종목의 팀 점수를 합산해 순위를 하나씩 공개합니다.", place:"실내·실외", mins:10, type:"award"}
@@ -1098,46 +1147,86 @@ const GAMES = {
     $("p-start").onclick = () => runTimer(g.sec, $("p-timer"), () => { $("p-timer").textContent = "끝!"; });
     $("p-reset").onclick = () => { stopTimer(); $("p-timer").classList.remove("end"); $("p-timer").textContent = g.sec; };
   },
+  aiq(){
+    let lv = 0, qs = [], i = 0, cur = null, total = 0, shown = false;
+    $("g-body").innerHTML = `<p class="g-rule">팀별로 상의해 A, B, C, D 가운데 답을 정하고 손가락이나 종이로 동시에 듭니다. 정답을 공개하면 맞힌 팀에 아래 점수판으로 점수를 더하십시오.</p>
+      <div class="g-btns" id="aq-lv">${AI_LEVELS.map((L,k) => `<button data-l="${k}">${L.name} (${L.q.length})</button>`).join("")}</div>
+      <div class="g-sub" id="aq-n"></div><div class="g-word" id="aq-q" style="font-size:clamp(26px,3.6vw,48px);max-width:1040px"></div>
+      <div class="aq-grid" id="aq-c"></div><div class="g-timer" id="aq-t" style="font-size:44px">20</div><div class="g-sub" id="aq-e" style="max-width:900px">&nbsp;</div>
+      <div class="g-btns"><button id="aq-show">정답 공개</button><button class="g-main" id="aq-next">다음 문제</button></div>`;
+    const mark = () => [...$("aq-lv").children].forEach(b => b.classList.toggle("g-main", +b.dataset.l === lv));
+    const go = k => { lv = k; qs = shuffle(AI_LEVELS[k].q); i = 0; mark(); };
+    const reveal = () => { if(!cur || shown) return; shown = true; stopTimer();
+      [...$("aq-c").children].forEach((d,k) => d.classList.add(cur.opts[k] === cur.ans ? "ok" : "no")); $("aq-e").textContent = cur.ex; };
+    const next = () => {
+      if(i >= qs.length){
+        if(lv + 1 < AI_LEVELS.length) go(lv + 1);
+        else { stopTimer(); cur = null; $("aq-n").textContent = `${total}문제를 모두 냈습니다`; $("aq-q").textContent = "점수가 가장 높은 팀이 AI 지식왕입니다"; $("aq-c").innerHTML = ""; $("aq-t").innerHTML = "&nbsp;";
+          $("aq-e").textContent = "다시 하려면 위에서 1단계 입문을 누르십시오."; $("aq-show").disabled = true; $("aq-next").disabled = true; return; }
+      }
+      const q = qs[i++]; total++; shown = false; cur = {ans:q[1][0], opts:shuffle(q[1]), ex:q[2]};
+      $("aq-show").disabled = false; $("aq-next").disabled = false;
+      $("aq-n").textContent = `${AI_LEVELS[lv].name} · ${i}/${qs.length} · 전체 ${total}번 문제`; $("aq-q").textContent = q[0];
+      $("aq-c").innerHTML = cur.opts.map((o,k) => `<div><b>${"ABCD"[k]}</b><span>${esc(o)}</span></div>`).join(""); $("aq-e").innerHTML = "&nbsp;";
+      runTimer(20, $("aq-t")); };
+    $("aq-lv").onclick = e => { const k = e.target.dataset.l; if(k === undefined) return; if(+k === 0) total = 0; go(+k); next(); };
+    $("aq-show").onclick = reveal; $("aq-next").onclick = next; go(0); next();
+  },
   wheel(){
-    $("g-body").innerHTML = `<p class="g-rule">아래 칸에 한 줄에 한 명씩 이름을 적고 돌리기를 누르십시오.</p>
-      <canvas class="wheel" id="wh" width="420" height="420"></canvas><div class="g-word" id="wh-res" style="font-size:44px">&nbsp;</div>
-      <div class="g-btns"><button class="g-main" id="wh-spin">돌리기</button><button id="wh-remove">당첨자 빼기</button></div>
-      <textarea class="g-names" id="wh-names">${teams.map(t => esc(t.name)).join("\n")}</textarea>`;
-    const ctx = $("wh").getContext("2d"); let ang = 0, spinning = false, raf = null, last = "";
+    $("g-body").innerHTML = `<div class="wh-wrap">
+        <div class="wh-stage"><canvas class="wheel" id="wh" width="840" height="840" title="눌러서 돌리기"></canvas>
+          <div class="g-btns"><button class="g-main" id="wh-spin">돌리기</button></div>
+          <div class="wh-pop" id="wh-pop"><small id="wh-pop-n"></small><b id="wh-pop-b"></b><span>화면을 누르면 닫힙니다</span></div></div>
+        <div id="wh-ros"></div></div>`;
+    const W = 840, C = W/2, R = C - 12, ctx = $("wh").getContext("2d");
     const COLORS = ["#000f9f","#005cff","#afe3ff","#00f793","#c5ff42","#ffffff"];
-    const names = () => $("wh-names").value.split("\n").map(s => s.trim()).filter(Boolean);
-    const draw = () => { const ns = names(), n = Math.max(ns.length,1), r = 200, s = 2*Math.PI/n; ctx.clearRect(0,0,420,420);
-      ns.forEach((nm,i) => { const a0 = ang + i*s, a1 = a0 + s;
-        ctx.beginPath(); ctx.moveTo(210,210); ctx.arc(210,210,r,a0,a1); ctx.closePath(); ctx.fillStyle = COLORS[i%COLORS.length]; ctx.fill();
-        ctx.save(); ctx.translate(210,210); ctx.rotate((a0+a1)/2); ctx.fillStyle = i%COLORS.length >= 2 ? "#091b4c" : "#ffffff";
-        ctx.font = "bold 18px Pretendard, sans-serif"; ctx.textAlign = "right"; ctx.fillText(nm.slice(0,10), r-14, 6); ctx.restore(); });
-      ctx.fillStyle = "#c5ff42"; ctx.beginPath(); ctx.moveTo(196,0); ctx.lineTo(224,0); ctx.lineTo(210,28); ctx.closePath(); ctx.fill(); };
-    const winner = () => { const ns = names(), s = 2*Math.PI/ns.length; const a = ((-Math.PI/2 - ang) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI); return ns[Math.floor(a/s)]; };
-    $("wh-spin").onclick = () => { if(spinning || names().length < 2) return; spinning = true; $("wh-res").innerHTML = "&nbsp;";
-      const start = ang, total = 8*Math.PI + Math.random()*2*Math.PI, dur = 4000, t0 = performance.now();
+    let ang = 0, spinning = false, raf = null, round = 0, ready = false;
+    const ros = roster($("wh-ros"), {key:"wheel", title:"추첨 명단", min:2, colors:COLORS, autoLabel:"당첨되면 명단에서 빼기", onChange: () => { if(ready && !spinning) draw(); }});
+    const draw = () => { const ns = ros.get(), n = ns.length; ctx.clearRect(0,0,W,W);
+      if(!n){ ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.beginPath(); ctx.arc(C,C,R,0,2*Math.PI); ctx.fill();
+        ctx.fillStyle = "#a4b1d4"; ctx.font = "600 34px Pretendard, sans-serif"; ctx.textAlign = "center"; ctx.fillText("오른쪽에 이름을 넣으십시오", C, C+12); }
+      const s = 2*Math.PI/Math.max(n,1), fs = n > 24 ? 22 : n > 14 ? 28 : n > 8 ? 34 : 40;
+      ns.forEach((nm,i) => { const a0 = ang + i*s, a1 = a0 + s, ci = i%COLORS.length;
+        ctx.beginPath(); ctx.moveTo(C,C); ctx.arc(C,C,R,a0,a1); ctx.closePath(); ctx.fillStyle = COLORS[ci]; ctx.fill();
+        ctx.strokeStyle = "rgba(9,27,76,.35)"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.save(); ctx.translate(C,C); ctx.rotate((a0+a1)/2); ctx.fillStyle = ci >= 2 ? "#091b4c" : "#ffffff";
+        ctx.font = `800 ${fs}px Pretendard, sans-serif`; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillText(nm.length > 9 ? nm.slice(0,8) + "…" : nm, R - 26, 0); ctx.restore(); });
+      ctx.beginPath(); ctx.arc(C,C,R,0,2*Math.PI); ctx.lineWidth = 10; ctx.strokeStyle = "#091b4c"; ctx.stroke();
+      ctx.beginPath(); ctx.arc(C,C,64,0,2*Math.PI); ctx.fillStyle = "#091b4c"; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = "#c5ff42"; ctx.stroke();
+      ctx.fillStyle = "#c5ff42"; ctx.font = "800 26px Pretendard, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(spinning ? "…" : "GO", C, C+1);
+      ctx.fillStyle = "#c5ff42"; ctx.strokeStyle = "#091b4c"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(C-30,4); ctx.lineTo(C+30,4); ctx.lineTo(C,62); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+    const winIdx = () => { const n = ros.get().length, s = 2*Math.PI/n; const a = ((-Math.PI/2 - ang) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI); return Math.floor(a/s) % n; };
+    const spin = () => { if(spinning) return; if(ros.get().length < 2){ ros.warn("두 명 이상 넣어야 돌릴 수 있습니다."); return; }
+      ros.flush(); if(ros.get().length < 2){ ros.warn("두 명 이상 넣어야 돌릴 수 있습니다."); draw(); return; }
+      spinning = true; $("wh-spin").disabled = true; $("wh-pop").classList.remove("on");
+      const start = ang, total = 8*Math.PI + Math.random()*2*Math.PI, dur = 4200, t0 = performance.now();
       const step = t => { const p = Math.min((t-t0)/dur, 1); ang = start + total*(1 - Math.pow(1-p, 3)); draw();
-        if(p < 1) raf = requestAnimationFrame(step); else { spinning = false; last = winner(); $("wh-res").textContent = last + " 당첨!"; } };
+        if(p < 1) { raf = requestAnimationFrame(step); return; }
+        spinning = false; $("wh-spin").disabled = false; const i = winIdx(), nm = ros.get()[i]; round++;
+        $("wh-pop-n").textContent = round + "번째 당첨"; $("wh-pop-b").textContent = nm; $("wh-pop").classList.add("on");
+        ros.won(i, true); draw(); };
       raf = requestAnimationFrame(step); };
-    $("wh-remove").onclick = () => { if(!last) return; const ns = names(), i = ns.indexOf(last); if(i >= 0){ ns.splice(i,1); $("wh-names").value = ns.join("\n"); } last = ""; $("wh-res").innerHTML = "&nbsp;"; draw(); };
-    $("wh-names").oninput = draw; draw(); cleanup = () => cancelAnimationFrame(raf);
+    $("wh-spin").onclick = spin; $("wh").onclick = spin;
+    $("wh-pop").onclick = () => { $("wh-pop").classList.remove("on"); ros.flush(); draw(); };
+    ready = true; draw(); if(document.fonts) document.fonts.ready.then(draw); cleanup = () => cancelAnimationFrame(raf);
   },
   race(){
-    $("g-body").innerHTML = `<p class="g-rule">아래 칸에 한 줄에 한 명씩 이름을 적고 출발을 누르십시오(최대 12명). 결승선을 먼저 넘은 사람이 당첨입니다.</p>
+    $("g-body").innerHTML = `<div class="rc-wrap"><div class="rc-stage"><p class="g-rule">결승선을 먼저 넘은 사람이 당첨입니다. 최대 12명까지 달립니다.</p>
       <div class="track" id="rc-track"></div><div class="g-word" id="rc-res" style="font-size:44px">&nbsp;</div>
-      <div class="g-btns"><button class="g-main" id="rc-go">출발</button></div>
-      <textarea class="g-names" id="rc-names">${teams.map(t => esc(t.name)).join("\n")}</textarea>`;
-    let iv = null;
-    const names = () => $("rc-names").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0,12);
-    const lay = () => { $("rc-track").innerHTML = names().map(n => `<div class="lane"><div class="runner">${esc(n)}</div></div>`).join(""); };
-    $("rc-go").onclick = () => { if(iv || names().length < 2) return; lay(); $("rc-res").innerHTML = "&nbsp;";
+      <div class="g-btns"><button class="g-main" id="rc-go">출발</button></div></div><div id="rc-ros"></div></div>`;
+    let iv = null, ready = false;
+    const ros = roster($("rc-ros"), {key:"race", title:"출전 명단", min:2, max:12, autoLabel:"1등은 다음 판에서 빼기", onChange: () => { if(ready && !iv) lay(); }});
+    const lay = () => { const ns = ros.get(); $("rc-track").innerHTML = ns.length ? ns.map(n => `<div class="lane"><div class="runner">${esc(n)}</div></div>`).join("") : `<div class="ros-empty" style="background:rgba(255,255,255,.08);color:var(--g400)">오른쪽에 이름을 넣으십시오</div>`; };
+    $("rc-go").onclick = () => { if(iv) return; ros.flush(); if(ros.get().length < 2){ ros.warn("두 명 이상 넣어야 출발할 수 있습니다."); return; } lay(); $("rc-res").innerHTML = "&nbsp;";
       const rs = [...$("rc-track").querySelectorAll(".runner")], pos = rs.map(() => 0), W = $("rc-track").clientWidth - 40;
       iv = setInterval(() => {
         rs.forEach((r,i) => { pos[i] += Math.random()*18; r.style.left = pos[i] + "px"; });
         const ends = rs.map((r,i) => pos[i] + r.offsetWidth);
         const best = Math.max(...ends);
-        if(best >= W){ clearInterval(iv); iv = null; const w = ends.indexOf(best); rs[w].classList.add("win"); $("rc-res").textContent = rs[w].textContent + " 당첨!"; }
+        if(best >= W){ clearInterval(iv); iv = null; const w = ends.indexOf(best); rs[w].classList.add("win"); $("rc-res").textContent = rs[w].textContent + " 당첨!"; ready = false; ros.won(w, true); ready = true; }
       }, 60); };
-    $("rc-names").oninput = () => { if(!iv) lay(); }; lay(); cleanup = () => { clearInterval(iv); iv = null; };
+    ready = true; lay(); cleanup = () => { clearInterval(iv); iv = null; };
   },
   award(){
     const order = teams.map(t => ({...t})).sort((a,b) => b.score - a.score); let shown = 0;
@@ -1150,6 +1239,87 @@ const GAMES = {
     $("aw-next").onclick = () => { shown++; draw(); }; draw();
   }
 };
+
+/* AI 지식 테스트: 각 문제의 첫 보기가 정답이다. 화면에서는 보기 순서를 섞는다 */
+const AI_LEVELS = [
+  {name:"1단계 입문", q:[
+    ["ChatGPT를 만든 회사는 어디일까요?", ["OpenAI","구글","마이크로소프트","메타"], "ChatGPT는 OpenAI가 2022년 11월에 공개했습니다. 마이크로소프트는 OpenAI에 투자한 회사입니다."],
+    ["Claude(클로드)를 만든 회사는 어디일까요?", ["Anthropic(앤트로픽)","OpenAI","네이버","애플"], "Claude는 미국 AI 회사 Anthropic이 만든 AI입니다."],
+    ["구글이 만든 생성형 AI 서비스의 이름은 무엇일까요?", ["Gemini(제미나이)","Copilot(코파일럿)","Clova X(클로바 X)","Siri(시리)"], "Copilot은 마이크로소프트, Clova X는 네이버, Siri는 애플의 서비스입니다."],
+    ["생성형 AI가 하는 일로 가장 알맞은 것은 무엇일까요?", ["새로운 글, 그림, 음성을 만들어 낸다","미리 저장된 답만 찾아 보여 준다","인터넷 속도를 높인다","컴퓨터 바이러스를 막는다"], "생성형 AI는 학습한 패턴으로 새로운 결과물을 만들어 냅니다."],
+    ["AI에게 일을 시키려고 입력하는 글을 무엇이라고 할까요?", ["프롬프트","쿠키","캐시","매크로"], "프롬프트를 구체적으로 쓸수록 원하는 답에 가까워집니다."],
+    ["AI가 사실이 아닌 내용을 그럴듯하게 지어내는 현상을 무엇이라고 할까요?", ["할루시네이션(환각)","오버클럭","버퍼링","리부팅"], "그래서 AI가 준 숫자, 인용, 출처는 원문과 꼭 대조해야 합니다."],
+    ["LLM은 무엇의 줄임말일까요?", ["Large Language Model","Long Learning Machine","Local Logic Module","Linked List Memory"], "대규모 언어 모델입니다. 아주 많은 글을 학습해 사람처럼 글을 읽고 씁니다."],
+    ["회사 자료를 AI에 넣기 전에 가장 먼저 확인할 것은 무엇일까요?", ["회사 보안 정책과 입력 내용이 학습에 쓰이는지","답변의 글자 수","화면 밝기","AI의 말투"], "고객 정보와 기밀은 회사가 허용한 도구와 설정에서만 다룹니다."]]},
+  {name:"2단계 실무", q:[
+    ["좋은 프롬프트 습관이 아닌 것은 무엇일까요?", ["\"알아서 잘 해 줘\"라고만 쓴다","AI에게 역할을 정해 준다","원하는 답의 형식을 적는다","예시를 함께 보여 준다"], "역할, 목적, 형식, 예시를 적으면 다시 묻는 횟수가 줄어듭니다."],
+    ["AI가 한 번에 읽고 기억하며 다룰 수 있는 글의 양을 무엇이라고 할까요?", ["컨텍스트 윈도우","대역폭","해상도","스토리지"], "컨텍스트 윈도우를 넘는 긴 자료는 나눠 넣거나 요약해서 넣습니다."],
+    ["AI가 글을 처리하고 요금을 계산하는 기본 단위는 무엇일까요?", ["토큰","픽셀","바이트코드","셀"], "토큰은 단어보다 작은 글 조각입니다. 한국어는 영어보다 토큰이 많이 드는 편입니다."],
+    ["원하는 답의 예시 몇 개를 프롬프트에 넣어 보여 주는 방법은 무엇일까요?", ["퓨샷(Few-shot) 프롬프팅","파인튜닝","크롤링","스크래핑"], "예시 두세 개만 보여 줘도 답의 모양과 말투가 맞춰집니다."],
+    ["회사 문서를 먼저 찾아 그 내용을 근거로 답하게 하는 방식은 무엇일까요?", ["RAG(검색 증강 생성)","OCR(문자 인식)","VPN","API 게이트웨이"], "RAG를 쓰면 AI가 우리 회사 자료를 근거로 답하고 출처를 보여 줄 수 있습니다."],
+    ["AI가 쓴 보고서를 고객에게 보내기 전에 사람이 꼭 할 일은 무엇일까요?", ["사실과 숫자를 원문과 대조한다","글꼴을 바꾼다","바로 보낸다","분량을 두 배로 늘린다"], "AI 결과물의 책임은 보낸 사람에게 있습니다."],
+    ["\"단계별로 생각해서 답해 줘\"처럼 풀이 과정을 거치게 하는 기법은 무엇일까요?", ["사고의 사슬(Chain of Thought)","블록체인","딥페이크","로드 밸런싱"], "복잡한 계산이나 판단을 시킬 때 단계를 나누게 하면 실수가 줄어듭니다."],
+    ["AI가 검색, 문서 작성, 메일 쓰기 같은 도구를 스스로 쓰며 여러 단계 일을 해내는 형태는 무엇일까요?", ["AI 에이전트","챗봇 위젯","화면 보호기","매크로 녹화"], "에이전트에게는 목표를 주고, 사람은 중간 결과를 확인하고 승인합니다."]]},
+  {name:"3단계 심화", q:[
+    ["지금 LLM 대부분의 바탕이 된, 2017년 구글 연구진 논문이 제안한 구조는 무엇일까요?", ["트랜스포머","CNN","RNN","결정 트리"], "논문 제목은 \"Attention Is All You Need\"입니다. GPT의 T도 트랜스포머입니다."],
+    ["1950년 \"기계가 생각할 수 있는가\"를 묻고 이미테이션 게임을 제안한 사람은 누구일까요?", ["앨런 튜링","존 폰 노이만","스티브 잡스","빌 게이츠"], "이 시험은 지금 튜링 테스트라고 불립니다."],
+    ["2016년 이세돌 9단과 바둑 대국을 해 4승 1패로 이긴 AI는 무엇일까요?", ["알파고","왓슨","딥블루","알렉사"], "구글 딥마인드의 알파고입니다. 이세돌 9단은 4국에서 1승을 거뒀습니다."],
+    ["\"인공지능\"이라는 말이 처음 쓰인 1956년 학술 모임은 무엇일까요?", ["다트머스 회의","다보스 포럼","CES","바젤 회의"], "존 매카시 등이 미국 다트머스 대학에서 연 여름 연구 모임입니다."],
+    ["사람이 AI 답변에 매긴 평가로 AI를 더 낫게 다듬는 학습 방법의 약자는 무엇일까요?", ["RLHF","HTTP","SaaS","ERP"], "인간 피드백 기반 강화학습(Reinforcement Learning from Human Feedback)입니다."],
+    ["이미 학습된 AI 모델을 우리 데이터로 추가 학습시키는 것을 무엇이라고 할까요?", ["파인튜닝","프롬프팅","인덱싱","캐싱"], "대부분의 업무는 파인튜닝 전에 프롬프트와 RAG로 먼저 해결해 봅니다."],
+    ["AI로 만든 가짜 얼굴이나 목소리 영상을 무엇이라고 할까요?", ["딥페이크","딥러닝","딥링크","딥웹"], "대표나 임원의 목소리를 흉내 낸 송금 사기에 쓰이기도 해 확인 절차가 필요합니다."],
+    ["AI를 외부 도구와 데이터에 연결하는 표준으로 Anthropic이 2024년에 공개한 것은 무엇일까요?", ["MCP(Model Context Protocol)","USB-C","TCP/IP","HDMI"], "MCP로 AI가 메일, 일정, 사내 시스템 같은 도구를 같은 방식으로 씁니다."]]}
+];
+/* 추첨 명단: 돌림판과 경주 추첨이 함께 쓴다. 이 브라우저에 저장한다 */
+function roster(box, o){
+  const KEY = "teamplay-roster-" + o.key, max = o.max || 60;
+  let list, auto, wins = [], pending = null;
+  try { const v = JSON.parse(localStorage.getItem(KEY)); list = Array.isArray(v.list) ? v.list : null; auto = !!v.auto; } catch(e){}
+  if(!list || !list.length) list = teams.map(t => t.name); if(auto === undefined) auto = false;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({list, auto})); } catch(e){} };
+  box.innerHTML = `<div class="ros">
+    <div class="ros-h"><b>${esc(o.title)}</b><span class="ros-cnt"></span></div>
+    <div class="ros-add"><input type="text" placeholder="이름을 적고 Enter" maxlength="20" aria-label="이름 추가"><button type="button">추가</button></div>
+    <div class="ros-tip">엑셀이나 메신저에서 여러 줄을 복사해 붙여 넣으면 한 번에 들어갑니다.</div>
+    <div class="ros-msg"></div>
+    <div class="ros-quick"><button data-q="team">팀 이름 넣기</button><button data-q="num">번호로 채우기</button><button data-q="shuffle">순서 섞기</button><button data-q="clear">모두 지우기</button></div>
+    <ul class="ros-list"></ul>
+    <label class="ros-opt"><input type="checkbox"> ${esc(o.autoLabel)}</label>
+    <div class="ros-won"><b>당첨 기록</b><ol></ol></div></div>`;
+  const q = sel => box.querySelector(sel), inp = q(".ros-add input"), cb = q(".ros-opt input");
+  let msgT = null;
+  const warn = m => { q(".ros-msg").textContent = m; clearTimeout(msgT); msgT = setTimeout(() => { q(".ros-msg").textContent = ""; }, 3500); };
+  const render = () => {
+    q(".ros-cnt").textContent = list.length + "명" + (o.max ? ` / 최대 ${o.max}명` : "");
+    q(".ros-list").innerHTML = list.length ? list.map((n,i) => `<li><em>${i+1}</em>${o.colors ? `<i style="background:${o.colors[i%o.colors.length]}"></i>` : ""}<span title="${esc(n)}">${esc(n)}</span><button data-i="${i}" aria-label="${esc(n)} 빼기" title="빼기">×</button></li>`).join("")
+      : `<li class="ros-empty" style="display:block">아직 아무도 없습니다.<br>위 칸에 이름을 적거나 "팀 이름 넣기"를 누르십시오.</li>`;
+    q(".ros-won").classList.toggle("on", wins.length > 0);
+    q(".ros-won ol").innerHTML = wins.map(w => `<li>${esc(w)}</li>`).join("");
+    if(pending !== null) q(".ros-list").children[list.indexOf(pending)]?.classList.add("won");
+    cb.checked = auto; save(); o.onChange && o.onChange(); };
+  const add = raw => { const parts = String(raw).split(/[\n,\t]+/).map(x => x.trim().slice(0,20)).filter(Boolean); let dup = 0, over = 0;
+    parts.forEach(p => { if(list.includes(p)) dup++; else if(list.length >= max) over++; else list.push(p); });
+    if(dup) warn(`이미 있는 이름 ${dup}개는 넣지 않았습니다.`); if(over) warn(`최대 ${max}명까지 넣을 수 있습니다.`); render(); };
+  inp.onkeydown = e => { if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); if(inp.value.trim()){ add(inp.value); inp.value = ""; } } };
+  inp.onpaste = e => { const t = (e.clipboardData || window.clipboardData).getData("text"); if(/[\n\t]/.test(t)){ e.preventDefault(); add(t); } };
+  q(".ros-add button").onclick = () => { if(inp.value.trim()){ add(inp.value); inp.value = ""; } inp.focus(); };
+  q(".ros-list").onclick = e => { const b = e.target.closest("button[data-i]"); if(!b) return; list.splice(+b.dataset.i, 1); render(); };
+  q(".ros-quick").onclick = e => { const b = e.target.closest("button[data-q]"); if(!b) return; const k = b.dataset.q; pending = null;
+    if(k === "team") add(teams.map(t => t.name).join("\n"));
+    else if(k === "num"){ const v = prompt("몇 번까지 채울까요?", "20"); const n = Math.min(parseInt(v,10) || 0, max); if(n > 0){ list = []; for(let i=1;i<=n;i++) list.push(i + "번"); render(); } }
+    else if(k === "shuffle"){ for(let i=list.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [list[i],list[j]] = [list[j],list[i]]; } render(); }
+    else if(k === "clear"){ if(list.length && confirm("명단을 모두 지울까요?")){ list = []; wins = []; render(); } } };
+  cb.onchange = () => { auto = cb.checked; save(); };
+  render();
+  return {
+    get: () => list.slice(),
+    flush(){ if(pending !== null){ const i = list.indexOf(pending); if(i >= 0) list.splice(i,1); pending = null; render(); } },
+    warn,
+    won(i, later){ const nm = list[i]; if(nm === undefined) return; wins.push(nm);
+      if(auto){ if(later) pending = nm; else list.splice(i,1); }
+      render(); }
+  };
+}
 
 /* 우리 회사 맞춤 설정: 이 브라우저에만 저장한다 */
 const CUST_KEY = "teamplay-custom";
