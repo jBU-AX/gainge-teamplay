@@ -449,6 +449,16 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
 .ph-peers button{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:19px;font-weight:700;color:var(--white);display:flex;justify-content:space-between;gap:8px}
 .ph-peers button small{font-size:13px;color:var(--sky);font-weight:600}
 .ph-peers button:active{background:var(--sky);color:var(--deepblue)}
+.tm-panel{display:flex;flex-direction:column;gap:10px;width:min(860px,94vw);text-align:left}
+.tm-panel label{font-size:14px;color:var(--sky);display:flex;flex-direction:column;gap:6px}
+.tm-panel input,.tm-panel textarea{font:inherit;font-size:17px;padding:12px 14px;border-radius:8px;border:2px solid transparent;color:var(--navy)}
+.tm-panel textarea{min-height:170px;line-height:1.5}
+.tm-panel input:focus,.tm-panel textarea:focus{outline:none;border-color:var(--lime)}
+.tm-steps{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--g400)}
+.tm-steps b{color:var(--lime)}
+.tm-card{background:var(--white);color:var(--navy);border-radius:14px;padding:28px 36px;max-width:1000px;font-size:clamp(26px,3.6vw,46px);font-weight:800;line-height:1.35;word-break:keep-all;position:relative}
+.tm-card::before{content:"TMI";position:absolute;top:-14px;left:24px;background:var(--lime);color:var(--deepblue);font-size:14px;font-weight:900;padding:3px 10px;border-radius:999px}
+.ph-own{font-size:30px;font-weight:900;color:var(--lime)}
 #lv-c{margin:4px 0}
 #lv-c:empty{display:none}
 .ph-big{font-size:44px;font-weight:900}
@@ -487,7 +497,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
           <div class="tag">A · 직접 진행</div>
           <h2>레크리에이션 이용권</h2>
           <div class="who">담당자가 노트북 한 대로 바로 진행합니다. 상담이 필요 없습니다.</div>
-          <ul><li>게임 19종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
+          <ul><li>게임 20종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
           <div class="pr"><div><b>59,000원</b><small>한 행사 이용권 (예시)</small></div><a class="go2" href="#recreation">레크리에이션 바로 쓰기</a></div>
         </div>
         <div class="path svc">
@@ -505,7 +515,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
     <div class="zone-head z-self"><div class="wrap"><div class="zh"><span class="zl">A · 직접 진행</span><b>레크리에이션 이용권</b><span class="d">상담 없이 오늘 바로 씁니다</span></div></div></div>
     <section class="rec">
       <div class="wrap">
-        <h2 class="sec-title">이용권 하나로 레크리에이션 19종을 모두 씁니다</h2>
+        <h2 class="sec-title">이용권 하나로 레크리에이션 20종을 모두 씁니다</h2>
         <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
         <div class="steps3">
           <div class="step"><div class="n">01</div><b>이용권 받기</b><p>결제하면 바로 모든 종목이 열립니다.</p></div>
@@ -514,7 +524,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
         </div>
         <div class="pass">
           <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
-          <ul><li>레크리에이션 19종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
+          <ul><li>레크리에이션 20종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
           <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
         </div>
         <details class="cust" id="cust">
@@ -974,9 +984,10 @@ const REC_KINDS = ["전체","휴대폰 참여","말과 몸으로","화면으로"
 const R = [
   {id:"live-quiz", best:1, isNew:true, kind:"휴대폰 참여", name:"휴대폰 참여 퀴즈", desc:"참가자가 QR로 들어와 각자 휴대폰으로 OX, 4지선다(AI 지식, 우리 회사 문제), 초성 문제를 풉니다. 맞힌 사람과 순위가 큰 화면에 바로 뜹니다.", place:"실내", mins:20, type:"live"},
   {id:"live-vote", best:2, isNew:true, kind:"휴대폰 참여", name:"실시간 투표와 올해의 동료상", desc:"참가자가 QR로 들어와 휴대폰으로 투표합니다. 올해의 동료상은 3위부터 차례로 공개하고, 선택 투표는 막대그래프로, 한 단어 질문은 워드클라우드로 큰 화면에 뜹니다.", place:"실내", mins:15, type:"vote"},
-  {id:"speed-body", best:3, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
+  {id:"tmi-quiz", best:3, isNew:true, kind:"휴대폰 참여", name:"우리 회사 TMI 퀴즈", desc:"참가자가 휴대폰으로 남들은 모르는 자기 이야기를 하나씩 보냅니다. 큰 화면에 TMI가 뜨면 모두 휴대폰으로 주인공을 맞힙니다. 서로를 알게 되는 팀빌딩 게임입니다.", place:"실내", mins:20, type:"tmi"},
+  {id:"speed-body", best:4, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
-  {id:"chosung", best:4, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
+  {id:"chosung", best:5, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
   {id:"headphone", kind:"말과 몸으로", name:"헤드폰 전달 게임", desc:"큰 음악이 나오는 헤드폰을 쓰고 입 모양만으로 단어를 끝까지 전합니다.", place:"실내", mins:15, type:"word", words:PHONE_WORDS, sec:120,
    rule:"첫 사람만 화면을 봅니다. 큰 음악이 나오는 헤드폰을 쓴 다음 사람에게 입 모양으로만 전하고, 마지막 사람이 외친 답이 맞으면 정답을 누릅니다."},
   {id:"one-voice", kind:"말과 몸으로", name:"동시에 한 글자씩", desc:"네 명이 한 글자씩 동시에 외친 단어를 다른 팀이 맞힙니다.", place:"실내", mins:10, type:"word", words:FOUR_WORDS, sec:60,
@@ -994,8 +1005,8 @@ const R = [
    rule:"양면 색이 다른 판을 바닥에 깔고, 두 팀이 1분 동안 자기 팀 색으로 뒤집습니다. 끝났을 때 자기 색 판이 더 많은 팀이 이깁니다."},
   {id:"jumprope", kind:"몸 쓰는 놀이", name:"단체 줄넘기", desc:"팀 전원이 한 줄에서 가장 많이 넘은 횟수로 겨룹니다.", place:"실외", mins:15, type:"timer", sec:120,
    rule:"팀마다 2분 동안 여러 번 도전하고 가장 많이 이어서 넘은 횟수를 기록합니다. 횟수가 가장 많은 팀이 이깁니다."},
-  {id:"ai-quiz", best:6, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 맞춤 설정에 넣은 우리 회사 문제는 보너스 단계로 나옵니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
-  {id:"wheel", best:5, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
+  {id:"ai-quiz", best:7, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 맞춤 설정에 넣은 우리 회사 문제는 보너스 단계로 나옵니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
+  {id:"wheel", best:6, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
   {id:"race-draw", kind:"추첨과 시상", name:"경주 추첨", desc:"이름이 달린 말이 화면에서 달려 1등이 경품을 받습니다.", place:"실내", mins:10, type:"race"},
   {id:"award-show", kind:"추첨과 시상", name:"종합 시상식", desc:"오늘 모든 종목의 팀 점수를 합산해 순위를 하나씩 공개합니다.", place:"실내·실외", mins:10, type:"award"}
 ];
@@ -1731,6 +1742,156 @@ GAMES.vote = function(){
   cleanup = () => { dead = true; clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
 };
 
+/* 우리 회사 TMI 퀴즈: 휴대폰으로 TMI를 받아 진행자가 목록에서 고친 뒤, 큰 화면에 TMI를 띄우고 주인공을 맞힌다. 목록은 이 노트북에만 저장한다 */
+const TMI_KEY = "teamplay-tmi";
+const TMI_PROMPTS = ["남들은 잘 모르는 나의 TMI 한 가지", "어릴 적 꿈이나 별명", "나만의 특이한 습관", "가장 기억에 남는 여행지와 이유", "회사 사람들이 들으면 놀랄 나의 과거"];
+const TMI_SEC = 15, TMI_FOOL = 30;
+GAMES.tmi = function(){
+  let cli = null, code = "", base = "", dead = false, beat = null, asking = 0, askText = "", got = new Set();
+  let deck = [], di = 0, cur = null, qn = 0, open = false, t0 = 0, reflected = false;
+  const players = new Map();
+  $("g-body").innerHTML = `<p class="g-rule">참가자가 휴대폰으로 자기 TMI를 하나씩 보냅니다. 큰 화면에 TMI가 뜨면 모두 휴대폰으로 주인공을 고릅니다. 빨리 맞힐수록 점수가 높고, 주인공은 속인 사람 한 명마다 ${TMI_FOOL}점을 받습니다.</p>
+    <div class="lv-join" id="tm-join"><div class="lv-qr" id="tm-qr"></div><div class="lv-info"><div class="g-sub">휴대폰 카메라로 QR을 찍으면 바로 들어옵니다</div><div class="lv-url" id="tm-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="tm-code">-----</b></div></div></div>
+    <div class="lv-bar" id="tm-bar" style="display:none"></div><div class="lv-players" id="tm-players"></div>
+    <div class="tm-panel" id="tm-setup">
+      <div class="tm-steps"><b>1</b> 모두 들어오면 TMI를 받습니다 <b>2</b> 목록에서 곤란한 내용을 지웁니다 <b>3</b> 퀴즈를 시작합니다</div>
+      <label>휴대폰에 보낼 질문<input id="tm-ask" maxlength="40"></label><div class="vt-pre" id="tm-pre"></div>
+      <div class="g-btns" style="justify-content:flex-start"><button class="g-main" id="tm-askgo" disabled>TMI 받기 시작</button><button id="tm-askstop" style="display:none">받기 마감</button><span class="g-sub" id="tm-askcnt" style="font-size:16px;align-self:center"></span></div>
+      <label>TMI 목록 <small style="color:var(--g400)">한 줄에 하나씩 "이름 / TMI". 휴대폰으로 받은 TMI가 여기에 쌓입니다. 행사 전에 설문으로 받은 내용을 붙여 넣어도 됩니다.</small><textarea id="tm-list" placeholder="김가인 / 고등학교 때 육상 선수였습니다&#10;이사랑 / 매일 아침 6시에 수영을 합니다"></textarea></label>
+      <div class="tm-steps" id="tm-sum"></div></div>
+    <div id="tm-stage" style="display:none;flex-direction:column;align-items:center;gap:16px;width:100%">
+      <div class="g-sub" id="tm-n"></div><div class="tm-card" id="tm-card"></div><div class="aq-grid" id="tm-c"></div>
+      <div class="g-timer" id="tm-timer" style="font-size:44px"></div><div class="g-sub" id="tm-cnt"></div><div class="g-sub" id="tm-a" style="font-size:30px;font-weight:800;color:var(--lime)"></div><div class="rlist" id="tm-top"></div></div>
+    <div class="g-btns"><button class="g-main" id="tm-go" disabled>퀴즈 시작</button><button id="tm-lock" style="display:none">마감</button><button id="tm-rank" style="display:none">전체 순위</button><button id="tm-team" style="display:none">팀 점수에 반영</button><button id="tm-back" style="display:none">TMI 목록으로</button></div>
+    <div class="g-sub" id="tm-msg" style="font-size:15px;min-height:1em"></div>`;
+  const sendTo = (pid, m) => pub(cli, base + "/p/" + pid, m);
+  const all = m => pub(cli, base + "/all", m);
+  const list = () => [...players.values()];
+  const live = p => Date.now() - p.seen < 25000;
+  const ranked = () => list().sort((a, b) => b.score - a.score);
+  const msg = t => { $("tm-msg").textContent = t; };
+  try { $("tm-list").value = localStorage.getItem(TMI_KEY) || ""; } catch(e){}
+  const items = () => splitLines($("tm-list").value).map(l => { const i = l.indexOf("/"); if(i < 0) return null;
+    const name = clean(l.slice(0, i)).slice(0, 12), text = clean(l.slice(i + 1)).slice(0, 80); return name && text ? {name, text} : null; }).filter(Boolean);
+  const nameOf = p => p.name;
+  const pool = () => [...new Set([...list().map(nameOf), ...items().map(x => x.name)])];
+  const sum = () => { const it = items(), n = new Set(it.map(x => x.name)).size;
+    $("tm-sum").innerHTML = it.length ? `TMI <b>${it.length}</b>개 · 주인공 <b>${n}</b>명. 저장은 이 노트북 브라우저에만 됩니다.` : "아직 TMI가 없습니다.";
+    if(!open && $("tm-setup").style.display !== "none") $("tm-go").disabled = !cli || it.length < 1 || pool().length < 2; };
+  const saveList = () => { try { localStorage.setItem(TMI_KEY, $("tm-list").value); } catch(e){} sum(); };
+  const renderPlayers = () => {
+    const ps = list();
+    $("tm-players").innerHTML = teams.map((t, k) => { const m = ps.filter(p => p.team === k);
+      return m.length ? `<div><b>${esc(t.name)} ${m.length}명</b>${m.map(p => `<span class="${live(p) ? "" : "off"}">${esc(p.name)}${got.has(p.pid) ? " ✓" : ""}</span>`).join("")}</div>` : ""; }).join("")
+      || `<div class="lv-empty">아직 들어온 사람이 없습니다</div>`;
+    $("tm-bar").textContent = code ? `참여 코드 ${code} · ${ps.filter(live).length}명 접속 중` : "";
+    $("tm-askgo").disabled = !cli || !ps.length; if(asking) $("tm-askcnt").textContent = `${got.size} / ${ps.length}명 보냄`;
+    sum(); if(open) updateCnt();
+  };
+  const view = stage => { ["tm-join", "tm-players"].forEach(id => { $(id).style.display = stage ? "none" : ""; }); $("tm-bar").style.display = stage ? "" : "none";
+    $("tm-setup").style.display = stage ? "none" : "flex"; $("tm-stage").style.display = stage ? "flex" : "none"; $("tm-go").textContent = stage ? "다음 TMI" : "퀴즈 시작";
+    ["tm-rank", "tm-team", "tm-back"].forEach(id => { $(id).style.display = stage ? "" : "none"; }); $("tm-lock").style.display = stage ? "" : "none"; if(!stage) sum(); };
+  const isOwner = p => cur && p.name === cur.name;
+  const qFor = p => isOwner(p) ? {t: "q", qid: qn, kind: "own", text: cur.text} : {t: "q", qid: qn, kind: "mc", label: "누구의 TMI일까요?", text: cur.text, opts: cur.opts, sec: TMI_SEC};
+  const updateCnt = () => { const ps = list().filter(p => live(p) && !isOwner(p));
+    $("tm-cnt").textContent = `${list().filter(p => p.ans).length} / ${ps.length}명 답함`; if(open && ps.length && ps.every(p => p.ans)) lock(); };
+  const startAsk = () => { askText = clean($("tm-ask").value).slice(0, 40) || TMI_PROMPTS[0]; asking++; got = new Set();
+    all({t: "tmiask", n: asking, text: askText}); $("tm-askstop").style.display = ""; $("tm-askgo").textContent = "다시 받기"; renderPlayers(); };
+  const stopAsk = () => { if(!asking) return; all({t: "pidle"}); asking = 0; $("tm-askstop").style.display = "none"; $("tm-askcnt").textContent = `${got.size}명이 보냈습니다`; };
+  const ask = () => {
+    if(open) return;
+    if(asking) stopAsk();
+    const it = items(); if(!it.length) return msg("TMI 목록이 비어 있습니다.");
+    if(di >= deck.length){ deck = shuffle(it); di = 0; }
+    const x = deck[di++]; const others = shuffle(pool().filter(n => n !== x.name)).slice(0, 3);
+    if(!others.length) return msg("보기를 만들려면 두 명 이상 필요합니다.");
+    msg(""); qn++; cur = {name: x.name, text: x.text, opts: shuffle([x.name, ...others])}; cur.ok = cur.opts.indexOf(x.name);
+    open = true; t0 = performance.now(); players.forEach(p => { p.ans = null; });
+    view(true); $("tm-n").textContent = `${qn}번째 TMI · 이 이야기의 주인공은 누구일까요?`; $("tm-card").textContent = cur.text;
+    $("tm-c").innerHTML = cur.opts.map((o, k) => `<div><b style="background:${MC_COLORS[k]};color:#fff">${"ABCD"[k]}</b><span>${esc(o)}</span></div>`).join("");
+    $("tm-a").innerHTML = ""; $("tm-top").innerHTML = ""; $("tm-go").disabled = true; $("tm-lock").disabled = false; $("tm-rank").disabled = true; $("tm-back").disabled = true;
+    runTimer(TMI_SEC, $("tm-timer"), lock); players.forEach(p => sendTo(p.pid, qFor(p))); updateCnt();
+  };
+  const lock = () => {
+    if(!open) return; open = false; stopTimer(); const lim = TMI_SEC * 1000, wins = [];
+    let fooled = 0;
+    players.forEach(p => { if(isOwner(p)){ p.last = {ok: false, gain: 0}; return; }
+      const ok = !!p.ans && p.ans.v === cur.ok; if(p.ans && !ok) fooled++;
+      const gain = ok ? 100 + Math.round(50 * Math.max(0, 1 - p.ans.ms / lim)) : 0; p.score += gain; p.last = {ok, gain}; if(ok) wins.push(p); });
+    const owners = list().filter(isOwner); owners.forEach(p => { p.last.gain = fooled * TMI_FOOL; p.score += p.last.gain; });
+    const order = ranked();
+    players.forEach(p => sendTo(p.pid, isOwner(p) ? {t: "res", own: true, fooled, gain: p.last.gain, score: p.score, rank: order.indexOf(p) + 1, total: order.length}
+      : {t: "res", qid: qn, ok: p.last.ok, gain: p.last.gain, answered: !!p.ans, ans: cur.name, expl: cur.text, score: p.score, rank: order.indexOf(p) + 1, total: order.length}));
+    const cnt = [0, 1, 2, 3].map(k => list().filter(p => p.ans && p.ans.v === k).length);
+    [...$("tm-c").children].forEach((d, k) => { d.classList.add(k === cur.ok ? "ok" : "no"); d.querySelector("span").textContent = cur.opts[k] + " · " + cnt[k] + "명"; });
+    const owner = owners[0]; $("tm-a").textContent = `주인공은 ${cur.name}${owner ? " (" + ((teams[owner.team] || {}).name || "") + ")" : ""}${fooled ? ` · ${fooled}명을 속였습니다` : ""}`;
+    wins.sort((a, b) => a.ans.ms - b.ans.ms);
+    $("tm-cnt").textContent = `${wins.length}명 정답 · 가장 빨리 맞힌 사람`;
+    $("tm-top").innerHTML = wins.slice(0, 5).map((p, i) => `<div><span>${i + 1}. ${esc(p.name)}<small>${esc((teams[p.team] || {}).name || "")}</small></span><b>${(p.ans.ms / 1000).toFixed(1)}초</b></div>`).join("") || `<div><span>맞힌 사람이 없습니다</span><b></b></div>`;
+    $("tm-go").disabled = false; $("tm-lock").disabled = true; $("tm-rank").disabled = false; $("tm-back").disabled = false; $("tm-team").disabled = reflected;
+  };
+  const showRank = () => { if(open) return; const order = ranked();
+    $("tm-n").textContent = `${qn}개의 TMI를 풀었습니다`; $("tm-card").textContent = "전체 순위"; $("tm-c").innerHTML = ""; $("tm-timer").textContent = ""; $("tm-a").textContent = ""; $("tm-cnt").textContent = `${order.length}명 참여`;
+    $("tm-top").innerHTML = order.slice(0, 10).map((p, i) => `<div><span>${i + 1}위 ${esc(p.name)}<small>${esc((teams[p.team] || {}).name || "")}</small></span><b>${p.score}점</b></div>`).join("");
+    players.forEach(p => sendTo(p.pid, {t: "rank", rank: order.indexOf(p) + 1, total: order.length, score: p.score})); };
+  const reflect = () => { if(reflected || open) return;
+    const avg = teams.map((t, k) => { const m = list().filter(p => p.team === k); return [k, m.length ? m.reduce((s, p) => s + p.score, 0) / m.length : -1]; }).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]);
+    avg.slice(0, 3).forEach(([k], i) => addScore(k, 3 - i)); reflected = true; $("tm-team").disabled = true;
+    $("tm-n").textContent = "팀별 평균 점수"; $("tm-card").textContent = "팀 순위"; $("tm-c").innerHTML = ""; $("tm-timer").textContent = ""; $("tm-a").textContent = ""; $("tm-cnt").textContent = "아래 팀 점수판에 더했습니다";
+    $("tm-top").innerHTML = avg.map(([k, v], i) => `<div><span>${i + 1}위 ${esc(teams[k].name)}</span><b>평균 ${Math.round(v)}점${i < 3 ? " · +" + (3 - i) : ""}</b></div>`).join(""); };
+  const onMsg = (topic, buf) => {
+    if(dead) return;
+    const m = parseMsg(buf); if(!m || !okPid(m.pid)) return;
+    const pid = m.pid, p0 = players.get(pid);
+    if(p0) p0.seen = Date.now();
+    if(m.t === "hi"){
+      sendTo(pid, {t: "hello", title: custLabel() || "가인지캠퍼스 팀플레이", teams: teams.map(t => t.name)});
+    } else if(m.t === "join"){
+      const name = clean(m.name).slice(0, 12) || "참가자";
+      const team = Math.min(Math.max(0, Math.floor(+m.team) || 0), teams.length - 1);
+      const p = p0 || {pid, score: 0, ans: null};
+      Object.assign(p, {name, team, seen: Date.now()}); players.set(pid, p);
+      sendTo(pid, {t: "joined", name, team: teams[team].name, score: p.score});
+      if(asking && !got.has(pid)) sendTo(pid, {t: "tmiask", n: asking, text: askText});
+      if(open && cur && !p.ans) sendTo(pid, qFor(p));
+      renderPlayers();
+    } else if(m.t === "tmi" && p0){
+      if(!asking || m.n !== asking || got.has(pid)) return;
+      const text = clean(m.v).replace(/\s*\/\s*/g, ", ").replace(/\s+/g, " ").slice(0, 80); if(!text) return;
+      got.add(pid); const ta = $("tm-list"); ta.value = (ta.value.trim() ? ta.value.trim() + "\n" : "") + p0.name + " / " + text; saveList();
+      sendTo(pid, {t: "tmigot"}); renderPlayers();
+    } else if(m.t === "ans" && p0){
+      if(!open || !cur || m.qid !== qn || p0.ans || isOwner(p0)) return;
+      const v = Math.floor(+m.v); if(!(v >= 0 && v < cur.opts.length)) return;
+      p0.ans = {v, ms: performance.now() - t0}; updateCnt();
+    }
+  };
+  const fail = t => { if(!dead) $("tm-url").textContent = t; };
+  const start = async () => {
+    try { await Promise.all([loadJS(LIBS.mqtt), loadJS(LIBS.qr)]); }
+    catch(e){ return fail("연결 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 여십시오."); }
+    if(dead) return;
+    code = newCode(); base = TOPIC + code;
+    relayConnect(c => {
+      if(dead){ c.end(true); return; }
+      cli = c; c.on("message", onMsg); c.subscribe(base + "/up", {qos: 1});
+      const url = location.origin + location.pathname + "#join=" + code;
+      $("tm-url").textContent = url.replace(/^https?:\/\//, ""); $("tm-code").textContent = code;
+      const qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("tm-qr").innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true});
+      renderPlayers(); beat = setInterval(renderPlayers, 5000);
+    }, () => fail("중계 서버에 연결하지 못했습니다. 회사 와이파이가 막고 있을 수 있습니다. 노트북을 휴대폰 핫스팟에 연결하고 다시 여십시오."));
+  };
+  $("tm-ask").value = TMI_PROMPTS[0];
+  $("tm-pre").innerHTML = TMI_PROMPTS.map((x, i) => `<button data-i="${i}">${esc(x)}</button>`).join("");
+  $("tm-pre").onclick = e => { const b = e.target.closest("button[data-i]"); if(b) $("tm-ask").value = TMI_PROMPTS[+b.dataset.i]; };
+  $("tm-list").oninput = saveList;
+  $("tm-askgo").onclick = startAsk; $("tm-askstop").onclick = stopAsk; $("tm-go").onclick = ask; $("tm-lock").onclick = lock;
+  $("tm-rank").onclick = showRank; $("tm-team").onclick = reflect;
+  $("tm-back").onclick = () => { if(open) return; view(false); all({t: "pidle"}); };
+  renderPlayers(); start();
+  cleanup = () => { dead = true; stopTimer(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
+};
+
 /* 참가자 휴대폰 화면: 주소 끝이 #join=코드 이면 이 화면만 보인다 */
 function phoneBoot(code){
   document.body.classList.add("phone"); document.title = "팀플레이 참여";
@@ -1738,7 +1899,7 @@ function phoneBoot(code){
   let pid = ""; try { pid = localStorage.getItem("teamplay-pid") || ""; } catch(e){}
   if(!okPid(pid)){ pid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "").slice(0, 24); try { localStorage.setItem("teamplay-pid", pid); } catch(e){} }
   const base = TOPIC + code, meKey = "teamplay-me-" + code;
-  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false;
+  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false, tmiN = 0;
   const view = (html, s) => { $("ph-main").innerHTML = html; step = s || ""; };
   const up = m => pub(cli, base + "/up", Object.assign({pid}, m));
   const waitMsg = () => view(`<p class="ph-ok">답을 냈습니다</p><p class="ph-msg">정답 공개를 기다리십시오.</p>`);
@@ -1767,9 +1928,11 @@ function phoneBoot(code){
       if(m.kind === "ox"){
         view(`<p class="ph-n">${m.qid}번 문제</p><p class="ph-q">${esc(m.text)}</p><div class="ph-ox" id="ph-ox"><button class="o" data-v="1">O</button><button class="x" data-v="0">X</button></div>`, "q");
         $("ph-ox").onclick = e => { const v = e.target.dataset.v; if(v !== undefined) answer(v === "1"); };
+      } else if(m.kind === "own"){
+        view(`<p class="ph-own">이 TMI의 주인공은 바로 당신입니다</p><p class="ph-q">${esc(m.text)}</p><p class="ph-msg">표정 관리하십시오. 동료가 틀릴 때마다 점수를 받습니다.</p>`, "q");
       } else if(m.kind === "mc"){
         const os = Array.isArray(m.opts) ? m.opts.slice(0, 4) : [];
-        view(`<p class="ph-n">${m.qid}번 문제</p><p class="ph-q">${esc(m.text)}</p><div class="ph-mc" id="ph-mc">${os.map((o, k) => `<button data-v="${k}" style="background:${MC_COLORS[k]}"><b>${"ABCD"[k]}</b>${esc(o)}</button>`).join("")}</div>`, "q");
+        view(`<p class="ph-n">${m.label ? esc(m.label) : m.qid + "번 문제"}</p><p class="ph-q">${esc(m.text)}</p><div class="ph-mc" id="ph-mc">${os.map((o, k) => `<button data-v="${k}" style="background:${MC_COLORS[k]}"><b>${"ABCD"[k]}</b>${esc(o)}</button>`).join("")}</div>`, "q");
         $("ph-mc").onclick = e => { const b = e.target.closest("button[data-v]"); if(b) answer(+b.dataset.v); };
       } else {
         view(`<p class="ph-n">${m.qid}번 문제 · 초성</p><p class="ph-cho">${esc(m.text)}</p><input class="ph-in" id="ph-ans" maxlength="30" placeholder="정답 입력" autocomplete="off"><button class="ph-btn" id="ph-send">제출</button><p class="ph-sm">답은 한 번만 낼 수 있습니다.</p>`, "q");
@@ -1804,6 +1967,15 @@ function phoneBoot(code){
       view(me ? `<p class="ph-big ok">축하합니다!</p><p class="ph-q">${esc(m.text)}</p><p class="ph-msg">동료들이 뽑았습니다.</p>` : `<p class="ph-msg">${esc(m.text)}</p><p class="ph-big ok" style="font-size:36px">${(m.names || []).map(esc).join(", ")}</p><p class="ph-msg">박수로 축하해 주십시오.</p>`, "res");
     } else if(m.t === "voted"){
       /* 진행 화면이 표를 받았다 */
+    } else if(m.t === "tmiask"){
+      if(tmiN === m.n) return; 
+      view(`<p class="ph-n">TMI 보내기</p><p class="ph-q">${esc(m.text)}</p><textarea class="ph-in" id="ph-tmi" maxlength="80" rows="3" placeholder="예: 고등학교 때 육상 선수였습니다" style="text-align:left;font-size:18px;resize:none"></textarea><button class="ph-btn" id="ph-tsend">보내기</button><p class="ph-sm">이름과 함께 진행자 노트북에만 갑니다. 퀴즈 때 이름 없이 큰 화면에 뜹니다.</p>`, "q");
+      $("ph-tsend").onclick = () => { const v = $("ph-tmi").value.trim(); if(!v) return; tmiN = m.n; up({t: "tmi", n: m.n, v: v.slice(0, 80)}); view(`<p class="ph-ok">TMI를 보냈습니다</p><p class="ph-msg">퀴즈가 시작되면 여기에 보기가 뜹니다.</p>`, "in"); };
+    } else if(m.t === "tmigot"){
+      /* 진행 화면이 TMI를 받았다 */
+    } else if(m.t === "res" && m.own){
+      cur = null;
+      view(`<p class="ph-big ok">${m.fooled ? m.fooled + "명을 속였습니다" : "모두 알아챘습니다"}</p><p class="ph-msg">${m.gain ? "+" + m.gain + "점" : "이번에는 점수가 없습니다"}</p><p class="ph-score">${m.score}점 · ${m.total}명 중 ${m.rank}위</p>`, "res");
     } else if(m.t === "res"){
       cur = null;
       view(`<p class="ph-big ${m.ok ? "ok" : "no"}">${m.ok ? "정답!" : m.answered ? "아쉽습니다" : "시간이 끝났습니다"}</p><p class="ph-msg">정답 ${esc(m.ans)}${m.ok ? " · +" + m.gain + "점" : ""}</p>${m.expl ? `<p class="ph-sm">${esc(m.expl)}</p>` : ""}<p class="ph-score">${m.score}점 · ${m.total}명 중 ${m.rank}위</p>`, "res");
