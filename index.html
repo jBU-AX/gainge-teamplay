@@ -418,6 +418,12 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
 .ph-ox button{aspect-ratio:1;border-radius:16px;font-size:72px;font-weight:900;color:var(--white)}
 .ph-ox .o{background:var(--blue)}
 .ph-ox .x{background:#e5484d}
+.ph-mc{display:flex;flex-direction:column;gap:10px}
+.ph-mc button{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:14px;color:#fff;font-size:18px;font-weight:700;text-align:left;line-height:1.35}
+.ph-mc button b{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:18px}
+.ph-mc button:active{transform:scale(.98)}
+#lv-c{margin:4px 0}
+#lv-c:empty{display:none}
 .ph-big{font-size:44px;font-weight:900}
 .ph-big.ok{color:var(--lime)}
 .ph-big.no{color:#ff8a8a}
@@ -938,7 +944,7 @@ const OX_LEVELS = [
 
 const REC_KINDS = ["전체","휴대폰 참여","말과 몸으로","화면으로","몸 쓰는 놀이","추첨과 시상"];
 const R = [
-  {id:"live-quiz", best:1, isNew:true, kind:"휴대폰 참여", name:"휴대폰 참여 퀴즈", desc:"참가자가 QR로 들어와 각자 휴대폰으로 OX와 초성 문제를 풉니다. 맞힌 사람과 순위가 큰 화면에 바로 뜹니다.", place:"실내", mins:20, type:"live"},
+  {id:"live-quiz", best:1, isNew:true, kind:"휴대폰 참여", name:"휴대폰 참여 퀴즈", desc:"참가자가 QR로 들어와 각자 휴대폰으로 OX, AI 지식 4지선다, 초성 문제를 풉니다. 맞힌 사람과 순위가 큰 화면에 바로 뜹니다.", place:"실내", mins:20, type:"live"},
   {id:"speed-body", best:2, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
   {id:"chosung", best:3, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
@@ -1149,7 +1155,7 @@ const GAMES = {
   },
   aiq(){
     let lv = 0, qs = [], i = 0, cur = null, total = 0, shown = false;
-    $("g-body").innerHTML = `<p class="g-rule">팀별로 상의해 A, B, C, D 가운데 답을 정하고 손가락이나 종이로 동시에 듭니다. 정답을 공개하면 맞힌 팀에 아래 점수판으로 점수를 더하십시오.</p>
+    $("g-body").innerHTML = `<p class="g-rule">팀별로 상의해 A, B, C, D 가운데 답을 정하고 손가락이나 종이로 동시에 듭니다. 정답을 공개하면 맞힌 팀에 아래 점수판으로 점수를 더하십시오. 참가자가 각자 휴대폰으로 풀게 하려면 "휴대폰 참여 퀴즈"에서 AI 지식 4지선다를 고르십시오.</p>
       <div class="g-btns" id="aq-lv">${AI_LEVELS.map((L,k) => `<button data-l="${k}">${L.name} (${L.q.length})</button>`).join("")}</div>
       <div class="g-sub" id="aq-n"></div><div class="g-word" id="aq-q" style="font-size:clamp(26px,3.6vw,48px);max-width:1040px"></div>
       <div class="aq-grid" id="aq-c"></div><div class="g-timer" id="aq-t" style="font-size:44px">20</div><div class="g-sub" id="aq-e" style="max-width:900px">&nbsp;</div>
@@ -1383,7 +1389,8 @@ const loadJS = src => loadedJS[src] || (loadedJS[src] = new Promise((ok, no) => 
   s.onerror = () => { delete loadedJS[src]; s.remove(); no(new Error("load")); }; document.head.appendChild(s); }));
 const newCode = () => Array.from({length: 5}, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join("");
 const normAns = s => String(s).replace(/[\s.,!?·()'"\-]/g, "").toLowerCase();
-const LIVE_SEC = {ox: 10, cho: 20};
+const LIVE_SEC = {ox: 10, cho: 20, mc: 20};
+const MC_COLORS = ["#005cff","#e5484d","#00a86b","#f59e0b"];
 const okPid = s => typeof s === "string" && /^[a-z0-9]{6,40}$/.test(s);
 /* 중계 서버에 붙는다. 첫 서버가 안 되면 다음 서버로 넘어가고, 붙은 뒤 끊기면 저절로 다시 붙는다 */
 function relayConnect(onReady, onFail){
@@ -1403,21 +1410,26 @@ const pub = (c, topic, m) => { try { if(c && c.connected) c.publish(topic, JSON.
 const parseMsg = buf => { try { const m = JSON.parse(String(buf)); return m && typeof m === "object" ? m : null; } catch(e){ return null; } };
 
 GAMES.live = function(){
-  let cli = null, code = "", base = "", dead = false, mode = "ox", setIdx = 0, deck = [], di = 0, q = null, qn = 0, open = false, t0 = 0, reflected = false, beat = null;
+  let cli = null, code = "", base = "", dead = false, mode = "ox", setIdx = 0, deck = [], di = 0, q = null, opts = [], okIdx = -1, qn = 0, open = false, t0 = 0, reflected = false, beat = null;
   const players = new Map();
   $("g-body").innerHTML = `<p class="g-rule">참가자가 각자 휴대폰으로 답합니다. 맞히면 100점이고 빨리 맞힐수록 최대 50점을 더 받습니다. 마지막에 팀별 평균 점수로 팀 점수판에 3, 2, 1점을 더합니다.</p>
     <div class="lv-join" id="lv-join"><div class="lv-qr" id="lv-qr"></div><div class="lv-info"><div class="g-sub">휴대폰 카메라로 QR을 찍으면 바로 들어옵니다</div><div class="lv-url" id="lv-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="lv-code">-----</b></div></div></div>
     <div class="lv-bar" id="lv-bar" style="display:none"></div><div class="lv-players" id="lv-players"></div>
-    <div id="lv-setup"><div class="g-btns" id="lv-mode"><button data-m="ox">OX 퀴즈</button><button data-m="cho">초성 퀴즈</button></div><div class="g-btns" id="lv-sets" style="margin-top:10px"></div></div>
-    <div id="lv-stage" style="display:none;flex-direction:column;align-items:center;gap:12px"><div class="g-sub" id="lv-n"></div><div class="g-word" id="lv-q" style="font-size:clamp(30px,5vw,64px)"></div><div class="g-rule" id="lv-h"></div><div class="g-timer" id="lv-timer"></div><div class="g-sub" id="lv-cnt"></div><div class="g-sub" id="lv-a" style="font-size:30px;font-weight:800;color:var(--lime)"></div><div class="rlist" id="lv-top"></div></div>
+    <div id="lv-setup"><div class="g-btns" id="lv-mode"><button data-m="ox">OX 퀴즈</button><button data-m="mc">AI 지식 4지선다</button><button data-m="cho">초성 퀴즈</button></div><div class="g-btns" id="lv-sets" style="margin-top:10px"></div></div>
+    <div id="lv-stage" style="display:none;flex-direction:column;align-items:center;gap:12px"><div class="g-sub" id="lv-n"></div><div class="g-word" id="lv-q" style="font-size:clamp(30px,5vw,64px)"></div><div class="aq-grid" id="lv-c"></div><div class="g-rule" id="lv-h"></div><div class="g-timer" id="lv-timer"></div><div class="g-sub" id="lv-cnt"></div><div class="g-sub" id="lv-a" style="font-size:30px;font-weight:800;color:var(--lime)"></div><div class="rlist" id="lv-top"></div></div>
     <div class="g-btns"><button class="g-main" id="lv-go" disabled>첫 문제 내기</button><button id="lv-hint" style="display:none">힌트 보기</button><button id="lv-lock" disabled>마감</button><button id="lv-rank" disabled>전체 순위</button><button id="lv-team" disabled>팀 점수에 반영</button><button id="lv-lobby" style="display:none">참여 화면, 문제 종류</button></div>`;
   const sendTo = (pid, m) => pub(cli, base + "/p/" + pid, m);
   const all = m => pub(cli, base + "/all", m);
   const list = () => [...players.values()];
   const ranked = () => list().sort((a, b) => b.score - a.score);
   const live = p => Date.now() - p.seen < 25000;
-  const sets = () => mode === "ox" ? [{name: "쉬움부터 순서대로", q: null}, ...oxLevels()] : Object.entries(choSets()).map(([name, q]) => ({name, q}));
-  const makeDeck = () => { const s = sets()[setIdx]; return (mode === "ox" && !s.q) ? oxLevels().flatMap(L => shuffle(L.q)) : shuffle(s.q); };
+  const sets = () => mode === "ox" ? [{name: "쉬움부터 순서대로", q: null}, ...oxLevels()]
+    : mode === "mc" ? [{name: "입문부터 순서대로", q: null}, ...AI_LEVELS]
+    : Object.entries(choSets()).map(([name, q]) => ({name, q}));
+  const makeDeck = () => { const s = sets()[setIdx]; if(s.q) return shuffle(s.q); return (mode === "ox" ? oxLevels() : AI_LEVELS).flatMap(L => shuffle(L.q)); };
+  const qText = () => mode === "cho" ? toCho(q[0]) : q[0];
+  const ansText = () => mode === "ox" ? (q[1] ? "O" : "X") : mode === "mc" ? "ABCD"[okIdx] + ". " + q[1][0] : q[0];
+  const explText = () => (mode === "cho" ? q[1] : q[2]) || "";
   const renderSets = () => {
     [...$("lv-mode").children].forEach(b => b.classList.toggle("g-main", b.dataset.m === mode));
     $("lv-sets").innerHTML = sets().map((s, k) => `<button data-k="${k}" class="${k === setIdx ? "g-main" : ""}">${esc(s.name)}${s.q ? " (" + s.q.length + ")" : ""}</button>`).join("");
@@ -1432,17 +1444,19 @@ GAMES.live = function(){
   };
   const view = stage => { $("lv-join").style.display = stage ? "none" : ""; $("lv-bar").style.display = stage ? "" : "none"; $("lv-setup").style.display = stage ? "none" : "";
     $("lv-stage").style.display = stage ? "flex" : "none"; $("lv-lobby").style.display = (stage && qn) ? "" : "none"; };
-  const qMsg = () => ({t: "q", qid: qn, kind: mode, text: mode === "ox" ? q[0] : toCho(q[0]), sec: LIVE_SEC[mode]});
+  const qMsg = () => Object.assign({t: "q", qid: qn, kind: mode, text: qText(), sec: LIVE_SEC[mode]}, mode === "mc" ? {opts} : {});
   const updateCnt = () => { const ps = list().filter(live);
     $("lv-cnt").textContent = `${list().filter(p => p.ans).length} / ${ps.length}명 답함`;
     if(open && ps.length && ps.every(p => p.ans)) lock(); };
   const ask = () => {
     if(di >= deck.length){ deck = makeDeck(); di = 0; }
     q = deck[di++]; qn++; open = true; t0 = performance.now();
+    if(mode === "mc"){ opts = shuffle(q[1]); okIdx = opts.indexOf(q[1][0]); } else { opts = []; okIdx = -1; }
     players.forEach(p => { p.ans = null; });
     view(true);
     $("lv-n").textContent = `${sets()[setIdx].name} · ${qn}번 문제`;
-    $("lv-q").textContent = mode === "ox" ? q[0] : toCho(q[0]);
+    $("lv-q").textContent = qText();
+    $("lv-c").innerHTML = opts.map((o, k) => `<div><b style="background:${MC_COLORS[k]};color:#fff">${"ABCD"[k]}</b><span>${esc(o)}</span></div>`).join("");
     $("lv-h").textContent = ""; $("lv-a").innerHTML = ""; $("lv-top").innerHTML = "";
     $("lv-hint").style.display = (mode === "cho" && q[1]) ? "" : "none";
     $("lv-go").disabled = true; $("lv-lock").disabled = false; $("lv-rank").disabled = true; $("lv-lobby").style.display = "none";
@@ -1452,17 +1466,21 @@ GAMES.live = function(){
   const lock = () => {
     if(!open) return; open = false; stopTimer();
     const lim = LIVE_SEC[mode] * 1000;
-    const right = p => !!p.ans && (mode === "ox" ? p.ans.v === q[1] : normAns(p.ans.v) === normAns(q[0]));
+    const right = p => !!p.ans && (mode === "ox" ? p.ans.v === q[1] : mode === "mc" ? p.ans.v === okIdx : normAns(p.ans.v) === normAns(q[0]));
     const wins = [];
     players.forEach(p => { const ok = right(p); const gain = ok ? 100 + Math.round(50 * Math.max(0, 1 - p.ans.ms / lim)) : 0;
       p.score += gain; p.last = {ok, gain}; if(ok) wins.push(p); });
     const order = ranked();
     players.forEach(p => sendTo(p.pid, {t: "res", qid: qn, ok: p.last.ok, gain: p.last.gain, answered: !!p.ans,
-      ans: mode === "ox" ? (q[1] ? "O" : "X") : q[0], expl: (mode === "ox" ? q[2] : q[1]) || "", score: p.score, rank: order.indexOf(p) + 1, total: order.length}));
+      ans: ansText(), expl: explText(), score: p.score, rank: order.indexOf(p) + 1, total: order.length}));
     if(mode === "ox"){
       const o = list().filter(p => p.ans && p.ans.v === true).length, x = list().filter(p => p.ans && p.ans.v === false).length;
       $("lv-a").innerHTML = `정답 ${q[1] ? "O" : "X"} <span style="font-size:20px;color:var(--sky);font-weight:600">· O ${o}명, X ${x}명</span>`;
       $("lv-h").textContent = q[2] || "";
+    } else if(mode === "mc"){
+      const cnt = [0, 1, 2, 3].map(k => list().filter(p => p.ans && p.ans.v === k).length);
+      [...$("lv-c").children].forEach((d, k) => { d.classList.add(k === okIdx ? "ok" : "no"); d.querySelector("span").textContent = opts[k] + " · " + cnt[k] + "명"; });
+      $("lv-a").textContent = "정답 " + ansText(); $("lv-h").textContent = q[2] || "";
     } else $("lv-a").textContent = "정답 " + q[0];
     wins.sort((a, b) => a.ans.ms - b.ans.ms);
     $("lv-cnt").textContent = `${list().filter(p => p.ans).length}명 답함 · ${wins.length}명 정답 · 가장 빨리 맞힌 사람`;
@@ -1472,7 +1490,7 @@ GAMES.live = function(){
     $("lv-team").disabled = reflected; $("lv-lobby").style.display = "";
   };
   const showRank = () => {
-    const order = ranked(); view(true);
+    const order = ranked(); view(true); $("lv-c").innerHTML = "";
     $("lv-n").textContent = `${qn}문제 진행`; $("lv-q").textContent = "전체 순위"; $("lv-h").textContent = "";
     $("lv-timer").textContent = ""; $("lv-a").textContent = ""; $("lv-cnt").textContent = `${order.length}명 참여`;
     $("lv-top").innerHTML = order.slice(0, 10).map((p, i) => `<div><span>${i + 1}위 ${esc(p.name)}<small>${esc((teams[p.team] || {}).name || "")}</small></span><b>${p.score}점</b></div>`).join("");
@@ -1482,7 +1500,7 @@ GAMES.live = function(){
     if(reflected || open) return;
     const avg = teams.map((t, k) => { const m = list().filter(p => p.team === k); return [k, m.length ? m.reduce((s, p) => s + p.score, 0) / m.length : -1]; })
       .filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]);
-    avg.slice(0, 3).forEach(([k], i) => addScore(k, 3 - i)); reflected = true; $("lv-team").disabled = true; view(true);
+    avg.slice(0, 3).forEach(([k], i) => addScore(k, 3 - i)); reflected = true; $("lv-team").disabled = true; view(true); $("lv-c").innerHTML = "";
     $("lv-n").textContent = "팀별 평균 점수"; $("lv-q").textContent = "팀 순위"; $("lv-h").textContent = ""; $("lv-timer").textContent = ""; $("lv-a").textContent = ""; $("lv-cnt").textContent = "아래 팀 점수판에 더했습니다";
     $("lv-top").innerHTML = avg.map(([k, v], i) => `<div><span>${i + 1}위 ${esc(teams[k].name)}</span><b>평균 ${Math.round(v)}점${i < 3 ? " · +" + (3 - i) : ""}</b></div>`).join("");
   };
@@ -1503,7 +1521,8 @@ GAMES.live = function(){
       renderPlayers(); if(open) updateCnt();
     } else if(m.t === "ans" && p0){
       if(!open || !q || m.qid !== qn || p0.ans) return;
-      const v = mode === "ox" ? m.v === true : String(m.v || "").slice(0, 30);
+      const v = mode === "ox" ? m.v === true : mode === "mc" ? Math.floor(+m.v) : String(m.v || "").slice(0, 30);
+      if(mode === "mc" && !(v >= 0 && v < opts.length)) return;
       p0.ans = {v, ms: performance.now() - t0}; updateCnt();
     }
   };
@@ -1568,6 +1587,10 @@ function phoneBoot(code){
       if(m.kind === "ox"){
         view(`<p class="ph-n">${m.qid}번 문제</p><p class="ph-q">${esc(m.text)}</p><div class="ph-ox" id="ph-ox"><button class="o" data-v="1">O</button><button class="x" data-v="0">X</button></div>`, "q");
         $("ph-ox").onclick = e => { const v = e.target.dataset.v; if(v !== undefined) answer(v === "1"); };
+      } else if(m.kind === "mc"){
+        const os = Array.isArray(m.opts) ? m.opts.slice(0, 4) : [];
+        view(`<p class="ph-n">${m.qid}번 문제</p><p class="ph-q">${esc(m.text)}</p><div class="ph-mc" id="ph-mc">${os.map((o, k) => `<button data-v="${k}" style="background:${MC_COLORS[k]}"><b>${"ABCD"[k]}</b>${esc(o)}</button>`).join("")}</div>`, "q");
+        $("ph-mc").onclick = e => { const b = e.target.closest("button[data-v]"); if(b) answer(+b.dataset.v); };
       } else {
         view(`<p class="ph-n">${m.qid}번 문제 · 초성</p><p class="ph-cho">${esc(m.text)}</p><input class="ph-in" id="ph-ans" maxlength="30" placeholder="정답 입력" autocomplete="off"><button class="ph-btn" id="ph-send">제출</button><p class="ph-sm">답은 한 번만 낼 수 있습니다.</p>`, "q");
         const go = () => { const v = $("ph-ans").value.trim(); if(v) answer(v.slice(0, 30)); };
