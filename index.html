@@ -499,6 +499,16 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
 .ph-bingo button.free{background:var(--sky);color:var(--deepblue)}
 .ph-now{font-size:15px;color:var(--sky)}
 .ph-now b{font-size:24px;color:var(--lime);margin-left:6px}
+.ry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;width:min(1100px,94vw)}
+.ry-grid div{background:rgba(255,255,255,.08);border-radius:var(--r);padding:10px 12px;font-size:15px}
+.ry-grid b{display:block;font-size:17px;color:var(--white)}
+.ry-grid small{color:var(--sky)}
+.ry-cols{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;width:100%}
+.ry-time{font-size:clamp(40px,6vw,72px);font-weight:900;color:var(--lime)}
+.ry-feed{font-size:16px;color:var(--sky);min-height:1.4em}
+.ph-list{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%}
+.ph-list span{background:rgba(255,255,255,.08);padding:9px 12px;border-radius:8px;font-size:15px}
+.ph-list span.on{background:rgba(197,255,66,.18);color:var(--lime)}
 #lv-c{margin:4px 0}
 #lv-c:empty{display:none}
 .ph-big{font-size:44px;font-weight:900}
@@ -537,7 +547,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
           <div class="tag">A · 직접 진행</div>
           <h2>레크리에이션 이용권</h2>
           <div class="who">담당자가 노트북 한 대로 바로 진행합니다. 상담이 필요 없습니다.</div>
-          <ul><li>게임 23종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈, 라이어 게임, 숫자 배팅, 빙고</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
+          <ul><li>게임 24종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈, 라이어 게임, 숫자 배팅, 빙고, QR 랠리</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
           <div class="pr"><div><b>59,000원</b><small>한 행사 이용권 (예시)</small></div><a class="go2" href="#recreation">레크리에이션 바로 쓰기</a></div>
         </div>
         <div class="path svc">
@@ -555,7 +565,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
     <div class="zone-head z-self"><div class="wrap"><div class="zh"><span class="zl">A · 직접 진행</span><b>레크리에이션 이용권</b><span class="d">상담 없이 오늘 바로 씁니다</span></div></div></div>
     <section class="rec">
       <div class="wrap">
-        <h2 class="sec-title">이용권 하나로 레크리에이션 23종을 모두 씁니다</h2>
+        <h2 class="sec-title">이용권 하나로 레크리에이션 24종을 모두 씁니다</h2>
         <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
         <div class="steps3">
           <div class="step"><div class="n">01</div><b>이용권 받기</b><p>결제하면 바로 모든 종목이 열립니다.</p></div>
@@ -564,7 +574,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
         </div>
         <div class="pass">
           <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
-          <ul><li>레크리에이션 23종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
+          <ul><li>레크리에이션 24종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
           <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
         </div>
         <details class="cust" id="cust">
@@ -1027,6 +1037,7 @@ const R = [
   {id:"live-vote", best:2, isNew:true, kind:"휴대폰 참여", name:"실시간 투표와 올해의 동료상", desc:"참가자가 QR로 들어와 휴대폰으로 투표합니다. 올해의 동료상은 3위부터 차례로 공개하고, 선택 투표는 막대그래프로, 한 단어 질문은 워드클라우드로 큰 화면에 뜹니다.", place:"실내", mins:15, type:"vote"},
   {id:"tmi-quiz", best:3, isNew:true, kind:"휴대폰 참여", name:"우리 회사 TMI 퀴즈", desc:"참가자가 휴대폰으로 남들은 모르는 자기 이야기를 하나씩 보냅니다. 큰 화면에 TMI가 뜨면 모두 휴대폰으로 주인공을 맞힙니다. 서로를 알게 되는 팀빌딩 게임입니다.", place:"실내", mins:20, type:"tmi"},
   {id:"liar", best:4, isNew:true, kind:"휴대폰 참여", name:"라이어 게임", desc:"휴대폰마다 제시어가 몰래 뜨고 라이어 한 명만 제시어를 모릅니다. 돌아가며 한 마디씩 설명한 뒤 휴대폰 투표로 라이어를 찾습니다.", place:"실내", mins:20, type:"liar"},
+  {id:"qr-rally", isNew:true, kind:"휴대폰 참여", name:"QR 미션 랠리", desc:"행사장 곳곳에 QR 종이를 숨겨 둡니다. 참가자가 찾아서 휴대폰으로 찍으면 그 자리의 미션이 뜨고, 맞히면 점수가 쌓입니다. 큰 화면에는 실시간 순위가 뜹니다.", place:"실내외", mins:30, type:"rally"},
   {id:"bingo", isNew:true, kind:"휴대폰 참여", name:"회사 빙고", desc:"휴대폰마다 회사 용어로 된 빙고판이 다르게 뜹니다. 진행자가 큰 화면에서 단어를 뽑으면 각자 칸을 눌러 지우고, 목표 줄을 먼저 채운 사람이 빙고를 누릅니다.", place:"실내", mins:20, type:"bingo"},
   {id:"num-bet", isNew:true, kind:"휴대폰 참여", name:"숫자 맞히기 배팅", desc:"\"우리 회사 직원은 몇 명일까요?\" 같은 숫자 문제에 각자 휴대폰으로 답을 적고, 모인 답 가운데 정답에 가장 가까울 것 같은 답에 점수를 겁니다. 몰라도 남의 답에 걸어 이길 수 있습니다.", place:"실내", mins:20, type:"guess"},
   {id:"speed-body", best:5, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
@@ -2336,14 +2347,161 @@ GAMES.bingo = function(){
   cleanup = () => { dead = true; stopAuto(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
 };
 
+/* QR 미션 랠리: 인쇄한 QR이 다음에 열어도 통하도록 참여 코드와 장소별 열쇠를 이 브라우저에 저장한다 */
+const RALLY_SAMPLE = `입구 / 랠리 시작입니다. 이 QR을 찾은 것만으로 점수를 받습니다. /  / 10
+회의실 / 피아노 건반은 모두 몇 개일까요? 숫자만 적으십시오. / 88 / 20
+탕비실 / 커피 열매를 처음 먹고 신이 났다고 전해지는 동물은? / 염소 / 20
+복도 / 무지개 일곱 색 가운데 다섯째 색은? / 파랑 | 파란색 / 20
+계단 / 숨은 QR을 찾았습니다. 찾기만 하면 15점입니다. /  / 15
+창가 / ChatGPT의 T는 무엇의 첫 글자일까요? 영어로 적으십시오. / Transformer / 20
+로비 / 1년 365일은 모두 몇 시간일까요? 숫자만 적으십시오. / 8760 / 20
+가장 숨은 곳 / 여기까지 찾아오셨습니다. 찾기만 하면 30점입니다. /  / 30`;
+const RALLY_FIRST = 5, RALLY_TRIES = 3;
+const rallyLoad = () => { let r = null; try { r = JSON.parse(localStorage.getItem("teamplay-rally") || "null"); } catch(e){}
+  if(!r || typeof r !== "object") r = {}; if(!/^[A-Z0-9]{5}$/.test(r.code || "")) r.code = newCode();
+  if(typeof r.text !== "string") r.text = RALLY_SAMPLE; if(!r.keys || typeof r.keys !== "object") r.keys = {}; return r; };
+const rallySave = r => { try { localStorage.setItem("teamplay-rally", JSON.stringify(r)); } catch(e){} };
+const rallyNorm = v => String(v || "").toLowerCase().replace(/[\s.,!?'"~·\-()]/g, "");
+const rallyParse = r => { const out = [], bad = [];
+  r.text.split("\n").map(l => l.trim()).filter(Boolean).forEach((l, i) => { const f = l.split("/").map(x => x.trim());
+    if(f.length < 2 || !f[0] || !f[1]) return bad.push(i + 1);
+    const place = clean(f[0]).slice(0, 20); if(out.some(o => o.place === place)) return bad.push(i + 1);
+    if(!/^[a-z0-9]{6}$/.test(r.keys[place] || "")) r.keys[place] = newCode().toLowerCase() + "x";
+    const ans = (f[2] || "").split("|").map(rallyNorm).filter(Boolean);
+    out.push({no: out.length + 1, place, text: clean(f[1]).slice(0, 120), ans, pts: Math.min(Math.max(1, parseInt(f[3]) || (ans.length ? 20 : 10)), 100), key: r.keys[place]}); });
+  return {stations: out, bad}; };
+GAMES.rally = function(){
+  const R = rallyLoad();
+  let cli = null, code = R.code, base = TOPIC + code, dead = false, beat = null, tick = null, run = 0, endAt = 0, st = [], reflected = false;
+  const players = new Map(), first = {};
+  $("g-body").innerHTML = `<p class="g-rule">행사장 곳곳에 QR 종이를 붙여 둡니다. 참가자가 찾아서 휴대폰 카메라로 찍으면 그 자리의 미션이 뜹니다. 찾기만 하는 곳은 바로 점수를 받고, 문제가 있는 곳은 맞혀야 받습니다. 각 장소를 처음 해결한 사람은 ${RALLY_FIRST}점을 더 받습니다.</p>
+    <div class="tm-panel" id="ry-setup">
+      <div class="tm-steps"><b>1</b> 장소와 미션을 적습니다 <b>2</b> QR을 인쇄해 붙입니다 <b>3</b> 시작을 누릅니다</div>
+      <label>장소와 미션 <small style="color:var(--g400)">한 줄에 하나씩 "장소 / 미션 / 정답 / 점수". 정답을 비우면 찾기만 해도 점수를 받습니다. 정답이 여럿이면 | 로 나눕니다. 장소 이름을 바꾸면 그 QR은 다시 인쇄해야 합니다.</small><textarea id="ry-text" style="min-height:220px"></textarea></label>
+      <div class="tm-steps" id="ry-sum"></div>
+      <div class="g-btns" style="justify-content:flex-start"><button id="ry-print">QR 인쇄물 열기</button><button id="ry-sample">예시로 되돌리기</button><button id="ry-new">참여 코드 새로 만들기</button></div></div>
+    <div class="lv-join" id="ry-join"><div class="lv-qr" id="ry-qr"></div><div class="lv-info"><div class="g-sub">먼저 들어와 이름과 팀을 정해 두면 장소 QR을 찍을 때 바로 미션이 뜹니다</div><div class="lv-url" id="ry-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="ry-code">-----</b></div></div></div>
+    <div class="lv-bar" id="ry-bar" style="display:none"></div><div class="lv-players" id="ry-players"></div>
+    <div id="ry-stage" style="display:none;flex-direction:column;align-items:center;gap:16px;width:100%">
+      <div class="ry-time" id="ry-time"></div><div class="ry-feed" id="ry-feed"></div>
+      <div class="ry-cols"><div><div class="g-sub">개인 순위</div><div class="rlist" id="ry-top"></div></div><div><div class="g-sub">팀 순위 (팀원 점수 합계)</div><div class="rlist" id="ry-teams"></div></div></div>
+      <div class="ry-grid" id="ry-st"></div></div>
+    <div class="g-btns"><span class="lr-opts" id="ry-opt"><label>제한 시간 <select id="ry-min"><option value="10">10분</option><option value="20">20분</option><option value="30" selected>30분</option><option value="45">45분</option><option value="0">제한 없음</option></select></label></span>
+      <button class="g-main" id="ry-go" disabled>랠리 시작</button><button class="g-main" id="ry-stop" style="display:none">랠리 끝내기</button><button id="ry-team" style="display:none">팀 점수에 반영</button><button id="ry-back" style="display:none">설정으로</button></div>`;
+  const sendTo = (pid, m) => pub(cli, base + "/p/" + pid, m);
+  const all = m => pub(cli, base + "/all", m);
+  const list = () => [...players.values()];
+  const live = p => Date.now() - p.seen < 25000;
+  const byKey = k => st.find(x => x.key === k);
+  const prog = p => ({t: "rprog", run, score: p.score, done: st.filter(x => p.done[x.key]).length, total: st.length, places: st.map(x => [x.place, !!p.done[x.key]])});
+  const reparse = () => { R.text = $("ry-text").value; const r = rallyParse(R); st = r.stations; rallySave(R);
+    $("ry-sum").innerHTML = `장소 ${st.length}곳 · 찾기만 ${st.filter(x => !x.ans.length).length}곳 · 문제 ${st.filter(x => x.ans.length).length}곳 · 만점 ${st.reduce((a, x) => a + x.pts, 0)}점` + (r.bad.length ? `<span style="color:#ff8a8a;margin-left:12px">${r.bad.join(", ")}번째 줄은 "장소 / 미션" 형식이 아니거나 장소 이름이 겹쳐 뺐습니다</span>` : "");
+    renderPlayers(); };
+  const teamSum = () => teams.map((t, k) => [k, list().filter(p => p.team === k).reduce((a, p) => a + p.score, 0), list().filter(p => p.team === k).length]).filter(x => x[2]).sort((a, b) => b[1] - a[1]);
+  const renderPlayers = () => {
+    const ps = list();
+    $("ry-players").innerHTML = teams.map((t, k) => { const m = ps.filter(p => p.team === k);
+      return m.length ? `<div><b>${esc(t.name)} ${m.length}명</b>${m.map(p => `<span class="${live(p) ? "" : "off"}">${esc(p.name)}</span>`).join("")}</div>` : ""; }).join("")
+      || `<div class="lv-empty">아직 들어온 사람이 없습니다. 먼저 들어오지 않아도 장소 QR을 찍으면 그때 이름을 정합니다.</div>`;
+    $("ry-bar").textContent = `참여 코드 ${code} · ${ps.filter(live).length}명 접속 중`;
+    $("ry-go").disabled = !cli || !st.length;
+    if(run && !$("ry-stage").hidden) renderBoard();
+  };
+  const renderBoard = () => {
+    const ps = list().sort((a, b) => b.score - a.score || a.last - b.last);
+    $("ry-top").innerHTML = ps.slice(0, 10).map((p, i) => `<div><span>${i + 1}. ${esc(p.name)}<small>${esc((teams[p.team] || {}).name || "")}</small></span><b>${p.score}점</b></div>`).join("") || `<div><span>아직 없습니다</span></div>`;
+    $("ry-teams").innerHTML = teamSum().map(([k, sc, n], i) => `<div><span>${i + 1}. ${esc(teams[k].name)}<small>${n}명</small></span><b>${sc}점</b></div>`).join("") || `<div><span>아직 없습니다</span></div>`;
+    $("ry-st").innerHTML = st.map(x => { const n = list().filter(p => p.done[x.key]).length;
+      return `<div><b>${x.no}. ${esc(x.place)}</b>${n}명 해결 · ${x.pts}점${first[x.key] ? `<br><small>처음: ${esc(first[x.key])}</small>` : ""}</div>`; }).join("");
+  };
+  const view = stage => { ["ry-setup", "ry-join", "ry-players"].forEach(id => { $(id).style.display = stage ? "none" : ""; });
+    $("ry-bar").style.display = stage ? "" : "none"; $("ry-stage").style.display = stage ? "flex" : "none"; };
+  const clock = () => { if(!run) return; if(!endAt){ $("ry-time").textContent = "진행 중"; return; }
+    const left = Math.max(0, Math.round((endAt - Date.now()) / 1000)); $("ry-time").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    if(!left) stop(); };
+  const go = () => { reparse(); if(!st.length) return; run = Date.now(); reflected = false; Object.keys(first).forEach(k => delete first[k]);
+    list().forEach(p => { p.score = 0; p.done = {}; p.tries = {}; p.last = 0; });
+    const mn = +$("ry-min").value; endAt = mn ? Date.now() + mn * 60000 : 0;
+    view(true); $("ry-feed").textContent = "QR을 찾아 휴대폰으로 찍으십시오"; renderBoard(); clock(); tick = setInterval(clock, 1000);
+    $("ry-opt").style.display = "none"; $("ry-go").style.display = "none"; $("ry-stop").style.display = ""; $("ry-team").style.display = "none"; $("ry-back").style.display = "none";
+    list().forEach(p => sendTo(p.pid, prog(p)));
+  };
+  const stop = () => { clearInterval(tick); tick = null; const was = run; run = 0; $("ry-time").textContent = "끝"; $("ry-feed").textContent = "랠리가 끝났습니다";
+    $("ry-stop").style.display = "none"; $("ry-team").style.display = ""; $("ry-team").disabled = reflected; $("ry-back").style.display = "";
+    if(was) list().forEach(p => { const rank = list().filter(q => q.score > p.score).length + 1; sendTo(p.pid, {t: "rend", score: p.score, rank, of: players.size}); });
+    renderBoard(); };
+  const award = (p, x) => { let pts = x.pts; const isFirst = !first[x.key]; if(isFirst){ first[x.key] = p.name; pts += RALLY_FIRST; }
+    p.done[x.key] = true; p.score += pts; p.last = Date.now();
+    $("ry-feed").textContent = `${p.name} · ${x.place} 해결 +${pts}점${isFirst ? " (처음)" : ""}`; renderBoard(); return {pts, isFirst}; };
+  const onMsg = (topic, buf) => {
+    if(dead) return;
+    const m = parseMsg(buf); if(!m || !okPid(m.pid)) return;
+    const pid = m.pid, p0 = players.get(pid);
+    if(p0) p0.seen = Date.now();
+    if(m.t === "hi"){
+      sendTo(pid, {t: "hello", title: custLabel() || "가인지캠퍼스 팀플레이", teams: teams.map(t => t.name), keep: true});
+    } else if(m.t === "join"){
+      const name = clean(m.name).slice(0, 12) || "참가자";
+      const team = Math.min(Math.max(0, Math.floor(+m.team) || 0), teams.length - 1);
+      const p = p0 || {pid, score: 0, done: {}, tries: {}, last: 0};
+      Object.assign(p, {name, team, seen: Date.now()}); players.set(pid, p);
+      sendTo(pid, {t: "joined", name, team: teams[team].name, score: null, vote: true, rally: true});
+      sendTo(pid, prog(p)); renderPlayers();
+    } else if(m.t === "scan" && p0){
+      const x = byKey(String(m.s || "")); if(!x) return sendTo(pid, {t: "rmis", bad: true});
+      if(!run) return sendTo(pid, {t: "rmis", wait: true, place: x.place});
+      if(p0.done[x.key]) return sendTo(pid, Object.assign(prog(p0), {t: "rmis", place: x.place, done: true}));
+      if((p0.tries[x.key] || 0) >= RALLY_TRIES) return sendTo(pid, {t: "rmis", place: x.place, locked: true});
+      if(!x.ans.length){ const r = award(p0, x); return sendTo(pid, Object.assign(prog(p0), {t: "rres", ok: true, place: x.place, text: x.text, pts: r.pts, first: r.isFirst})); }
+      sendTo(pid, {t: "rmis", place: x.place, text: x.text, s: x.key, pts: x.pts, left: RALLY_TRIES - (p0.tries[x.key] || 0)});
+    } else if(m.t === "rans" && p0 && run){
+      const x = byKey(String(m.s || "")); if(!x || p0.done[x.key]) return;
+      const t = p0.tries[x.key] || 0; if(t >= RALLY_TRIES) return sendTo(pid, {t: "rmis", place: x.place, locked: true});
+      const v = rallyNorm(String(m.v).slice(0, 40)), dg = v.replace(/\D/g, "");
+      if(x.ans.includes(v) || (dg && x.ans.some(a => /^\d+$/.test(a) && a === dg))){ const r = award(p0, x); return sendTo(pid, Object.assign(prog(p0), {t: "rres", ok: true, place: x.place, pts: r.pts, first: r.isFirst})); }
+      p0.tries[x.key] = t + 1; const left = RALLY_TRIES - t - 1;
+      sendTo(pid, left ? {t: "rmis", place: x.place, text: x.text, s: x.key, pts: x.pts, left, wrong: true} : {t: "rmis", place: x.place, locked: true});
+    }
+  };
+  const fail = t => { if(!dead) $("ry-url").textContent = t; };
+  const showJoin = () => { const url = location.origin + location.pathname + "#join=" + code;
+    $("ry-url").textContent = url.replace(/^https?:\/\//, ""); $("ry-code").textContent = code;
+    const qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("ry-qr").innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true}); };
+  const connect = () => relayConnect(c => {
+      if(dead){ c.end(true); return; }
+      cli = c; c.on("message", onMsg); c.subscribe(base + "/up", {qos: 1}); showJoin(); renderPlayers();
+    }, () => fail("중계 서버에 연결하지 못했습니다. 회사 와이파이가 막고 있을 수 있습니다. 노트북을 휴대폰 핫스팟에 연결하고 다시 여십시오."));
+  const start = async () => {
+    try { await Promise.all([loadJS(LIBS.mqtt), loadJS(LIBS.qr)]); }
+    catch(e){ return fail("연결 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 여십시오."); }
+    if(dead) return; connect(); beat = setInterval(renderPlayers, 5000);
+  };
+  const printSheets = () => { reparse(); if(!st.length || typeof qrcode === "undefined") return;
+    const w = window.open("", "_blank"); if(!w) return alert("팝업이 막혀 있습니다. 주소창 오른쪽에서 팝업을 허용하고 다시 누르십시오.");
+    const head = custLabel() || "가인지캠퍼스 팀플레이";
+    const cards = st.map(x => { const url = location.origin + location.pathname + "#join=" + code + "&s=" + x.key; const q = qrcode(0, "M"); q.addData(url); q.make();
+      return `<section><div class="h">${esc(head)} · QR 미션 랠리</div><div class="n">${x.no}</div><div class="p">${esc(x.place)}</div><div class="q">${q.createSvgTag({cellSize: 8, margin: 2, scalable: true})}</div><div class="f">휴대폰 카메라로 찍으십시오 · ${x.pts}점</div></section>`; }).join("");
+    w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>QR 미션 랠리 인쇄물</title><style>@page{size:A4;margin:12mm}body{margin:0;font-family:Pretendard,-apple-system,sans-serif;color:#091B4C}section{height:130mm;box-sizing:border-box;border:3px dashed #005cff;border-radius:16px;margin:0 0 8mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;page-break-inside:avoid}section:nth-of-type(2n){page-break-after:always}.h{font-size:15px;color:#005cff;font-weight:700}.n{font-size:44px;font-weight:900;line-height:1}.p{font-size:30px;font-weight:800}.q svg{width:72mm;height:72mm}.f{font-size:17px;font-weight:700}.tip{font-size:14px;color:#555;margin:0 0 6mm}@media print{.tip{display:none}}</style></head><body><p class="tip">인쇄 창에서 용지는 A4, 배율은 100%로 두십시오. 한 장에 두 곳씩 나옵니다. 장소 이름은 참가자에게 힌트로 보이니 숨길 곳의 이름을 그대로 적어도 됩니다.</p>${cards}<script>setTimeout(()=>print(),400)<\/script></body></html>`);
+    w.document.close(); };
+  $("ry-text").value = R.text; $("ry-text").oninput = reparse;
+  $("ry-sample").onclick = () => { if(confirm("적어 둔 장소와 미션을 예시로 바꿀까요?")){ $("ry-text").value = RALLY_SAMPLE; reparse(); } };
+  $("ry-new").onclick = () => { if(!confirm("참여 코드를 바꾸면 이미 인쇄한 QR은 모두 쓸 수 없습니다. 바꿀까요?")) return;
+    R.code = newCode(); R.keys = {}; rallySave(R); location.reload(); };
+  $("ry-print").onclick = printSheets; $("ry-go").onclick = go; $("ry-stop").onclick = () => { if(confirm("랠리를 끝낼까요?")) stop(); };
+  $("ry-team").onclick = () => { teamSum().slice(0, 3).forEach(([k], i) => addScore(k, 3 - i)); reflected = true; $("ry-team").disabled = true; renderScore(); };
+  $("ry-back").onclick = () => { view(false); $("ry-opt").style.display = ""; $("ry-go").style.display = ""; $("ry-team").style.display = "none"; $("ry-back").style.display = "none"; all({t: "pidle"}); };
+  reparse(); start();
+  cleanup = () => { dead = true; clearInterval(tick); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
+};
+
 /* 참가자 휴대폰 화면: 주소 끝이 #join=코드 이면 이 화면만 보인다 */
-function phoneBoot(code){
+function phoneBoot(code, stKey){
   document.body.classList.add("phone"); document.title = "팀플레이 참여";
   $("ph-code").textContent = code;
   let pid = ""; try { pid = localStorage.getItem("teamplay-pid") || ""; } catch(e){}
   if(!okPid(pid)){ pid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "").slice(0, 24); try { localStorage.setItem("teamplay-pid", pid); } catch(e){} }
   const base = TOPIC + code, meKey = "teamplay-me-" + code;
-  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false, tmiN = 0, numN = 0, betN = 0, bg = null;
+  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false, tmiN = 0, numN = 0, betN = 0, bg = null, keep = false, rlast = null;
   const view = (html, s) => { $("ph-main").innerHTML = html; step = s || ""; };
   const up = m => pub(cli, base + "/up", Object.assign({pid}, m));
   const bgDraw = () => {
@@ -2357,13 +2515,15 @@ function phoneBoot(code){
     if($("ph-bgo")) $("ph-bgo").onclick = () => { up({t: "bingo", n: bg.n}); $("ph-bmsg").textContent = "확인하고 있습니다"; };
   };
   const waitMsg = () => view(`<p class="ph-ok">답을 냈습니다</p><p class="ph-msg">정답 공개를 기다리십시오.</p>`);
-  const join = (name, team) => { try { sessionStorage.setItem(meKey, JSON.stringify({name, team})); } catch(e){} up({t: "join", name, team}); };
+  const join = (name, team) => { try { sessionStorage.setItem(meKey, JSON.stringify({name, team})); if(keep) localStorage.setItem(meKey, JSON.stringify({name, team})); } catch(e){} up({t: "join", name, team}); };
+  const rPlaces = m => m && m.places ? `<div class="ph-list">${m.places.map(([n, d]) => `<span class="${d ? "on" : ""}">${d ? "✓ " : ""}${esc(n)}</span>`).join("")}</div>` : "";
+  const rFoot = m => m && m.total ? `<p class="ph-score">${m.score}점 · ${m.done}/${m.total}곳</p>${rPlaces(m)}` : "";
   const answer = v => { if(sent || !cur) return; sent = true; up({t: "ans", qid: cur.qid, v}); waitMsg(); };
   const onMsg = (topic, buf) => {
     const m = parseMsg(buf); if(!m || ended) return;
     if(m.t === "hello"){
       greeted = true; $("ph-title").textContent = m.title || "";
-      let saved = null; try { saved = JSON.parse(sessionStorage.getItem(meKey) || "null"); } catch(e){}
+      keep = !!m.keep; let saved = null; try { saved = JSON.parse(sessionStorage.getItem(meKey) || (keep && localStorage.getItem(meKey)) || "null"); } catch(e){}
       if(saved && saved.name) return join(saved.name, saved.team);
       if(step === "form") return;
       view(`<h2>이름과 팀을 고르십시오</h2><input class="ph-in" id="ph-name" maxlength="12" placeholder="이름 또는 닉네임" autocomplete="off">
@@ -2374,6 +2534,7 @@ function phoneBoot(code){
       $("ph-name").oninput = chk;
       $("ph-join").onclick = () => join($("ph-name").value.trim(), tk);
     } else if(m.t === "joined"){
+      if(m.rally){ if(stKey){ const k = stKey; stKey = ""; up({t: "scan", s: k}); view(`<p class="ph-msg">QR을 확인하고 있습니다</p>`, "r"); } return; }
       if(step === "q" || step === "bg") return;
       view(`<p class="ph-ok">${esc(m.name)} · ${esc(m.team)}</p><p class="ph-msg">${m.vote ? "들어왔습니다. 큰 화면에서 투표가 시작되면 여기서 고르십시오." : "들어왔습니다. 큰 화면에 문제가 나오면 여기서 답하십시오."}</p>${m.score === null || m.score === undefined ? "" : `<p class="ph-score">${m.score}점</p>`}`, "in");
     } else if(m.t === "q"){
@@ -2467,6 +2628,21 @@ function phoneBoot(code){
       if(m.ok){ bg.done = m.place; bgDraw(); } else { const e = $("ph-bmsg"); if(e) e.textContent = `아직 ${m.lines}줄입니다. 큰 화면에 나온 단어만 셉니다.`; }
     } else if(m.t === "bwin"){
       if(!bg || bg.n !== m.n) return; const e = $("ph-bwin"); if(e) e.textContent = `${m.name} ${m.place}등 빙고!`;
+    } else if(m.t === "rprog"){
+      rlast = m; if(step === "r") return;
+      view(`<p class="ph-ok">QR 미션 랠리</p><p class="ph-msg">${m.run ? "행사장에 숨은 QR을 찾아 휴대폰 카메라로 찍으십시오." : "진행자가 시작하면 숨은 QR을 찾으러 떠납니다. 이 창은 닫아도 됩니다."}</p>${rFoot(m)}`, "rw");
+    } else if(m.t === "rmis"){
+      if(m.bad) return view(`<p class="ph-big no" style="font-size:30px">알 수 없는 QR입니다</p><p class="ph-msg">이번 랠리의 QR이 아닙니다. 진행자에게 물어보십시오.</p>`, "r");
+      if(m.wait) return view(`<p class="ph-ok">${esc(m.place)} 찾았습니다</p><p class="ph-msg">아직 랠리 시작 전입니다. 진행자가 시작한 뒤에 다시 찍으십시오.</p>`, "r");
+      if(m.done) return view(`<p class="ph-ok">${esc(m.place)}</p><p class="ph-msg">이미 해결한 곳입니다. 다른 QR을 찾으십시오.</p>${rFoot(m)}`, "r");
+      if(m.locked) return view(`<p class="ph-big no" style="font-size:30px">${esc(m.place)}</p><p class="ph-msg">기회 ${RALLY_TRIES}번을 다 썼습니다. 다른 QR을 찾으십시오.</p>${rFoot(rlast)}`, "r");
+      view(`<p class="ph-n">${esc(m.place)} · ${m.pts}점</p><p class="ph-q">${esc(m.text)}</p><input class="ph-in" id="ph-rv" maxlength="40" placeholder="정답 입력" autocomplete="off"><button class="ph-btn" id="ph-rsend">제출</button><p class="ph-sm" style="${m.wrong ? "color:#ff8a8a" : ""}">${m.wrong ? "틀렸습니다. " : ""}남은 기회 ${m.left}번</p>`, "r");
+      const go = () => { const v = $("ph-rv").value.trim(); if(!v) return; up({t: "rans", s: m.s, v: v.slice(0, 40)}); $("ph-rsend").disabled = true; };
+      $("ph-rsend").onclick = go; $("ph-rv").onkeydown = e => { if(e.key === "Enter") go(); };
+    } else if(m.t === "rres"){
+      rlast = m; view(`<p class="ph-ok">${esc(m.place)} 해결</p>${m.text ? `<p class="ph-msg">${esc(m.text)}</p>` : ""}<p class="ph-big ok">+${m.pts}점</p>${m.first ? `<p class="ph-msg">가장 먼저 해결해 ${RALLY_FIRST}점을 더 받았습니다</p>` : ""}${rFoot(m)}`, "r");
+    } else if(m.t === "rend"){
+      view(`<p class="ph-ok">랠리가 끝났습니다</p><p class="ph-big ok">${m.score}점</p><p class="ph-msg">${m.of}명 중 ${m.rank}위</p>`, "r");
     } else if(m.t === "tmigot"){
       /* 진행 화면이 TMI를 받았다 */
     } else if(m.t === "res" && m.own){
@@ -2518,7 +2694,8 @@ function renderRec(){
 }
 
 initCust(); renderOcc(); renderGrid(); renderRec(); route();
-if(location.hash.startsWith("#join=")) phoneBoot(decodeURIComponent(location.hash.slice(6)).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8));
+if(location.hash.startsWith("#join=")){ const h = new URLSearchParams(location.hash.slice(1));
+  phoneBoot(String(h.get("join") || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 8), String(h.get("s") || "").replace(/[^a-z0-9]/g, "").slice(0, 12)); }
 </script>
 </body>
 </html>
