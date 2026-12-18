@@ -422,6 +422,33 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
 .ph-mc button{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;border-radius:14px;color:#fff;font-size:18px;font-weight:700;text-align:left;line-height:1.35}
 .ph-mc button b{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:18px}
 .ph-mc button:active{transform:scale(.98)}
+.vt-kinds button small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px}
+.vt-form{display:flex;flex-direction:column;gap:10px;width:min(760px,92vw);text-align:left}
+.vt-form label{font-size:14px;color:var(--sky);display:flex;flex-direction:column;gap:6px}
+.vt-form input,.vt-form textarea{font:inherit;font-size:18px;padding:12px 14px;border-radius:8px;border:2px solid transparent;color:var(--navy)}
+.vt-form input:focus,.vt-form textarea:focus{outline:none;border-color:var(--lime)}
+.vt-pre{display:flex;gap:6px;flex-wrap:wrap}
+.vt-pre button{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.vt-pre button:hover{border-color:var(--lime);color:var(--lime)}
+.vt-cnt{font-size:22px;color:var(--sky)}
+.vt-cnt b{color:var(--lime);font-size:40px;margin:0 4px}
+.vt-bars{display:flex;flex-direction:column;gap:10px;width:min(960px,92vw);text-align:left}
+.vt-bars div{display:grid;grid-template-columns:minmax(120px,260px) 1fr 140px;gap:14px;align-items:center;font-size:22px;font-weight:700}
+.vt-bars i{display:block;height:40px;border-radius:6px;background:var(--sky);width:0;transition:width .8s ease-out}
+.vt-bars div.top i{background:var(--lime)}
+.vt-bars em{font-style:normal;color:var(--sky);text-align:right}
+.vt-cloud{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;max-width:1100px;line-height:1.1}
+.vt-cloud span{font-weight:800;animation:whpop .5s ease-out both}
+.vt-pod{display:flex;flex-direction:column;gap:12px;align-items:center;min-height:200px;justify-content:center}
+.vt-pod div{display:flex;flex-direction:column;align-items:center;gap:4px;animation:whpop .5s ease-out}
+.vt-pod small{font-size:22px;color:var(--sky);font-weight:700}
+.vt-pod b{font-size:clamp(48px,8vw,110px);color:var(--lime);font-weight:800;letter-spacing:-0.03em;line-height:1.1}
+.vt-pod span{font-size:20px;color:var(--g400)}
+.vt-pod .sm b{font-size:clamp(28px,4vw,48px);color:var(--white)}
+.ph-peers{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;text-align:left}
+.ph-peers button{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:19px;font-weight:700;color:var(--white);display:flex;justify-content:space-between;gap:8px}
+.ph-peers button small{font-size:13px;color:var(--sky);font-weight:600}
+.ph-peers button:active{background:var(--sky);color:var(--deepblue)}
 #lv-c{margin:4px 0}
 #lv-c:empty{display:none}
 .ph-big{font-size:44px;font-weight:900}
@@ -460,7 +487,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
           <div class="tag">A · 직접 진행</div>
           <h2>레크리에이션 이용권</h2>
           <div class="who">담당자가 노트북 한 대로 바로 진행합니다. 상담이 필요 없습니다.</div>
-          <ul><li>게임 18종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
+          <ul><li>게임 19종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
           <div class="pr"><div><b>59,000원</b><small>한 행사 이용권 (예시)</small></div><a class="go2" href="#recreation">레크리에이션 바로 쓰기</a></div>
         </div>
         <div class="path svc">
@@ -478,7 +505,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
     <div class="zone-head z-self"><div class="wrap"><div class="zh"><span class="zl">A · 직접 진행</span><b>레크리에이션 이용권</b><span class="d">상담 없이 오늘 바로 씁니다</span></div></div></div>
     <section class="rec">
       <div class="wrap">
-        <h2 class="sec-title">이용권 하나로 레크리에이션 18종을 모두 씁니다</h2>
+        <h2 class="sec-title">이용권 하나로 레크리에이션 19종을 모두 씁니다</h2>
         <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
         <div class="steps3">
           <div class="step"><div class="n">01</div><b>이용권 받기</b><p>결제하면 바로 모든 종목이 열립니다.</p></div>
@@ -487,7 +514,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
         </div>
         <div class="pass">
           <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
-          <ul><li>레크리에이션 18종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
+          <ul><li>레크리에이션 19종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
           <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
         </div>
         <details class="cust" id="cust">
@@ -946,9 +973,10 @@ const OX_LEVELS = [
 const REC_KINDS = ["전체","휴대폰 참여","말과 몸으로","화면으로","몸 쓰는 놀이","추첨과 시상"];
 const R = [
   {id:"live-quiz", best:1, isNew:true, kind:"휴대폰 참여", name:"휴대폰 참여 퀴즈", desc:"참가자가 QR로 들어와 각자 휴대폰으로 OX, 4지선다(AI 지식, 우리 회사 문제), 초성 문제를 풉니다. 맞힌 사람과 순위가 큰 화면에 바로 뜹니다.", place:"실내", mins:20, type:"live"},
-  {id:"speed-body", best:2, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
+  {id:"live-vote", best:2, isNew:true, kind:"휴대폰 참여", name:"실시간 투표와 올해의 동료상", desc:"참가자가 QR로 들어와 휴대폰으로 투표합니다. 올해의 동료상은 3위부터 차례로 공개하고, 선택 투표는 막대그래프로, 한 단어 질문은 워드클라우드로 큰 화면에 뜹니다.", place:"실내", mins:15, type:"vote"},
+  {id:"speed-body", best:3, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
-  {id:"chosung", best:3, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
+  {id:"chosung", best:4, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
   {id:"headphone", kind:"말과 몸으로", name:"헤드폰 전달 게임", desc:"큰 음악이 나오는 헤드폰을 쓰고 입 모양만으로 단어를 끝까지 전합니다.", place:"실내", mins:15, type:"word", words:PHONE_WORDS, sec:120,
    rule:"첫 사람만 화면을 봅니다. 큰 음악이 나오는 헤드폰을 쓴 다음 사람에게 입 모양으로만 전하고, 마지막 사람이 외친 답이 맞으면 정답을 누릅니다."},
   {id:"one-voice", kind:"말과 몸으로", name:"동시에 한 글자씩", desc:"네 명이 한 글자씩 동시에 외친 단어를 다른 팀이 맞힙니다.", place:"실내", mins:10, type:"word", words:FOUR_WORDS, sec:60,
@@ -966,8 +994,8 @@ const R = [
    rule:"양면 색이 다른 판을 바닥에 깔고, 두 팀이 1분 동안 자기 팀 색으로 뒤집습니다. 끝났을 때 자기 색 판이 더 많은 팀이 이깁니다."},
   {id:"jumprope", kind:"몸 쓰는 놀이", name:"단체 줄넘기", desc:"팀 전원이 한 줄에서 가장 많이 넘은 횟수로 겨룹니다.", place:"실외", mins:15, type:"timer", sec:120,
    rule:"팀마다 2분 동안 여러 번 도전하고 가장 많이 이어서 넘은 횟수를 기록합니다. 횟수가 가장 많은 팀이 이깁니다."},
-  {id:"ai-quiz", best:5, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 맞춤 설정에 넣은 우리 회사 문제는 보너스 단계로 나옵니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
-  {id:"wheel", best:4, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
+  {id:"ai-quiz", best:6, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 맞춤 설정에 넣은 우리 회사 문제는 보너스 단계로 나옵니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
+  {id:"wheel", best:5, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
   {id:"race-draw", kind:"추첨과 시상", name:"경주 추첨", desc:"이름이 달린 말이 화면에서 달려 1등이 경품을 받습니다.", place:"실내", mins:10, type:"race"},
   {id:"award-show", kind:"추첨과 시상", name:"종합 시상식", desc:"오늘 모든 종목의 팀 점수를 합산해 순위를 하나씩 공개합니다.", place:"실내·실외", mins:10, type:"award"}
 ];
@@ -1560,6 +1588,149 @@ GAMES.live = function(){
   cleanup = () => { dead = true; stopTimer(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
 };
 
+/* 실시간 투표: 휴대폰 참여 퀴즈와 같은 중계 서버와 참여 화면을 쓴다. 누가 누구에게 투표했는지는 화면에 보이지 않는다 */
+const VOTE_PRESETS = {
+  peer: ["올해 가장 고마운 동료", "올해의 분위기 메이커", "올해 가장 많이 성장한 동료", "같이 일하고 싶은 동료", "점심 메뉴 추천왕"],
+  word: ["올해 우리 회사를 한 단어로 하면?", "내년에 바라는 것 한 가지", "오늘 행사를 한 단어로 하면?", "우리 팀의 강점 한 단어"],
+  pick: [["올해 가장 좋았던 순간은?", "상반기 워크숍\n송년회\n신입사원 입사\n프로젝트 마감"], ["다음 워크숍은 어디로 갈까요?", "바다\n산\n도심 호텔\n회사 근처"]]
+};
+const CLOUD_COLORS = ["#c5ff42", "#afe3ff", "#00f793", "#ffffff", "#5b9dff"];
+GAMES.vote = function(){
+  let cli = null, code = "", base = "", dead = false, beat = null, kind = "peer", poll = null, pn = 0, shown = 0;
+  const players = new Map();
+  $("g-body").innerHTML = `<p class="g-rule">참가자가 QR로 들어와 휴대폰으로 투표합니다. 누가 누구를 골랐는지는 어디에도 보이지 않습니다.</p>
+    <div class="lv-join" id="vt-join"><div class="lv-qr" id="vt-qr"></div><div class="lv-info"><div class="g-sub">휴대폰 카메라로 QR을 찍으면 바로 들어옵니다</div><div class="lv-url" id="vt-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="vt-code">-----</b></div></div></div>
+    <div class="lv-bar" id="vt-bar" style="display:none"></div><div class="lv-players" id="vt-players"></div>
+    <div id="vt-setup" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div class="g-btns vt-kinds" id="vt-kinds"><button data-k="peer">올해의 동료상<small>참가자 가운데 한 명</small></button><button data-k="pick">선택 투표<small>보기 가운데 하나</small></button><button data-k="word">한 단어<small>워드클라우드</small></button></div>
+      <div class="vt-form"><label>질문<input id="vt-q" maxlength="60"></label><div class="vt-pre" id="vt-pre"></div>
+        <label id="vt-opts-l">보기 <small style="color:var(--g400)">한 줄에 하나씩, 2개에서 8개까지</small><textarea id="vt-opts" rows="4"></textarea></label></div></div>
+    <div id="vt-stage" style="display:none;flex-direction:column;align-items:center;gap:16px;width:100%">
+      <div class="g-sub" id="vt-n"></div><div class="g-word" id="vt-title" style="font-size:clamp(30px,4.6vw,60px);max-width:1100px"></div>
+      <div class="vt-cnt" id="vt-cnt"></div><div id="vt-res" style="display:flex;justify-content:center;width:100%"></div></div>
+    <div class="g-btns"><button class="g-main" id="vt-go" disabled>투표 시작</button><button id="vt-close" style="display:none">마감하고 결과 보기</button><button class="g-main" id="vt-next" style="display:none">다음 순위 공개</button><button id="vt-new" style="display:none">새 투표</button></div>
+    <div class="g-sub" id="vt-msg" style="font-size:15px;min-height:1em"></div>`;
+  const sendTo = (pid, m) => pub(cli, base + "/p/" + pid, m);
+  const all = m => pub(cli, base + "/all", m);
+  const list = () => [...players.values()];
+  const live = p => Date.now() - p.seen < 25000;
+  const msg = t => { $("vt-msg").textContent = t; };
+  const renderPlayers = () => {
+    const ps = list();
+    $("vt-players").innerHTML = teams.map((t, k) => { const m = ps.filter(p => p.team === k);
+      return m.length ? `<div><b>${esc(t.name)} ${m.length}명</b>${m.map(p => `<span class="${live(p) ? "" : "off"}">${esc(p.name)}</span>`).join("")}</div>` : ""; }).join("")
+      || `<div class="lv-empty">아직 들어온 사람이 없습니다</div>`;
+    $("vt-bar").textContent = code ? `참여 코드 ${code} · ${ps.filter(live).length}명 접속 중` : "";
+    $("vt-go").disabled = !cli || !ps.length;
+    if(poll && poll.open) updateCnt();
+  };
+  const renderKind = () => {
+    [...$("vt-kinds").children].forEach(b => b.classList.toggle("g-main", b.dataset.k === kind));
+    const pre = VOTE_PRESETS[kind];
+    $("vt-pre").innerHTML = pre.map((x, i) => `<button data-i="${i}">${esc(Array.isArray(x) ? x[0] : x)}</button>`).join("");
+    const first = pre[0]; $("vt-q").value = Array.isArray(first) ? first[0] : first;
+    if(kind === "pick") $("vt-opts").value = first[1];
+    $("vt-opts-l").style.display = kind === "pick" ? "" : "none";
+  };
+  const view = stage => { $("vt-join").style.display = stage ? "none" : ""; $("vt-bar").style.display = stage ? "" : "none";
+    $("vt-setup").style.display = stage ? "none" : "flex"; $("vt-players").style.display = stage ? "none" : ""; $("vt-stage").style.display = stage ? "flex" : "none"; $("vt-go").style.display = stage ? "none" : ""; };
+  const pollMsg = () => ({t: "poll", n: poll.n, kind: poll.kind, text: poll.text, opts: poll.opts, peers: poll.kind === "peer" ? poll.peers : undefined});
+  const updateCnt = () => { const ps = list().filter(live); $("vt-cnt").innerHTML = `<b>${poll.votes.size}</b>/ ${Math.max(ps.length, poll.votes.size)}명 투표`; };
+  const startPoll = () => {
+    const text = clean($("vt-q").value).slice(0, 60); if(!text) return msg("질문을 적으십시오.");
+    let opts = [], peers = [];
+    if(kind === "pick"){ opts = [...new Set(splitLines($("vt-opts").value).map(x => clean(x).slice(0, 30)).filter(Boolean))].slice(0, 8); if(opts.length < 2) return msg("보기를 두 개 이상 적으십시오."); }
+    if(kind === "peer"){ peers = list().map(p => ({pid: p.pid, name: p.name, team: (teams[p.team] || {}).name || ""})); if(peers.length < 2) return msg("동료상은 두 명 이상 들어와야 시작할 수 있습니다."); }
+    msg(""); pn++; shown = 0;
+    poll = {n: pn, kind, text, opts, peers, votes: new Map(), open: true};
+    view(true); $("vt-n").textContent = `${pn}번째 투표 · ${{peer: "올해의 동료상", pick: "선택 투표", word: "한 단어"}[kind]}`; $("vt-title").textContent = text;
+    $("vt-res").innerHTML = `<p class="g-rule">휴대폰에서 투표하십시오. 마감하기 전까지 결과는 보이지 않습니다.</p>`;
+    $("vt-close").style.display = ""; $("vt-next").style.display = "none"; $("vt-new").style.display = "none";
+    updateCnt(); all(pollMsg());
+  };
+  const tally = () => { const c = new Map(); poll.votes.forEach(v => c.set(v, (c.get(v) || 0) + 1)); return c; };
+  const closePoll = () => {
+    if(!poll || !poll.open) return; poll.open = false; all({t: "pclose", n: poll.n});
+    $("vt-close").style.display = "none"; $("vt-new").style.display = ""; const c = tally(), total = poll.votes.size;
+    $("vt-cnt").innerHTML = `<b>${total}</b>명 투표`;
+    if(!total){ $("vt-res").innerHTML = `<p class="g-rule">투표한 사람이 없습니다.</p>`; return; }
+    if(poll.kind === "pick"){
+      const max = Math.max(...poll.opts.map((_, i) => c.get(i) || 0));
+      $("vt-res").innerHTML = `<div class="vt-bars">${poll.opts.map((o, i) => { const v = c.get(i) || 0;
+        return `<div class="${v === max ? "top" : ""}"><span>${esc(o)}</span><i data-w="${Math.round(v / max * 100)}"></i><em>${v}표 · ${Math.round(v / total * 100)}%</em></div>`; }).join("")}</div>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => $("vt-res").querySelectorAll("i").forEach(i => { i.style.width = i.dataset.w + "%"; })));
+    } else if(poll.kind === "word"){
+      const ws = [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40), mx = ws[0][1];
+      const order = ws.map((w, i) => [w, i]).sort((a, b) => ((a[1] * 7) % 5) - ((b[1] * 7) % 5));
+      $("vt-res").innerHTML = `<div class="vt-cloud">${order.map(([[w, v], i], k) => `<span style="font-size:${Math.round(22 + 74 * Math.sqrt(v / mx))}px;color:${CLOUD_COLORS[i % CLOUD_COLORS.length]};animation-delay:${k * 60}ms" title="${v}명">${esc(w)}</span>`).join("")}</div>`;
+    } else {
+      poll.rank = poll.peers.map(p => ({...p, v: c.get(p.pid) || 0})).filter(p => p.v > 0).sort((a, b) => b.v - a.v);
+      poll.rank.forEach((p, i) => { p.r = i && p.v === poll.rank[i - 1].v ? poll.rank[i - 1].r : i + 1; });
+      poll.top = poll.rank.filter(p => p.r <= 3);
+      $("vt-res").innerHTML = `<div class="vt-pod" id="vt-pod"><p class="g-rule">"다음 순위 공개"를 누르면 3위부터 차례로 발표합니다.</p></div>`;
+      $("vt-next").style.display = ""; $("vt-next").disabled = false;
+    }
+  };
+  const nextRank = () => {
+    if(!poll || !poll.top) return;
+    const groups = [...new Set(poll.top.map(p => p.r))].sort((a, b) => b - a);
+    if(shown >= groups.length) return;
+    const r = groups[shown++], ps = poll.top.filter(p => p.r === r);
+    if(shown === 1) $("vt-pod").innerHTML = "";
+    $("vt-pod").querySelectorAll("div").forEach(d => d.classList.add("sm"));
+    $("vt-pod").insertAdjacentHTML("afterbegin", `<div><small>${r === 1 ? poll.text : r + "위"}</small><b>${ps.map(p => esc(p.name)).join(", ")}</b><span>${ps.map(p => esc(p.team)).join(", ")} · ${ps[0].v}표</span></div>`);
+    $("vt-next").disabled = shown >= groups.length;
+    if(r === 1) all({t: "award", n: poll.n, text: poll.text, names: ps.map(p => p.name), pids: ps.map(p => p.pid)});
+  };
+  const onMsg = (topic, buf) => {
+    if(dead) return;
+    const m = parseMsg(buf); if(!m || !okPid(m.pid)) return;
+    const pid = m.pid, p0 = players.get(pid);
+    if(p0) p0.seen = Date.now();
+    if(m.t === "hi"){
+      sendTo(pid, {t: "hello", title: custLabel() || "가인지캠퍼스 팀플레이", teams: teams.map(t => t.name)});
+    } else if(m.t === "join"){
+      const name = clean(m.name).slice(0, 12) || "참가자";
+      const team = Math.min(Math.max(0, Math.floor(+m.team) || 0), teams.length - 1);
+      const p = p0 || {pid, score: 0};
+      Object.assign(p, {name, team, seen: Date.now()}); players.set(pid, p);
+      sendTo(pid, {t: "joined", name, team: teams[team].name, score: null, vote: true});
+      if(poll && poll.open && !poll.votes.has(pid)) sendTo(pid, pollMsg());
+      renderPlayers();
+    } else if(m.t === "vote" && p0){
+      if(!poll || !poll.open || m.n !== poll.n || poll.votes.has(pid)) return;
+      let v = null;
+      if(poll.kind === "pick"){ const i = Math.floor(+m.v); if(i >= 0 && i < poll.opts.length) v = i; }
+      else if(poll.kind === "peer"){ if(m.v !== pid && poll.peers.some(p => p.pid === m.v)) v = m.v; }
+      else { const w = clean(m.v).replace(/\s+/g, " ").slice(0, 12); if(w) v = w; }
+      if(v === null) return;
+      poll.votes.set(pid, v); sendTo(pid, {t: "voted", n: poll.n}); updateCnt();
+    }
+  };
+  const fail = t => { if(!dead) $("vt-url").textContent = t; };
+  const start = async () => {
+    try { await Promise.all([loadJS(LIBS.mqtt), loadJS(LIBS.qr)]); }
+    catch(e){ return fail("연결 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 여십시오."); }
+    if(dead) return;
+    code = newCode(); base = TOPIC + code;
+    relayConnect(c => {
+      if(dead){ c.end(true); return; }
+      cli = c; c.on("message", onMsg); c.subscribe(base + "/up", {qos: 1});
+      const url = location.origin + location.pathname + "#join=" + code;
+      $("vt-url").textContent = url.replace(/^https?:\/\//, ""); $("vt-code").textContent = code;
+      const qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("vt-qr").innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true});
+      renderPlayers(); beat = setInterval(renderPlayers, 5000);
+    }, () => fail("중계 서버에 연결하지 못했습니다. 회사 와이파이가 막고 있을 수 있습니다. 노트북을 휴대폰 핫스팟에 연결하고 다시 여십시오."));
+  };
+  $("vt-kinds").onclick = e => { const b = e.target.closest("button[data-k]"); if(!b) return; kind = b.dataset.k; renderKind(); };
+  $("vt-pre").onclick = e => { const b = e.target.closest("button[data-i]"); if(!b) return; const x = VOTE_PRESETS[kind][+b.dataset.i];
+    if(Array.isArray(x)){ $("vt-q").value = x[0]; $("vt-opts").value = x[1]; } else $("vt-q").value = x; };
+  $("vt-go").onclick = startPoll; $("vt-close").onclick = closePoll; $("vt-next").onclick = nextRank;
+  $("vt-new").onclick = () => { if(poll && poll.open) return; poll = null; all({t: "pidle"}); view(false); $("vt-close").style.display = "none"; $("vt-next").style.display = "none"; $("vt-new").style.display = "none"; renderPlayers(); };
+  renderKind(); renderPlayers(); start();
+  cleanup = () => { dead = true; clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
+};
+
 /* 참가자 휴대폰 화면: 주소 끝이 #join=코드 이면 이 화면만 보인다 */
 function phoneBoot(code){
   document.body.classList.add("phone"); document.title = "팀플레이 참여";
@@ -1567,7 +1738,7 @@ function phoneBoot(code){
   let pid = ""; try { pid = localStorage.getItem("teamplay-pid") || ""; } catch(e){}
   if(!okPid(pid)){ pid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "").slice(0, 24); try { localStorage.setItem("teamplay-pid", pid); } catch(e){} }
   const base = TOPIC + code, meKey = "teamplay-me-" + code;
-  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "";
+  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false;
   const view = (html, s) => { $("ph-main").innerHTML = html; step = s || ""; };
   const up = m => pub(cli, base + "/up", Object.assign({pid}, m));
   const waitMsg = () => view(`<p class="ph-ok">답을 냈습니다</p><p class="ph-msg">정답 공개를 기다리십시오.</p>`);
@@ -1589,7 +1760,7 @@ function phoneBoot(code){
       $("ph-join").onclick = () => join($("ph-name").value.trim(), tk);
     } else if(m.t === "joined"){
       if(step === "q") return;
-      view(`<p class="ph-ok">${esc(m.name)} · ${esc(m.team)}</p><p class="ph-msg">들어왔습니다. 큰 화면에 문제가 나오면 여기서 답하십시오.</p><p class="ph-score">${m.score}점</p>`, "in");
+      view(`<p class="ph-ok">${esc(m.name)} · ${esc(m.team)}</p><p class="ph-msg">${m.vote ? "들어왔습니다. 큰 화면에서 투표가 시작되면 여기서 고르십시오." : "들어왔습니다. 큰 화면에 문제가 나오면 여기서 답하십시오."}</p>${m.score === null || m.score === undefined ? "" : `<p class="ph-score">${m.score}점</p>`}`, "in");
     } else if(m.t === "q"){
       if(cur && cur.qid === m.qid && (step === "q" || sent)) return;
       cur = m; sent = false;
@@ -1605,13 +1776,41 @@ function phoneBoot(code){
         const go = () => { const v = $("ph-ans").value.trim(); if(v) answer(v.slice(0, 30)); };
         $("ph-send").onclick = go; $("ph-ans").onkeydown = e => { if(e.key === "Enter") go(); };
       }
+    } else if(m.t === "poll"){
+      if(poll && poll.n === m.n && (step === "q" || pollSent)) return;
+      poll = m; pollSent = false; const k = m.kind;
+      const vote = v => { if(pollSent || !poll) return; pollSent = true; up({t: "vote", n: poll.n, v}); view(`<p class="ph-ok">투표했습니다</p><p class="ph-msg">큰 화면에서 결과를 기다리십시오.</p>`, "voted"); };
+      if(k === "pick"){
+        const os = Array.isArray(m.opts) ? m.opts.slice(0, 8) : [];
+        view(`<p class="ph-n">투표</p><p class="ph-q">${esc(m.text)}</p><div class="ph-mc" id="ph-mc">${os.map((o, i) => `<button data-v="${i}" style="background:${MC_COLORS[i % 4]}"><b>${i + 1}</b>${esc(o)}</button>`).join("")}</div>`, "q");
+        $("ph-mc").onclick = e => { const b = e.target.closest("button[data-v]"); if(b) vote(+b.dataset.v); };
+      } else if(k === "peer"){
+        const ps = (Array.isArray(m.peers) ? m.peers : []).filter(p => p && p.pid !== pid);
+        view(`<p class="ph-n">올해의 동료상</p><p class="ph-q">${esc(m.text)}</p>${ps.length > 6 ? `<input class="ph-in" id="ph-find" placeholder="이름 찾기" autocomplete="off" style="font-size:17px;padding:10px">` : ""}<div class="ph-peers" id="ph-peers">${ps.map(p => `<button data-v="${esc(p.pid)}" data-n="${esc(p.name)}">${esc(p.name)}<small>${esc(p.team || "")}</small></button>`).join("")}</div><p class="ph-sm">나 자신은 고를 수 없습니다. 한 번만 고릅니다.</p>`, "q");
+        $("ph-peers").onclick = e => { const b = e.target.closest("button[data-v]"); if(b && confirm(b.dataset.n + "에게 투표할까요?")) vote(b.dataset.v); };
+        if($("ph-find")) $("ph-find").oninput = () => { const t = $("ph-find").value.trim(); [...$("ph-peers").children].forEach(b => { b.style.display = !t || b.dataset.n.includes(t) ? "" : "none"; }); };
+      } else {
+        view(`<p class="ph-n">한 단어</p><p class="ph-q">${esc(m.text)}</p><input class="ph-in" id="ph-word" maxlength="12" placeholder="12자 안으로" autocomplete="off"><button class="ph-btn" id="ph-wsend">보내기</button><p class="ph-sm">한 번만 보낼 수 있습니다. 보낸 말은 이름 없이 큰 화면에 뜹니다.</p>`, "q");
+        const go = () => { const v = $("ph-word").value.trim(); if(v) vote(v.slice(0, 12)); };
+        $("ph-wsend").onclick = go; $("ph-word").onkeydown = e => { if(e.key === "Enter" && !e.isComposing) go(); };
+      }
+    } else if(m.t === "pclose"){
+      if(!poll || poll.n !== m.n) return; const did = pollSent; poll = null;
+      view(`<p class="ph-ok">${did ? "투표가 끝났습니다" : "투표가 마감되었습니다"}</p><p class="ph-msg">큰 화면에서 결과를 보십시오.</p>`, "res");
+    } else if(m.t === "pidle"){
+      poll = null; view(`<p class="ph-msg">다음 투표를 기다리고 있습니다.</p>`, "in");
+    } else if(m.t === "award"){
+      const me = Array.isArray(m.pids) && m.pids.includes(pid);
+      view(me ? `<p class="ph-big ok">축하합니다!</p><p class="ph-q">${esc(m.text)}</p><p class="ph-msg">동료들이 뽑았습니다.</p>` : `<p class="ph-msg">${esc(m.text)}</p><p class="ph-big ok" style="font-size:36px">${(m.names || []).map(esc).join(", ")}</p><p class="ph-msg">박수로 축하해 주십시오.</p>`, "res");
+    } else if(m.t === "voted"){
+      /* 진행 화면이 표를 받았다 */
     } else if(m.t === "res"){
       cur = null;
       view(`<p class="ph-big ${m.ok ? "ok" : "no"}">${m.ok ? "정답!" : m.answered ? "아쉽습니다" : "시간이 끝났습니다"}</p><p class="ph-msg">정답 ${esc(m.ans)}${m.ok ? " · +" + m.gain + "점" : ""}</p>${m.expl ? `<p class="ph-sm">${esc(m.expl)}</p>` : ""}<p class="ph-score">${m.score}점 · ${m.total}명 중 ${m.rank}위</p>`, "res");
     } else if(m.t === "rank"){
       view(`<p class="ph-msg">지금 순위</p><p class="ph-big ok">${m.rank}위</p><p class="ph-score">${m.score}점 · ${m.total}명 중</p>`, "rank");
     } else if(m.t === "bye"){
-      ended = true; view(`<p class="ph-ok">퀴즈를 마쳤습니다</p><p class="ph-msg">함께해 주셔서 고맙습니다.</p>`);
+      ended = true; view(`<p class="ph-ok">진행을 마쳤습니다</p><p class="ph-msg">함께해 주셔서 고맙습니다.</p>`);
       try { cli.end(true); } catch(e){}
     }
   };
