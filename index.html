@@ -459,6 +459,20 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
 .tm-card{background:var(--white);color:var(--navy);border-radius:14px;padding:28px 36px;max-width:1000px;font-size:clamp(26px,3.6vw,46px);font-weight:800;line-height:1.35;word-break:keep-all;position:relative}
 .tm-card::before{content:"TMI";position:absolute;top:-14px;left:24px;background:var(--lime);color:var(--deepblue);font-size:14px;font-weight:900;padding:3px 10px;border-radius:999px}
 .ph-own{font-size:30px;font-weight:900;color:var(--lime)}
+.lr-order{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1000px}
+.lr-order span{background:rgba(255,255,255,.1);padding:8px 16px;border-radius:999px;font-size:20px;font-weight:700}
+.lr-order span b{color:var(--lime);margin-right:6px}
+.lr-opts{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:16px}
+.lr-opts label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.lr-opts select{font:inherit;padding:6px 10px;border-radius:6px}
+.lr-big{font-size:clamp(48px,8vw,110px);font-weight:900;color:var(--lime);letter-spacing:-0.03em;line-height:1.1;animation:whpop .5s ease-out}
+.ph-card{border-radius:18px;padding:34px 20px;background:var(--white);color:var(--navy);display:flex;flex-direction:column;gap:8px;align-items:center;cursor:pointer;user-select:none}
+.ph-card small{font-size:15px;color:var(--g700);font-weight:600}
+.ph-card b{font-size:40px;font-weight:900;word-break:keep-all}
+.ph-card.liar{background:#e5484d;color:#fff}
+.ph-card.liar small{color:#ffe1e1}
+.ph-card.hid{background:rgba(255,255,255,.12);color:var(--white)}
+.ph-card.hid b{font-size:22px}
 #lv-c{margin:4px 0}
 #lv-c:empty{display:none}
 .ph-big{font-size:44px;font-weight:900}
@@ -497,7 +511,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
           <div class="tag">A · 직접 진행</div>
           <h2>레크리에이션 이용권</h2>
           <div class="who">담당자가 노트북 한 대로 바로 진행합니다. 상담이 필요 없습니다.</div>
-          <ul><li>게임 20종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
+          <ul><li>게임 21종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈, 라이어 게임</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
           <div class="pr"><div><b>59,000원</b><small>한 행사 이용권 (예시)</small></div><a class="go2" href="#recreation">레크리에이션 바로 쓰기</a></div>
         </div>
         <div class="path svc">
@@ -515,7 +529,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
     <div class="zone-head z-self"><div class="wrap"><div class="zh"><span class="zl">A · 직접 진행</span><b>레크리에이션 이용권</b><span class="d">상담 없이 오늘 바로 씁니다</span></div></div></div>
     <section class="rec">
       <div class="wrap">
-        <h2 class="sec-title">이용권 하나로 레크리에이션 20종을 모두 씁니다</h2>
+        <h2 class="sec-title">이용권 하나로 레크리에이션 21종을 모두 씁니다</h2>
         <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
         <div class="steps3">
           <div class="step"><div class="n">01</div><b>이용권 받기</b><p>결제하면 바로 모든 종목이 열립니다.</p></div>
@@ -524,7 +538,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
         </div>
         <div class="pass">
           <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
-          <ul><li>레크리에이션 20종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
+          <ul><li>레크리에이션 21종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
           <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
         </div>
         <details class="cust" id="cust">
@@ -985,9 +999,10 @@ const R = [
   {id:"live-quiz", best:1, isNew:true, kind:"휴대폰 참여", name:"휴대폰 참여 퀴즈", desc:"참가자가 QR로 들어와 각자 휴대폰으로 OX, 4지선다(AI 지식, 우리 회사 문제), 초성 문제를 풉니다. 맞힌 사람과 순위가 큰 화면에 바로 뜹니다.", place:"실내", mins:20, type:"live"},
   {id:"live-vote", best:2, isNew:true, kind:"휴대폰 참여", name:"실시간 투표와 올해의 동료상", desc:"참가자가 QR로 들어와 휴대폰으로 투표합니다. 올해의 동료상은 3위부터 차례로 공개하고, 선택 투표는 막대그래프로, 한 단어 질문은 워드클라우드로 큰 화면에 뜹니다.", place:"실내", mins:15, type:"vote"},
   {id:"tmi-quiz", best:3, isNew:true, kind:"휴대폰 참여", name:"우리 회사 TMI 퀴즈", desc:"참가자가 휴대폰으로 남들은 모르는 자기 이야기를 하나씩 보냅니다. 큰 화면에 TMI가 뜨면 모두 휴대폰으로 주인공을 맞힙니다. 서로를 알게 되는 팀빌딩 게임입니다.", place:"실내", mins:20, type:"tmi"},
-  {id:"speed-body", best:4, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
+  {id:"liar", best:4, isNew:true, kind:"휴대폰 참여", name:"라이어 게임", desc:"휴대폰마다 제시어가 몰래 뜨고 라이어 한 명만 제시어를 모릅니다. 돌아가며 한 마디씩 설명한 뒤 휴대폰 투표로 라이어를 찾습니다.", place:"실내", mins:20, type:"liar"},
+  {id:"speed-body", best:5, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
-  {id:"chosung", best:5, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
+  {id:"chosung", best:6, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
   {id:"headphone", kind:"말과 몸으로", name:"헤드폰 전달 게임", desc:"큰 음악이 나오는 헤드폰을 쓰고 입 모양만으로 단어를 끝까지 전합니다.", place:"실내", mins:15, type:"word", words:PHONE_WORDS, sec:120,
    rule:"첫 사람만 화면을 봅니다. 큰 음악이 나오는 헤드폰을 쓴 다음 사람에게 입 모양으로만 전하고, 마지막 사람이 외친 답이 맞으면 정답을 누릅니다."},
   {id:"one-voice", kind:"말과 몸으로", name:"동시에 한 글자씩", desc:"네 명이 한 글자씩 동시에 외친 단어를 다른 팀이 맞힙니다.", place:"실내", mins:10, type:"word", words:FOUR_WORDS, sec:60,
@@ -1005,8 +1020,8 @@ const R = [
    rule:"양면 색이 다른 판을 바닥에 깔고, 두 팀이 1분 동안 자기 팀 색으로 뒤집습니다. 끝났을 때 자기 색 판이 더 많은 팀이 이깁니다."},
   {id:"jumprope", kind:"몸 쓰는 놀이", name:"단체 줄넘기", desc:"팀 전원이 한 줄에서 가장 많이 넘은 횟수로 겨룹니다.", place:"실외", mins:15, type:"timer", sec:120,
    rule:"팀마다 2분 동안 여러 번 도전하고 가장 많이 이어서 넘은 횟수를 기록합니다. 횟수가 가장 많은 팀이 이깁니다."},
-  {id:"ai-quiz", best:7, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 맞춤 설정에 넣은 우리 회사 문제는 보너스 단계로 나옵니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
-  {id:"wheel", best:6, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
+  {id:"ai-quiz", best:8, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 맞춤 설정에 넣은 우리 회사 문제는 보너스 단계로 나옵니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
+  {id:"wheel", best:7, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
   {id:"race-draw", kind:"추첨과 시상", name:"경주 추첨", desc:"이름이 달린 말이 화면에서 달려 1등이 경품을 받습니다.", place:"실내", mins:10, type:"race"},
   {id:"award-show", kind:"추첨과 시상", name:"종합 시상식", desc:"오늘 모든 종목의 팀 점수를 합산해 순위를 하나씩 공개합니다.", place:"실내·실외", mins:10, type:"award"}
 ];
@@ -1892,6 +1907,138 @@ GAMES.tmi = function(){
   cleanup = () => { dead = true; stopTimer(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
 };
 
+/* 라이어 게임: 진행 노트북이 큰 화면이므로 제시어는 라이어를 공개할 때까지 큰 화면에 띄우지 않는다 */
+const LIAR_TOPICS = {
+  "음식": ["김치찌개","떡볶이","삼겹살","짜장면","초밥","피자","치킨","비빔밥","냉면","라면","햄버거","김밥","갈비탕","마라탕","붕어빵","팥빙수"],
+  "장소": ["놀이공원","도서관","찜질방","공항","병원","캠핑장","노래방","편의점","영화관","수영장","PC방","결혼식장","동물원","헬스장","백화점","지하철역"],
+  "동물": ["펭귄","캥거루","고릴라","코끼리","기린","독수리","거북이","문어","원숭이","토끼","사자","나무늘보","고양이","판다","하마","돌고래"],
+  "직업": ["소방관","요리사","치과의사","마술사","미용사","택배기사","경찰관","사진작가","바리스타","비행기 조종사","아나운서","농부","유튜버","변호사","간호사","운동선수"],
+  "회사 생활": ["주간 회의","회식","연차","법인카드","탕비실","워크숍","야근","보고서","출장","명함","인사평가","엘리베이터","화상 회의","신입사원","점심시간","월급날"],
+  "물건": ["우산","냉장고","안경","칫솔","노트북","선풍기","에어팟","자전거","시계","가위","베개","거울","볼펜","리모컨","텀블러","손전등"]
+};
+const liarTopics = () => (CUST.body && CUST.body.length >= 4) ? Object.assign({[custTag()]: CUST.body}, LIAR_TOPICS) : LIAR_TOPICS;
+GAMES.liar = function(){
+  let cli = null, code = "", base = "", dead = false, beat = null, rn = 0, vn = 100, round = null, cat = Object.keys(liarTopics())[0];
+  const players = new Map();
+  $("g-body").innerHTML = `<p class="g-rule">휴대폰마다 같은 제시어가 뜨고 라이어만 제시어를 모릅니다. 순서대로 제시어를 한 마디씩 설명하고, 토론한 뒤 휴대폰 투표로 라이어를 찾습니다. 라이어가 들키더라도 제시어를 맞히면 라이어가 이깁니다.</p>
+    <div class="lv-join" id="lr-join"><div class="lv-qr" id="lr-qr"></div><div class="lv-info"><div class="g-sub">휴대폰 카메라로 QR을 찍으면 바로 들어옵니다</div><div class="lv-url" id="lr-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="lr-code">-----</b></div></div></div>
+    <div class="lv-bar" id="lr-bar" style="display:none"></div><div class="lv-players" id="lr-players"></div>
+    <div id="lr-setup" style="display:flex;flex-direction:column;align-items:center;gap:12px"><div class="g-btns" id="lr-cats"></div>
+      <div class="lr-opts"><label>라이어 수 <select id="lr-cnt"><option value="1">1명</option><option value="2">2명</option></select></label>
+        <label><input type="checkbox" id="lr-fool"> 바보 라이어 (라이어도 비슷한 다른 제시어를 받아 자기가 라이어인 줄 모릅니다)</label></div></div>
+    <div id="lr-stage" style="display:none;flex-direction:column;align-items:center;gap:16px;width:100%">
+      <div class="g-sub" id="lr-n"></div><div class="g-word" id="lr-title" style="font-size:clamp(30px,4.6vw,60px)"></div>
+      <div class="lr-order" id="lr-order"></div><div class="g-timer" id="lr-timer" style="font-size:56px"></div><div class="vt-cnt" id="lr-cnt2"></div>
+      <div id="lr-res" style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%"></div></div>
+    <div class="g-btns"><button class="g-main" id="lr-go" disabled>라운드 시작</button><button id="lr-talk" style="display:none">토론 3분</button><button class="g-main" id="lr-vote" style="display:none">투표 시작</button><button id="lr-close" style="display:none">투표 마감</button><button class="g-main" id="lr-show" style="display:none">라이어 공개</button><button id="lr-hit" style="display:none">라이어가 제시어를 맞혔다</button><button id="lr-miss" style="display:none">못 맞혔다</button><button id="lr-back" style="display:none">설정으로</button></div>
+    <div class="g-sub" id="lr-msg" style="font-size:15px;min-height:1em"></div>`;
+  const sendTo = (pid, m) => pub(cli, base + "/p/" + pid, m);
+  const all = m => pub(cli, base + "/all", m);
+  const list = () => [...players.values()];
+  const live = p => Date.now() - p.seen < 25000;
+  const msg = t => { $("lr-msg").textContent = t; };
+  const btns = on => ["lr-talk", "lr-vote", "lr-close", "lr-show", "lr-hit", "lr-miss", "lr-back"].forEach(id => { $(id).style.display = on.includes(id) ? "" : "none"; });
+  const renderCats = () => { $("lr-cats").innerHTML = Object.entries(liarTopics()).map(([k, w]) => `<button data-c="${esc(k)}" class="${k === cat ? "g-main" : ""}">${esc(k)} (${w.length})</button>`).join(""); };
+  const renderPlayers = () => {
+    const ps = list();
+    $("lr-players").innerHTML = teams.map((t, k) => { const m = ps.filter(p => p.team === k);
+      return m.length ? `<div><b>${esc(t.name)} ${m.length}명</b>${m.map(p => `<span class="${live(p) ? "" : "off"}">${esc(p.name)}</span>`).join("")}</div>` : ""; }).join("")
+      || `<div class="lv-empty">아직 들어온 사람이 없습니다. 세 명 이상이 필요합니다.</div>`;
+    $("lr-bar").textContent = code ? `참여 코드 ${code} · ${ps.filter(live).length}명 접속 중` : "";
+    $("lr-go").disabled = !cli || ps.filter(live).length < 3;
+    if(round && round.vote && round.vote.open) cnt();
+  };
+  const view = stage => { ["lr-join", "lr-players"].forEach(id => { $(id).style.display = stage ? "none" : ""; }); $("lr-bar").style.display = stage ? "" : "none";
+    $("lr-setup").style.display = stage ? "none" : "flex"; $("lr-stage").style.display = stage ? "flex" : "none"; $("lr-go").style.display = stage ? "none" : ""; if(!stage) btns([]); };
+  const cardFor = p => { const liar = round.liars.includes(p.pid);
+    return {t: "lcard", n: round.n, cat: round.cat, word: liar ? (round.fool ? round.fake : null) : round.word, liar: liar && !round.fool}; };
+  const cnt = () => { $("lr-cnt2").innerHTML = `<b>${round.vote.votes.size}</b>/ ${round.ps.length}명 투표`; };
+  const startRound = () => {
+    const ps = shuffle(list().filter(live)); if(ps.length < 3) return msg("세 명 이상 접속해야 시작할 수 있습니다.");
+    const words = shuffle(liarTopics()[cat] || []); if(words.length < 2) return msg("이 주제에는 제시어가 모자랍니다.");
+    const nl = Math.min(+$("lr-cnt").value || 1, ps.length - 2);
+    msg(""); rn++; stopTimer();
+    round = {n: rn, cat, word: words[0], fake: words[1], fool: $("lr-fool").checked, ps: ps.map(p => ({pid: p.pid, name: p.name, team: (teams[p.team] || {}).name || ""})),
+      liars: shuffle(ps).slice(0, nl).map(p => p.pid), vote: null};
+    view(true); $("lr-n").textContent = `${rn}라운드 · 주제 ${cat}${nl > 1 ? " · 라이어 " + nl + "명" : ""}${round.fool ? " · 바보 라이어" : ""}`;
+    $("lr-title").textContent = "휴대폰에서 제시어를 확인하십시오";
+    $("lr-order").innerHTML = round.ps.map((p, i) => `<span><b>${i + 1}</b>${esc(p.name)}</span>`).join("");
+    $("lr-timer").textContent = ""; $("lr-cnt2").innerHTML = ""; $("lr-res").innerHTML = `<p class="g-rule">위 순서대로 제시어를 한 마디씩 설명합니다. 한 바퀴 돈 뒤 토론하고 투표하십시오.</p>`;
+    btns(["lr-talk", "lr-vote"]);
+    round.ps.forEach(p => sendTo(p.pid, cardFor(p)));
+    list().filter(p => !round.ps.some(x => x.pid === p.pid)).forEach(p => sendTo(p.pid, {t: "lwait"}));
+  };
+  const startVote = () => { if(!round) return; stopTimer(); vn++;
+    round.vote = {n: vn, votes: new Map(), open: true};
+    $("lr-title").textContent = "라이어는 누구일까요?"; $("lr-res").innerHTML = `<p class="g-rule">휴대폰에서 라이어라고 생각하는 사람을 고르십시오.</p>`; $("lr-timer").textContent = "";
+    all({t: "poll", n: vn, kind: "peer", label: "라이어 찾기", text: "라이어는 누구일까요?", peers: round.ps});
+    btns(["lr-close"]); cnt(); };
+  const closeVote = () => { const v = round && round.vote; if(!v || !v.open) return; v.open = false; all({t: "pclose", n: v.n});
+    const c = new Map(); v.votes.forEach(x => c.set(x, (c.get(x) || 0) + 1));
+    const rows = round.ps.map(p => ({...p, v: c.get(p.pid) || 0})).sort((a, b) => b.v - a.v), max = rows.length ? rows[0].v : 0;
+    round.top = max ? rows.filter(r => r.v === max) : [];
+    $("lr-title").textContent = round.top.length === 1 ? `가장 많이 지목된 사람은 ${round.top[0].name}` : round.top.length ? "표가 같습니다" : "투표한 사람이 없습니다";
+    $("lr-res").innerHTML = `<div class="vt-bars">${rows.filter(r => r.v).map(r => `<div class="${r.v === max ? "top" : ""}"><span>${esc(r.name)}</span><i style="width:${Math.round(r.v / max * 100)}%"></i><em>${r.v}표</em></div>`).join("")}</div>`;
+    btns(["lr-show"]); };
+  const reveal = () => { if(!round) return;
+    const ln = round.ps.filter(p => round.liars.includes(p.pid)), caught = round.top && round.top.length === 1 && round.liars.includes(round.top[0].pid);
+    round.caught = caught;
+    $("lr-title").textContent = "라이어는"; $("lr-order").innerHTML = ""; $("lr-cnt2").innerHTML = "";
+    $("lr-res").innerHTML = `<div class="lr-big">${ln.map(p => esc(p.name)).join(", ")}</div><div class="g-sub">제시어 <b style="color:var(--white);font-size:34px">${esc(round.word)}</b>${round.fool ? ` · 라이어가 받은 말 <b style="color:var(--white)">${esc(round.fake)}</b>` : ""}</div>
+      <div class="g-sub" style="font-size:24px">${caught ? "라이어를 찾았습니다. 라이어가 제시어를 맞히면 라이어가 이깁니다." : "라이어를 찾지 못했습니다. 라이어 승리!"}</div>`;
+    all({t: "lres", n: round.n, liars: ln.map(p => p.name), word: round.word, result: caught ? "" : "라이어 승리!"});
+    btns(caught && !round.fool ? ["lr-hit", "lr-miss"] : ["lr-back"]); $("lr-go").style.display = ""; $("lr-go").textContent = "다음 라운드";
+    if(caught && round.fool) finish(false); };
+  const finish = hit => { const r = hit ? "라이어가 제시어를 맞혀 라이어 승리!" : "시민 승리!";
+    $("lr-res").insertAdjacentHTML("beforeend", `<div class="lr-big" style="font-size:clamp(34px,5vw,64px);color:var(--mint)">${r}</div>`);
+    all({t: "lres", n: round.n, liars: round.ps.filter(p => round.liars.includes(p.pid)).map(p => p.name), word: round.word, result: r}); btns(["lr-back"]); };
+  const onMsg = (topic, buf) => {
+    if(dead) return;
+    const m = parseMsg(buf); if(!m || !okPid(m.pid)) return;
+    const pid = m.pid, p0 = players.get(pid);
+    if(p0) p0.seen = Date.now();
+    if(m.t === "hi"){
+      sendTo(pid, {t: "hello", title: custLabel() || "가인지캠퍼스 팀플레이", teams: teams.map(t => t.name)});
+    } else if(m.t === "join"){
+      const name = clean(m.name).slice(0, 12) || "참가자";
+      const team = Math.min(Math.max(0, Math.floor(+m.team) || 0), teams.length - 1);
+      const p = p0 || {pid};
+      Object.assign(p, {name, team, seen: Date.now()}); players.set(pid, p);
+      sendTo(pid, {t: "joined", name, team: teams[team].name, score: null, vote: true});
+      if(round && round.ps.some(x => x.pid === pid)){ sendTo(pid, cardFor(p)); if(round.vote && round.vote.open && !round.vote.votes.has(pid)) sendTo(pid, {t: "poll", n: round.vote.n, kind: "peer", label: "라이어 찾기", text: "라이어는 누구일까요?", peers: round.ps}); }
+      else if(round) sendTo(pid, {t: "lwait"});
+      renderPlayers();
+    } else if(m.t === "vote" && p0){
+      const v = round && round.vote; if(!v || !v.open || m.n !== v.n || v.votes.has(pid) || !round.ps.some(x => x.pid === pid)) return;
+      if(m.v === pid || !round.ps.some(x => x.pid === m.v)) return;
+      v.votes.set(pid, m.v); sendTo(pid, {t: "voted", n: v.n}); cnt();
+      if(v.votes.size >= round.ps.length) closeVote();
+    }
+  };
+  const fail = t => { if(!dead) $("lr-url").textContent = t; };
+  const start = async () => {
+    try { await Promise.all([loadJS(LIBS.mqtt), loadJS(LIBS.qr)]); }
+    catch(e){ return fail("연결 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 여십시오."); }
+    if(dead) return;
+    code = newCode(); base = TOPIC + code;
+    relayConnect(c => {
+      if(dead){ c.end(true); return; }
+      cli = c; c.on("message", onMsg); c.subscribe(base + "/up", {qos: 1});
+      const url = location.origin + location.pathname + "#join=" + code;
+      $("lr-url").textContent = url.replace(/^https?:\/\//, ""); $("lr-code").textContent = code;
+      const qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("lr-qr").innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true});
+      renderPlayers(); beat = setInterval(renderPlayers, 5000);
+    }, () => fail("중계 서버에 연결하지 못했습니다. 회사 와이파이가 막고 있을 수 있습니다. 노트북을 휴대폰 핫스팟에 연결하고 다시 여십시오."));
+  };
+  $("lr-cats").onclick = e => { const b = e.target.closest("button[data-c]"); if(!b) return; cat = b.dataset.c; renderCats(); };
+  $("lr-go").onclick = startRound; $("lr-vote").onclick = startVote; $("lr-close").onclick = closeVote; $("lr-show").onclick = reveal;
+  $("lr-talk").onclick = () => runTimer(180, $("lr-timer"), () => { $("lr-timer").textContent = "토론 끝! 투표하십시오"; });
+  $("lr-hit").onclick = () => finish(true); $("lr-miss").onclick = () => finish(false);
+  $("lr-back").onclick = () => { round = null; stopTimer(); view(false); $("lr-go").textContent = "라운드 시작"; all({t: "pidle"}); renderPlayers(); };
+  renderCats(); renderPlayers(); start();
+  cleanup = () => { dead = true; stopTimer(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
+};
+
 /* 참가자 휴대폰 화면: 주소 끝이 #join=코드 이면 이 화면만 보인다 */
 function phoneBoot(code){
   document.body.classList.add("phone"); document.title = "팀플레이 참여";
@@ -1949,7 +2096,7 @@ function phoneBoot(code){
         $("ph-mc").onclick = e => { const b = e.target.closest("button[data-v]"); if(b) vote(+b.dataset.v); };
       } else if(k === "peer"){
         const ps = (Array.isArray(m.peers) ? m.peers : []).filter(p => p && p.pid !== pid);
-        view(`<p class="ph-n">올해의 동료상</p><p class="ph-q">${esc(m.text)}</p>${ps.length > 6 ? `<input class="ph-in" id="ph-find" placeholder="이름 찾기" autocomplete="off" style="font-size:17px;padding:10px">` : ""}<div class="ph-peers" id="ph-peers">${ps.map(p => `<button data-v="${esc(p.pid)}" data-n="${esc(p.name)}">${esc(p.name)}<small>${esc(p.team || "")}</small></button>`).join("")}</div><p class="ph-sm">나 자신은 고를 수 없습니다. 한 번만 고릅니다.</p>`, "q");
+        view(`<p class="ph-n">${esc(m.label || "올해의 동료상")}</p><p class="ph-q">${esc(m.text)}</p>${ps.length > 6 ? `<input class="ph-in" id="ph-find" placeholder="이름 찾기" autocomplete="off" style="font-size:17px;padding:10px">` : ""}<div class="ph-peers" id="ph-peers">${ps.map(p => `<button data-v="${esc(p.pid)}" data-n="${esc(p.name)}">${esc(p.name)}<small>${esc(p.team || "")}</small></button>`).join("")}</div><p class="ph-sm">나 자신은 고를 수 없습니다. 한 번만 고릅니다.</p>`, "q");
         $("ph-peers").onclick = e => { const b = e.target.closest("button[data-v]"); if(b && confirm(b.dataset.n + "에게 투표할까요?")) vote(b.dataset.v); };
         if($("ph-find")) $("ph-find").oninput = () => { const t = $("ph-find").value.trim(); [...$("ph-peers").children].forEach(b => { b.style.display = !t || b.dataset.n.includes(t) ? "" : "none"; }); };
       } else {
@@ -1971,6 +2118,17 @@ function phoneBoot(code){
       if(tmiN === m.n) return; 
       view(`<p class="ph-n">TMI 보내기</p><p class="ph-q">${esc(m.text)}</p><textarea class="ph-in" id="ph-tmi" maxlength="80" rows="3" placeholder="예: 고등학교 때 육상 선수였습니다" style="text-align:left;font-size:18px;resize:none"></textarea><button class="ph-btn" id="ph-tsend">보내기</button><p class="ph-sm">이름과 함께 진행자 노트북에만 갑니다. 퀴즈 때 이름 없이 큰 화면에 뜹니다.</p>`, "q");
       $("ph-tsend").onclick = () => { const v = $("ph-tmi").value.trim(); if(!v) return; tmiN = m.n; up({t: "tmi", n: m.n, v: v.slice(0, 80)}); view(`<p class="ph-ok">TMI를 보냈습니다</p><p class="ph-msg">퀴즈가 시작되면 여기에 보기가 뜹니다.</p>`, "in"); };
+    } else if(m.t === "lcard"){
+      poll = null; let open = false;
+      const face = () => m.liar ? `<small>주제 ${esc(m.cat)}</small><b>당신은 라이어입니다</b><small>들키지 않게 설명하십시오</small>` : `<small>주제 ${esc(m.cat)} · 제시어</small><b>${esc(m.word || "")}</b>`;
+      view(`<p class="ph-n">${m.n}라운드</p><div class="ph-card hid" id="ph-card"><b>눌러서 제시어 보기</b><small>옆 사람에게 보이지 않게 하십시오</small></div><p class="ph-sm">다시 누르면 가려집니다. 큰 화면의 순서대로 한 마디씩 설명하십시오.</p>`, "in");
+      $("ph-card").onclick = () => { open = !open; const c = $("ph-card"); c.className = "ph-card" + (open ? (m.liar ? " liar" : "") : " hid");
+        c.innerHTML = open ? face() : `<b>눌러서 제시어 보기</b><small>옆 사람에게 보이지 않게 하십시오</small>`; };
+    } else if(m.t === "lwait"){
+      view(`<p class="ph-msg">이번 라운드가 진행 중입니다. 다음 라운드부터 함께합니다.</p>`, "in");
+    } else if(m.t === "lres"){
+      poll = null;
+      view(`<p class="ph-msg">라이어는</p><p class="ph-big ok" style="font-size:36px">${(m.liars || []).map(esc).join(", ")}</p><p class="ph-msg">제시어 ${esc(m.word || "")}</p>${m.result ? `<p class="ph-ok">${esc(m.result)}</p>` : ""}`, "res");
     } else if(m.t === "tmigot"){
       /* 진행 화면이 TMI를 받았다 */
     } else if(m.t === "res" && m.own){
