@@ -497,9 +497,10 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
             <label>행사 이름<input id="cu-event" maxlength="30" placeholder="예: 2026 송년회"></label>
             <label class="wide">초성 퀴즈 문제 <small>한 줄에 하나씩 "정답 / 힌트"로 적습니다. 힌트는 빼도 됩니다.</small><textarea id="cu-cho" rows="5" placeholder="핵심가치 / 우리 회사가 가장 중요하게 여기는 행동 기준&#10;탕비실 / 커피와 간식이 있는 곳"></textarea></label>
             <label class="wide">OX 문제 <small>한 줄에 하나씩 "문장 / O 또는 X / 해설"로 적습니다.</small><textarea id="cu-ox" rows="4" placeholder="주간 회의는 월요일 아침에 한다 / O / 매주 월요일 9시에 모입니다"></textarea></label>
+            <label class="wide">4지선다 문제 <small>한 줄에 하나씩 "문제 / 정답 / 오답 / 오답 / 오답 / 해설"로 적습니다. 해설은 빼도 됩니다. 보기 순서는 화면에서 섞입니다.</small><textarea id="cu-mc" rows="4" placeholder="우리 회사가 세워진 해는? / 2015년 / 2010년 / 2018년 / 2020년 / 올해로 11년째입니다"></textarea></label>
             <label class="wide">몸으로 설명할 단어 <small>한 줄에 하나씩 적거나 쉼표로 나눕니다.</small><textarea id="cu-body" rows="3" placeholder="주간 회의, 법인카드 결제, 회식 건배사"></textarea></label>
             <div class="cust-btns"><button class="pri" id="cu-save">저장하고 게임에 넣기</button><button id="cu-sample">예시로 채우기</button><button id="cu-clear">모두 비우기</button><span id="cu-msg"></span></div>
-            <p class="cust-note">회사 이름과 행사 이름은 진행 화면 위쪽에 뜹니다. 넣은 문제는 초성 퀴즈, OX 서바이벌, 몸으로 설명하기, 휴대폰 참여 퀴즈에 회사 이름 묶음으로 들어갑니다. 입력한 내용은 이 노트북의 브라우저에만 저장됩니다.</p>
+            <p class="cust-note">회사 이름과 행사 이름은 진행 화면 위쪽에 뜹니다. 넣은 문제는 초성 퀴즈, OX 서바이벌, AI 지식 테스트, 몸으로 설명하기, 휴대폰 참여 퀴즈에 회사 이름 묶음으로 들어갑니다. 입력한 내용은 이 노트북의 브라우저에만 저장됩니다.</p>
           </div>
         </details>
         <div class="rec-tabs" id="rec-tabs"></div>
@@ -944,7 +945,7 @@ const OX_LEVELS = [
 
 const REC_KINDS = ["전체","휴대폰 참여","말과 몸으로","화면으로","몸 쓰는 놀이","추첨과 시상"];
 const R = [
-  {id:"live-quiz", best:1, isNew:true, kind:"휴대폰 참여", name:"휴대폰 참여 퀴즈", desc:"참가자가 QR로 들어와 각자 휴대폰으로 OX, AI 지식 4지선다, 초성 문제를 풉니다. 맞힌 사람과 순위가 큰 화면에 바로 뜹니다.", place:"실내", mins:20, type:"live"},
+  {id:"live-quiz", best:1, isNew:true, kind:"휴대폰 참여", name:"휴대폰 참여 퀴즈", desc:"참가자가 QR로 들어와 각자 휴대폰으로 OX, 4지선다(AI 지식, 우리 회사 문제), 초성 문제를 풉니다. 맞힌 사람과 순위가 큰 화면에 바로 뜹니다.", place:"실내", mins:20, type:"live"},
   {id:"speed-body", best:2, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
   {id:"chosung", best:3, orig:true, kind:"말과 몸으로", name:"가인지 초성 퀴즈", desc:"가인지가 직접 만든 문제로 초성을 보고 팀이 먼저 외칩니다. 가인지 경영, OKR, 마케팅, 고객경험 용어와 회사 생활 단어 다섯 묶음입니다.", place:"실내", mins:15, type:"cho"},
@@ -965,7 +966,7 @@ const R = [
    rule:"양면 색이 다른 판을 바닥에 깔고, 두 팀이 1분 동안 자기 팀 색으로 뒤집습니다. 끝났을 때 자기 색 판이 더 많은 팀이 이깁니다."},
   {id:"jumprope", kind:"몸 쓰는 놀이", name:"단체 줄넘기", desc:"팀 전원이 한 줄에서 가장 많이 넘은 횟수로 겨룹니다.", place:"실외", mins:15, type:"timer", sec:120,
    rule:"팀마다 2분 동안 여러 번 도전하고 가장 많이 이어서 넘은 횟수를 기록합니다. 횟수가 가장 많은 팀이 이깁니다."},
-  {id:"ai-quiz", best:5, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
+  {id:"ai-quiz", best:5, isNew:true, kind:"화면으로", name:"AI 지식 테스트", desc:"생성형 AI 기본 용어부터 업무 활용, AI 역사까지 4지선다 24문제로 팀 대결을 합니다. 맞춤 설정에 넣은 우리 회사 문제는 보너스 단계로 나옵니다. 정답을 공개하면 해설이 함께 나와 사내 AI 교육의 시작으로도 씁니다.", place:"실내", mins:20, type:"aiq"},
   {id:"wheel", best:4, kind:"추첨과 시상", name:"돌림판 경품 추첨", desc:"큰 화면의 돌림판으로 경품 당첨자를 뽑습니다.", place:"실내", mins:10, type:"wheel"},
   {id:"race-draw", kind:"추첨과 시상", name:"경주 추첨", desc:"이름이 달린 말이 화면에서 달려 1등이 경품을 받습니다.", place:"실내", mins:10, type:"race"},
   {id:"award-show", kind:"추첨과 시상", name:"종합 시상식", desc:"오늘 모든 종목의 팀 점수를 합산해 순위를 하나씩 공개합니다.", place:"실내·실외", mins:10, type:"award"}
@@ -1154,25 +1155,26 @@ const GAMES = {
     $("p-reset").onclick = () => { stopTimer(); $("p-timer").classList.remove("end"); $("p-timer").textContent = g.sec; };
   },
   aiq(){
+    const LV = mcLevels();
     let lv = 0, qs = [], i = 0, cur = null, total = 0, shown = false;
-    $("g-body").innerHTML = `<p class="g-rule">팀별로 상의해 A, B, C, D 가운데 답을 정하고 손가락이나 종이로 동시에 듭니다. 정답을 공개하면 맞힌 팀에 아래 점수판으로 점수를 더하십시오. 참가자가 각자 휴대폰으로 풀게 하려면 "휴대폰 참여 퀴즈"에서 AI 지식 4지선다를 고르십시오.</p>
-      <div class="g-btns" id="aq-lv">${AI_LEVELS.map((L,k) => `<button data-l="${k}">${L.name} (${L.q.length})</button>`).join("")}</div>
+    $("g-body").innerHTML = `<p class="g-rule">팀별로 상의해 A, B, C, D 가운데 답을 정하고 손가락이나 종이로 동시에 듭니다. 정답을 공개하면 맞힌 팀에 아래 점수판으로 점수를 더하십시오. 참가자가 각자 휴대폰으로 풀게 하려면 "휴대폰 참여 퀴즈"에서 4지선다 퀴즈를 고르십시오.</p>
+      <div class="g-btns" id="aq-lv">${LV.map((L,k) => `<button data-l="${k}">${L.name} (${L.q.length})</button>`).join("")}</div>
       <div class="g-sub" id="aq-n"></div><div class="g-word" id="aq-q" style="font-size:clamp(26px,3.6vw,48px);max-width:1040px"></div>
       <div class="aq-grid" id="aq-c"></div><div class="g-timer" id="aq-t" style="font-size:44px">20</div><div class="g-sub" id="aq-e" style="max-width:900px">&nbsp;</div>
       <div class="g-btns"><button id="aq-show">정답 공개</button><button class="g-main" id="aq-next">다음 문제</button></div>`;
     const mark = () => [...$("aq-lv").children].forEach(b => b.classList.toggle("g-main", +b.dataset.l === lv));
-    const go = k => { lv = k; qs = shuffle(AI_LEVELS[k].q); i = 0; mark(); };
+    const go = k => { lv = k; qs = shuffle(LV[k].q); i = 0; mark(); };
     const reveal = () => { if(!cur || shown) return; shown = true; stopTimer();
       [...$("aq-c").children].forEach((d,k) => d.classList.add(cur.opts[k] === cur.ans ? "ok" : "no")); $("aq-e").textContent = cur.ex; };
     const next = () => {
       if(i >= qs.length){
-        if(lv + 1 < AI_LEVELS.length) go(lv + 1);
+        if(lv + 1 < LV.length) go(lv + 1);
         else { stopTimer(); cur = null; $("aq-n").textContent = `${total}문제를 모두 냈습니다`; $("aq-q").textContent = "점수가 가장 높은 팀이 AI 지식왕입니다"; $("aq-c").innerHTML = ""; $("aq-t").innerHTML = "&nbsp;";
           $("aq-e").textContent = "다시 하려면 위에서 1단계 입문을 누르십시오."; $("aq-show").disabled = true; $("aq-next").disabled = true; return; }
       }
       const q = qs[i++]; total++; shown = false; cur = {ans:q[1][0], opts:shuffle(q[1]), ex:q[2]};
       $("aq-show").disabled = false; $("aq-next").disabled = false;
-      $("aq-n").textContent = `${AI_LEVELS[lv].name} · ${i}/${qs.length} · 전체 ${total}번 문제`; $("aq-q").textContent = q[0];
+      $("aq-n").textContent = `${LV[lv].name} · ${i}/${qs.length} · 전체 ${total}번 문제`; $("aq-q").textContent = q[0];
       $("aq-c").innerHTML = cur.opts.map((o,k) => `<div><b>${"ABCD"[k]}</b><span>${esc(o)}</span></div>`).join(""); $("aq-e").innerHTML = "&nbsp;";
       runTimer(20, $("aq-t")); };
     $("aq-lv").onclick = e => { const k = e.target.dataset.l; if(k === undefined) return; if(+k === 0) total = 0; go(+k); next(); };
@@ -1343,33 +1345,40 @@ function parseCust(raw){
     const v = /^(o|ㅇ|참|맞)/i.test(a) ? true : /^(x|거짓|틀)/i.test(a) ? false : null;
     if(!s || v === null){ bad.push(l); return null; } return [s, v, e];
   }).filter(Boolean);
+  const mc = splitLines(raw.mc).map(l => {
+    const [qq, ...rest] = l.split("/").map(clean); const op = rest.slice(0, 4), e = rest[4] || "";
+    if(!qq || op.length < 4 || op.some(x => !x) || new Set(op).size < 4){ bad.push(l); return null; } return [qq, op, e];
+  }).filter(Boolean);
   const body = splitLines(raw.body).flatMap(l => l.split(",")).map(clean).filter(Boolean);
-  return {company: clean(raw.company).slice(0, 20), event: clean(raw.event).slice(0, 30), cho, ox, body, bad};
+  return {company: clean(raw.company).slice(0, 20), event: clean(raw.event).slice(0, 30), cho, ox, mc, body, bad};
 }
 const choSets = () => (CUST.cho && CUST.cho.length) ? Object.assign({[custTag() + " 문제"]: CUST.cho}, CHO_SETS) : CHO_SETS;
 const oxLevels = () => (CUST.ox && CUST.ox.length) ? [...OX_LEVELS, {name: "보너스 · " + custTag(), q: CUST.ox}] : OX_LEVELS;
+const custMc = () => (CUST.mc && CUST.mc.length) ? {name: custTag() + " 문제", q: CUST.mc} : null;
+const mcLevels = () => custMc() ? [...AI_LEVELS, Object.assign({}, custMc(), {name: "보너스 · " + custTag()})] : AI_LEVELS;
 const bodyTopics = () => (CUST.body && CUST.body.length) ? Object.assign({[custTag()]: CUST.body}, BODY_TOPICS) : BODY_TOPICS;
 function custSummary(msg){
-  const c = (CUST.cho || []).length, o = (CUST.ox || []).length, b = (CUST.body || []).length;
-  $("cu-sum").textContent = (c + o + b) ? `${custTag()} 문제 ${c + o + b}개가 들어가 있습니다. 초성 ${c}, OX ${o}, 몸으로 ${b}`
-    : "회사 이름과 사내 용어를 넣으면 초성 퀴즈, OX, 몸으로 설명하기, 휴대폰 퀴즈에 우리 회사 문제가 나옵니다.";
+  const c = (CUST.cho || []).length, o = (CUST.ox || []).length, m = (CUST.mc || []).length, b = (CUST.body || []).length;
+  $("cu-sum").textContent = (c + o + m + b) ? `${custTag()} 문제 ${c + o + m + b}개가 들어가 있습니다. 초성 ${c}, OX ${o}, 4지선다 ${m}, 몸으로 ${b}`
+    : "회사 이름과 사내 용어를 넣으면 초성 퀴즈, OX, 4지선다, 몸으로 설명하기, 휴대폰 퀴즈에 우리 회사 문제가 나옵니다.";
   if(msg !== undefined) $("cu-msg").textContent = msg;
 }
 function fillCust(c){
   const r = c.raw || {};
   $("cu-company").value = c.company || ""; $("cu-event").value = c.event || "";
-  $("cu-cho").value = r.cho || ""; $("cu-ox").value = r.ox || ""; $("cu-body").value = r.body || "";
+  $("cu-cho").value = r.cho || ""; $("cu-ox").value = r.ox || ""; $("cu-mc").value = r.mc || ""; $("cu-body").value = r.body || "";
 }
 function saveCust(){
-  const raw = {company: $("cu-company").value, event: $("cu-event").value, cho: $("cu-cho").value, ox: $("cu-ox").value, body: $("cu-body").value};
+  const raw = {company: $("cu-company").value, event: $("cu-event").value, cho: $("cu-cho").value, ox: $("cu-ox").value, mc: $("cu-mc").value, body: $("cu-body").value};
   const p = parseCust(raw);
-  CUST = {company: p.company, event: p.event, cho: p.cho, ox: p.ox, body: p.body, raw: {cho: raw.cho, ox: raw.ox, body: raw.body}};
+  CUST = {company: p.company, event: p.event, cho: p.cho, ox: p.ox, mc: p.mc, body: p.body, raw: {cho: raw.cho, ox: raw.ox, mc: raw.mc, body: raw.body}};
   try { localStorage.setItem(CUST_KEY, JSON.stringify(CUST)); } catch(e){}
-  custSummary(p.bad.length ? `저장했습니다. OX ${p.bad.length}줄은 O 또는 X를 찾지 못해 뺐습니다.` : "저장했습니다. 게임을 열면 바로 나옵니다.");
+  custSummary(p.bad.length ? `저장했습니다. 형식이 맞지 않는 ${p.bad.length}줄은 뺐습니다: ${p.bad.slice(0, 2).map(l => "\"" + l.slice(0, 18) + (l.length > 18 ? "…" : "") + "\"").join(", ")}. OX는 O 또는 X, 4지선다는 정답 하나와 서로 다른 오답 셋이 있어야 합니다.` : "저장했습니다. 게임을 열면 바로 나옵니다.");
 }
 const CUST_SAMPLE = {company: "가나다상사", event: "2026 송년회", raw: {
   cho: "핵심가치 / 우리 회사가 가장 중요하게 여기는 행동 기준\n주간 회의 / 매주 월요일 아침에 하는 회의\n탕비실 / 커피와 간식이 있는 곳\n법인카드 / 회사 비용을 낼 때 쓰는 카드\n분기 워크숍 / 석 달에 한 번 모이는 자리\n신입사원 / 올해 새로 들어온 동료\n연차 / 쉬고 싶을 때 쓰는 휴가",
   ox: "우리 회사 탕비실에는 커피 머신이 있다 / O / 예시 문제입니다. 우리 회사 사실로 바꾸십시오.\n주간 회의는 금요일 오후에 한다 / X / 예시 문제입니다. 월요일 아침에 합니다.\n올해 우리 회사에 새로 들어온 사람은 10명이 넘는다 / O / 예시 문제입니다.",
+  mc: "가나다상사의 핵심가치가 아닌 것은? / 빠른 보고 / 고객 우선 / 정직 / 함께 성장 / 예시 문제입니다. 우리 회사 핵심가치로 바꾸십시오.\n우리 회사 탕비실에 없는 것은? / 안마의자 / 커피 머신 / 정수기 / 과자 바구니 / 예시 문제입니다.\n올해 송년회 장소는 어디일까요? / 본사 대회의실 / 한강 유람선 / 제주도 리조트 / 회사 옥상 / 예시 문제입니다.",
   body: "주간 회의, 법인카드 결제, 회식 건배사, 탕비실 커피 타기, 엘리베이터 인사, 연차 신청"}};
 function initCust(){
   if(!$("cust")) return;
@@ -1415,7 +1424,7 @@ GAMES.live = function(){
   $("g-body").innerHTML = `<p class="g-rule">참가자가 각자 휴대폰으로 답합니다. 맞히면 100점이고 빨리 맞힐수록 최대 50점을 더 받습니다. 마지막에 팀별 평균 점수로 팀 점수판에 3, 2, 1점을 더합니다.</p>
     <div class="lv-join" id="lv-join"><div class="lv-qr" id="lv-qr"></div><div class="lv-info"><div class="g-sub">휴대폰 카메라로 QR을 찍으면 바로 들어옵니다</div><div class="lv-url" id="lv-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="lv-code">-----</b></div></div></div>
     <div class="lv-bar" id="lv-bar" style="display:none"></div><div class="lv-players" id="lv-players"></div>
-    <div id="lv-setup"><div class="g-btns" id="lv-mode"><button data-m="ox">OX 퀴즈</button><button data-m="mc">AI 지식 4지선다</button><button data-m="cho">초성 퀴즈</button></div><div class="g-btns" id="lv-sets" style="margin-top:10px"></div></div>
+    <div id="lv-setup"><div class="g-btns" id="lv-mode"><button data-m="ox">OX 퀴즈</button><button data-m="mc">4지선다 퀴즈</button><button data-m="cho">초성 퀴즈</button></div><div class="g-btns" id="lv-sets" style="margin-top:10px"></div></div>
     <div id="lv-stage" style="display:none;flex-direction:column;align-items:center;gap:12px"><div class="g-sub" id="lv-n"></div><div class="g-word" id="lv-q" style="font-size:clamp(30px,5vw,64px)"></div><div class="aq-grid" id="lv-c"></div><div class="g-rule" id="lv-h"></div><div class="g-timer" id="lv-timer"></div><div class="g-sub" id="lv-cnt"></div><div class="g-sub" id="lv-a" style="font-size:30px;font-weight:800;color:var(--lime)"></div><div class="rlist" id="lv-top"></div></div>
     <div class="g-btns"><button class="g-main" id="lv-go" disabled>첫 문제 내기</button><button id="lv-hint" style="display:none">힌트 보기</button><button id="lv-lock" disabled>마감</button><button id="lv-rank" disabled>전체 순위</button><button id="lv-team" disabled>팀 점수에 반영</button><button id="lv-lobby" style="display:none">참여 화면, 문제 종류</button></div>`;
   const sendTo = (pid, m) => pub(cli, base + "/p/" + pid, m);
@@ -1424,7 +1433,7 @@ GAMES.live = function(){
   const ranked = () => list().sort((a, b) => b.score - a.score);
   const live = p => Date.now() - p.seen < 25000;
   const sets = () => mode === "ox" ? [{name: "쉬움부터 순서대로", q: null}, ...oxLevels()]
-    : mode === "mc" ? [{name: "입문부터 순서대로", q: null}, ...AI_LEVELS]
+    : mode === "mc" ? [{name: "AI 입문부터 순서대로", q: null}, ...(custMc() ? [custMc()] : []), ...AI_LEVELS.map(L => ({name: "AI " + L.name, q: L.q}))]
     : Object.entries(choSets()).map(([name, q]) => ({name, q}));
   const makeDeck = () => { const s = sets()[setIdx]; if(s.q) return shuffle(s.q); return (mode === "ox" ? oxLevels() : AI_LEVELS).flatMap(L => shuffle(L.q)); };
   const qText = () => mode === "cho" ? toCho(q[0]) : q[0];
