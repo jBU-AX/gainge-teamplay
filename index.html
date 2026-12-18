@@ -488,6 +488,17 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
 .ph-stakes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .ph-stakes button{padding:12px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.35);color:var(--white);font-weight:800;font-size:16px}
 .ph-stakes button.on{background:var(--lime);color:var(--deepblue);border-color:var(--lime)}
+.bg-now{font-size:clamp(60px,10vw,140px);font-weight:900;color:var(--lime);letter-spacing:-0.03em;line-height:1.05;min-height:1.1em;animation:whpop .4s ease-out}
+.bg-called{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1100px}
+.bg-called span{background:rgba(255,255,255,.1);padding:5px 12px;border-radius:999px;font-size:16px;font-weight:600}
+.bg-called span:first-child{background:var(--sky);color:var(--deepblue)}
+.ph-bingo{display:grid;gap:5px}
+.ph-bingo button{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.1);color:var(--white);font-size:13px;font-weight:800;line-height:1.15;padding:2px;word-break:keep-all;border:2px solid transparent}
+.ph-bingo button.called{border-color:var(--sky)}
+.ph-bingo button.on{background:var(--lime);color:var(--deepblue);border-color:var(--lime)}
+.ph-bingo button.free{background:var(--sky);color:var(--deepblue)}
+.ph-now{font-size:15px;color:var(--sky)}
+.ph-now b{font-size:24px;color:var(--lime);margin-left:6px}
 #lv-c{margin:4px 0}
 #lv-c:empty{display:none}
 .ph-big{font-size:44px;font-weight:900}
@@ -526,7 +537,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
           <div class="tag">A · 직접 진행</div>
           <h2>레크리에이션 이용권</h2>
           <div class="who">담당자가 노트북 한 대로 바로 진행합니다. 상담이 필요 없습니다.</div>
-          <ul><li>게임 22종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈, 라이어 게임, 숫자 배팅</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
+          <ul><li>게임 23종과 팀 점수판, 종합 시상식</li><li>참가자 휴대폰으로 함께 푸는 실시간 퀴즈와 투표, 올해의 동료상, TMI 퀴즈, 라이어 게임, 숫자 배팅, 빙고</li><li>우리 회사 문제와 행사 이름 넣기</li><li>큰 화면에 규칙과 타이머가 뜹니다</li><li>결제하면 바로 실행합니다</li></ul>
           <div class="pr"><div><b>59,000원</b><small>한 행사 이용권 (예시)</small></div><a class="go2" href="#recreation">레크리에이션 바로 쓰기</a></div>
         </div>
         <div class="path svc">
@@ -544,7 +555,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
     <div class="zone-head z-self"><div class="wrap"><div class="zh"><span class="zl">A · 직접 진행</span><b>레크리에이션 이용권</b><span class="d">상담 없이 오늘 바로 씁니다</span></div></div></div>
     <section class="rec">
       <div class="wrap">
-        <h2 class="sec-title">이용권 하나로 레크리에이션 22종을 모두 씁니다</h2>
+        <h2 class="sec-title">이용권 하나로 레크리에이션 23종을 모두 씁니다</h2>
         <p class="rec-lead">노트북을 TV나 빔프로젝터에 연결하고 종목의 "바로 실행"을 누르면 진행 화면이 열립니다. 팀 점수는 모든 종목에 이어서 쌓이고, 마지막에 종합 시상식 화면으로 순위를 발표합니다.</p>
         <div class="steps3">
           <div class="step"><div class="n">01</div><b>이용권 받기</b><p>결제하면 바로 모든 종목이 열립니다.</p></div>
@@ -553,7 +564,7 @@ body.phone .phone-app{display:flex !important;flex-direction:column;min-height:1
         </div>
         <div class="pass">
           <div class="pp">59,000원<small>한 행사 이용권 (예시)</small></div>
-          <ul><li>레크리에이션 22종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
+          <ul><li>레크리에이션 23종 전부</li><li>휴대폰으로 모두 참여하는 실시간 퀴즈와 투표</li><li>우리 회사 문제와 행사 이름 넣기</li><li>팀 점수판과 종합 시상식</li></ul>
           <span class="free">시안 기간에는 결제 없이 모두 실행됩니다</span>
         </div>
         <details class="cust" id="cust">
@@ -1016,6 +1027,7 @@ const R = [
   {id:"live-vote", best:2, isNew:true, kind:"휴대폰 참여", name:"실시간 투표와 올해의 동료상", desc:"참가자가 QR로 들어와 휴대폰으로 투표합니다. 올해의 동료상은 3위부터 차례로 공개하고, 선택 투표는 막대그래프로, 한 단어 질문은 워드클라우드로 큰 화면에 뜹니다.", place:"실내", mins:15, type:"vote"},
   {id:"tmi-quiz", best:3, isNew:true, kind:"휴대폰 참여", name:"우리 회사 TMI 퀴즈", desc:"참가자가 휴대폰으로 남들은 모르는 자기 이야기를 하나씩 보냅니다. 큰 화면에 TMI가 뜨면 모두 휴대폰으로 주인공을 맞힙니다. 서로를 알게 되는 팀빌딩 게임입니다.", place:"실내", mins:20, type:"tmi"},
   {id:"liar", best:4, isNew:true, kind:"휴대폰 참여", name:"라이어 게임", desc:"휴대폰마다 제시어가 몰래 뜨고 라이어 한 명만 제시어를 모릅니다. 돌아가며 한 마디씩 설명한 뒤 휴대폰 투표로 라이어를 찾습니다.", place:"실내", mins:20, type:"liar"},
+  {id:"bingo", isNew:true, kind:"휴대폰 참여", name:"회사 빙고", desc:"휴대폰마다 회사 용어로 된 빙고판이 다르게 뜹니다. 진행자가 큰 화면에서 단어를 뽑으면 각자 칸을 눌러 지우고, 목표 줄을 먼저 채운 사람이 빙고를 누릅니다.", place:"실내", mins:20, type:"bingo"},
   {id:"num-bet", isNew:true, kind:"휴대폰 참여", name:"숫자 맞히기 배팅", desc:"\"우리 회사 직원은 몇 명일까요?\" 같은 숫자 문제에 각자 휴대폰으로 답을 적고, 모인 답 가운데 정답에 가장 가까울 것 같은 답에 점수를 겁니다. 몰라도 남의 답에 걸어 이길 수 있습니다.", place:"실내", mins:20, type:"guess"},
   {id:"speed-body", best:5, kind:"말과 몸으로", name:"몸으로 설명하기", desc:"주제를 먼저 고르면 그 주제의 제시어가 나옵니다. 한 사람이 말없이 몸으로 설명하고 팀이 맞힙니다.", place:"실내", mins:15, type:"word", topics:BODY_TOPICS, sec:90,
    rule:"팀마다 주제를 먼저 고르고 시작을 누릅니다. 설명하는 사람만 화면을 보고 말과 소리 없이 몸으로만 설명합니다. 팀이 맞히면 정답, 어려우면 패스를 누릅니다."},
@@ -2210,6 +2222,120 @@ GAMES.guess = function(){
   cleanup = () => { dead = true; stopTimer(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
 };
 
+/* 회사 빙고: 빙고판은 진행 노트북이 만들어 나눠 주고, 빙고 확인도 진행 노트북이 뽑은 단어로 한다 */
+const BINGO_POOLS = {
+  "회사 생활": ["주간 회의","회식","연차","법인카드","탕비실","워크숍","야근","보고서","출장","명함","인사평가","엘리베이터","화상 회의","신입사원","점심시간","월급날","커피","결재","회의록","프린터","택배","사원증","퇴근","출근","메신저","엑셀","발표","칭찬","생일 케이크","단체 사진"],
+  "경영 용어": ["OKR","KPI","핵심가치","비전","미션","고객경험","피드백","원온원","회고","목표","성과","리더십","코칭","위임","협업","몰입","우선순위","실행","데이터","매출","이익","브랜드","마케팅","채용","온보딩","조직문화","팀워크","자율","책임","성장"],
+  "연말과 송년": ["산타","트리","선물","케이크","눈사람","캐럴","송년회","건배","시상식","보너스","달력","새해","해돋이","떡국","세배","연하장","장갑","목도리","핫초코","붕어빵","군고구마","스키","눈싸움","폭죽","카운트다운","다이어리","새해 계획","소원","감사 인사","휴가"]
+};
+const bingoPools = () => { const c = [...new Set([...(CUST.body || []), ...(CUST.cho || []).map(x => x[0])].map(w => String(w).slice(0, 10)))];
+  return c.length >= 9 ? Object.assign({[custTag()]: c}, BINGO_POOLS) : BINGO_POOLS; };
+const bingoLines = (size, ok) => { let n = 0; const at = (r, c) => ok(r * size + c);
+  for(let i = 0; i < size; i++){ if([...Array(size).keys()].every(j => at(i, j))) n++; if([...Array(size).keys()].every(j => at(j, i))) n++; }
+  if([...Array(size).keys()].every(j => at(j, j))) n++; if([...Array(size).keys()].every(j => at(j, size - 1 - j))) n++; return n; };
+GAMES.bingo = function(){
+  let cli = null, code = "", base = "", dead = false, beat = null, auto = null, pool = Object.keys(bingoPools())[0], goal = 3, gn = 0, game = null;
+  const players = new Map();
+  $("g-body").innerHTML = `<p class="g-rule">휴대폰마다 빙고판이 다르게 뜹니다. 큰 화면에 단어가 나오면 자기 판에서 그 칸을 누릅니다. 목표 줄을 먼저 채우고 "빙고!"를 누른 사람부터 순위가 매겨집니다.</p>
+    <div class="lv-join" id="bg-join"><div class="lv-qr" id="bg-qr"></div><div class="lv-info"><div class="g-sub">휴대폰 카메라로 QR을 찍으면 바로 들어옵니다</div><div class="lv-url" id="bg-url">연결을 준비하고 있습니다</div><div class="lv-code">참여 코드 <b id="bg-code">-----</b></div></div></div>
+    <div class="lv-bar" id="bg-bar" style="display:none"></div><div class="lv-players" id="bg-players"></div>
+    <div id="bg-setup" style="display:flex;flex-direction:column;align-items:center;gap:12px"><div class="g-btns" id="bg-pools"></div>
+      <div class="lr-opts"><label>목표 <select id="bg-goal"><option value="1">1줄</option><option value="2">2줄</option><option value="3" selected>3줄</option></select></label><span id="bg-size" class="g-sub" style="font-size:15px"></span></div></div>
+    <div id="bg-stage" style="display:none;flex-direction:column;align-items:center;gap:16px;width:100%">
+      <div class="g-sub" id="bg-n"></div><div class="bg-now" id="bg-now"></div><div class="bg-called" id="bg-called"></div><div class="rlist" id="bg-win"></div></div>
+    <div class="g-btns"><button class="g-main" id="bg-go" disabled>빙고판 나눠 주기</button><button class="g-main" id="bg-draw" style="display:none">단어 뽑기</button><button id="bg-auto" style="display:none">15초마다 자동 뽑기</button><button id="bg-end" style="display:none">새 게임</button></div>
+    <div class="g-sub" id="bg-msg" style="font-size:15px;min-height:1em"></div>`;
+  const sendTo = (pid, m) => pub(cli, base + "/p/" + pid, m);
+  const all = m => pub(cli, base + "/all", m);
+  const list = () => [...players.values()];
+  const live = p => Date.now() - p.seen < 25000;
+  const words = () => [...new Set(bingoPools()[pool] || [])];
+  const sizeOf = n => n >= 24 ? 5 : n >= 16 ? 4 : 3;
+  const renderPools = () => { $("bg-pools").innerHTML = Object.entries(bingoPools()).map(([k, w]) => `<button data-p="${esc(k)}" class="${k === pool ? "g-main" : ""}">${esc(k)} (${w.length})</button>`).join("");
+    const z = sizeOf(words().length); $("bg-size").textContent = `${z} × ${z} 빙고판${z === 5 ? ", 가운데는 무료 칸" : ""}`; };
+  const renderPlayers = () => {
+    const ps = list();
+    $("bg-players").innerHTML = teams.map((t, k) => { const m = ps.filter(p => p.team === k);
+      return m.length ? `<div><b>${esc(t.name)} ${m.length}명</b>${m.map(p => `<span class="${live(p) ? "" : "off"}">${esc(p.name)}</span>`).join("")}</div>` : ""; }).join("")
+      || `<div class="lv-empty">아직 들어온 사람이 없습니다</div>`;
+    $("bg-bar").textContent = code ? `참여 코드 ${code} · ${ps.filter(live).length}명 접속 중` : "";
+    $("bg-go").disabled = !cli || !ps.length;
+  };
+  const view = stage => { ["bg-join", "bg-players", "bg-setup"].forEach(id => { $(id).style.display = stage ? "none" : (id === "bg-setup" ? "flex" : ""); });
+    $("bg-bar").style.display = stage ? "" : "none"; $("bg-stage").style.display = stage ? "flex" : "none"; $("bg-go").style.display = stage ? "none" : "";
+    ["bg-draw", "bg-auto", "bg-end"].forEach(id => { $(id).style.display = stage ? "" : "none"; }); };
+  const boardFor = p => { if(!game.boards.has(p.pid)){ const ws = shuffle(game.words).slice(0, game.size * game.size - (game.free >= 0 ? 1 : 0));
+      if(game.free >= 0) ws.splice(game.free, 0, "무료"); game.boards.set(p.pid, ws); }
+    return {t: "bboard", n: game.n, size: game.size, cells: game.boards.get(p.pid), free: game.free, called: game.called, goal: game.goal}; };
+  const renderWin = () => { $("bg-win").innerHTML = game.wins.map((w, i) => `<div><span>${i + 1}등 ${esc(w.name)}<small>${esc((teams[w.team] || {}).name || "")}</small></span><b>${w.calls}번째 단어에서 빙고</b></div>`).join(""); };
+  const startGame = () => {
+    const ws = words(); if(ws.length < 9) return; gn++; goal = +$("bg-goal").value || 3;
+    const size = sizeOf(ws.length);
+    game = {n: gn, words: ws, size, free: size === 5 ? 12 : -1, goal, called: [], boards: new Map(), wins: []};
+    view(true); $("bg-n").textContent = `${pool} · ${size} × ${size} · 목표 ${goal}줄`; $("bg-now").textContent = "준비"; $("bg-called").innerHTML = ""; renderWin();
+    list().forEach(p => sendTo(p.pid, boardFor(p)));
+  };
+  const draw = () => {
+    if(!game) return; const left = game.words.filter(w => !game.called.includes(w));
+    if(!left.length){ stopAuto(); $("bg-now").textContent = "단어를 모두 뽑았습니다"; return; }
+    const w = left[Math.floor(Math.random() * left.length)]; game.called.unshift(w);
+    $("bg-now").textContent = w; $("bg-now").style.animation = "none"; void $("bg-now").offsetWidth; $("bg-now").style.animation = "";
+    $("bg-n").textContent = `${pool} · 목표 ${game.goal}줄 · ${game.called.length}번째 단어`;
+    $("bg-called").innerHTML = game.called.map(x => `<span>${esc(x)}</span>`).join("");
+    all({t: "bcall", n: game.n, word: w, called: game.called});
+  };
+  const stopAuto = () => { if(auto){ clearInterval(auto); auto = null; } $("bg-auto").textContent = "15초마다 자동 뽑기"; };
+  const onMsg = (topic, buf) => {
+    if(dead) return;
+    const m = parseMsg(buf); if(!m || !okPid(m.pid)) return;
+    const pid = m.pid, p0 = players.get(pid);
+    if(p0) p0.seen = Date.now();
+    if(m.t === "hi"){
+      sendTo(pid, {t: "hello", title: custLabel() || "가인지캠퍼스 팀플레이", teams: teams.map(t => t.name)});
+    } else if(m.t === "join"){
+      const name = clean(m.name).slice(0, 12) || "참가자";
+      const team = Math.min(Math.max(0, Math.floor(+m.team) || 0), teams.length - 1);
+      const p = p0 || {pid};
+      Object.assign(p, {name, team, seen: Date.now()}); players.set(pid, p);
+      sendTo(pid, {t: "joined", name, team: teams[team].name, score: null, vote: true});
+      if(game) sendTo(pid, boardFor(p));
+      renderPlayers();
+    } else if(m.t === "bingo" && p0 && game && m.n === game.n){
+      const b = game.boards.get(pid); if(!b) return;
+      const done = game.wins.findIndex(w => w.pid === pid);
+      if(done >= 0) return sendTo(pid, {t: "bres", n: game.n, ok: true, place: done + 1});
+      const lines = bingoLines(game.size, i => i === game.free || game.called.includes(b[i]));
+      if(lines < game.goal) return sendTo(pid, {t: "bres", n: game.n, ok: false, lines});
+      game.wins.push({pid, name: p0.name, team: p0.team, calls: game.called.length}); renderWin();
+      const place = game.wins.length; sendTo(pid, {t: "bres", n: game.n, ok: true, place});
+      all({t: "bwin", n: game.n, name: p0.name, place});
+      if(place <= 3) addScore(p0.team, 4 - place);
+      if(place === 1){ stopAuto(); $("bg-now").textContent = p0.name + " 빙고!"; }
+    }
+  };
+  const fail = t => { if(!dead) $("bg-url").textContent = t; };
+  const start = async () => {
+    try { await Promise.all([loadJS(LIBS.mqtt), loadJS(LIBS.qr)]); }
+    catch(e){ return fail("연결 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 여십시오."); }
+    if(dead) return;
+    code = newCode(); base = TOPIC + code;
+    relayConnect(c => {
+      if(dead){ c.end(true); return; }
+      cli = c; c.on("message", onMsg); c.subscribe(base + "/up", {qos: 1});
+      const url = location.origin + location.pathname + "#join=" + code;
+      $("bg-url").textContent = url.replace(/^https?:\/\//, ""); $("bg-code").textContent = code;
+      const qr = qrcode(0, "M"); qr.addData(url); qr.make(); $("bg-qr").innerHTML = qr.createSvgTag({cellSize: 6, margin: 2, scalable: true});
+      renderPlayers(); beat = setInterval(renderPlayers, 5000);
+    }, () => fail("중계 서버에 연결하지 못했습니다. 회사 와이파이가 막고 있을 수 있습니다. 노트북을 휴대폰 핫스팟에 연결하고 다시 여십시오."));
+  };
+  $("bg-pools").onclick = e => { const b = e.target.closest("button[data-p]"); if(!b) return; pool = b.dataset.p; renderPools(); };
+  $("bg-go").onclick = startGame; $("bg-draw").onclick = draw;
+  $("bg-auto").onclick = () => { if(auto) return stopAuto(); draw(); auto = setInterval(draw, 15000); $("bg-auto").textContent = "자동 뽑기 멈춤"; };
+  $("bg-end").onclick = () => { stopAuto(); game = null; view(false); all({t: "pidle"}); renderPlayers(); };
+  renderPools(); renderPlayers(); start();
+  cleanup = () => { dead = true; stopAuto(); clearInterval(beat); if(cli){ const c = cli; all({t: "bye", pid: "host00"}); setTimeout(() => c.end(true), 400); } };
+};
+
 /* 참가자 휴대폰 화면: 주소 끝이 #join=코드 이면 이 화면만 보인다 */
 function phoneBoot(code){
   document.body.classList.add("phone"); document.title = "팀플레이 참여";
@@ -2217,9 +2343,19 @@ function phoneBoot(code){
   let pid = ""; try { pid = localStorage.getItem("teamplay-pid") || ""; } catch(e){}
   if(!okPid(pid)){ pid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/[^a-z0-9]/g, "").slice(0, 24); try { localStorage.setItem("teamplay-pid", pid); } catch(e){} }
   const base = TOPIC + code, meKey = "teamplay-me-" + code;
-  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false, tmiN = 0, numN = 0, betN = 0;
+  let cli = null, cur = null, sent = false, ended = false, greeted = false, step = "", poll = null, pollSent = false, tmiN = 0, numN = 0, betN = 0, bg = null;
   const view = (html, s) => { $("ph-main").innerHTML = html; step = s || ""; };
   const up = m => pub(cli, base + "/up", Object.assign({pid}, m));
+  const bgDraw = () => {
+    const ok = i => i === bg.free || bg.marks.has(i), lines = bingoLines(bg.size, ok);
+    view(`<p class="ph-now">${bg.last ? "방금 나온 단어" : "큰 화면에 단어가 나오면 그 칸을 누르십시오"}${bg.last ? `<b>${esc(bg.last)}</b>` : ""}</p>
+      <div class="ph-bingo" id="ph-bg" style="grid-template-columns:repeat(${bg.size},1fr)">${bg.cells.map((w, i) => `<button data-i="${i}" class="${i === bg.free ? "free" : bg.marks.has(i) ? "on" : bg.called.includes(w) ? "called" : ""}">${esc(w)}</button>`).join("")}</div>
+      <p class="ph-msg">${lines}줄 · 목표 ${bg.goal}줄</p>${bg.done ? `<p class="ph-big ok" style="font-size:34px">${bg.done}등 빙고!</p>` : `<button class="ph-btn" id="ph-bgo" ${lines >= bg.goal ? "" : "disabled"}>빙고!</button>`}<p class="ph-sm" id="ph-bmsg"></p><p class="ph-ok" id="ph-bwin" style="font-size:18px"></p>`, "bg");
+    $("ph-bg").onclick = e => { const b = e.target.closest("button[data-i]"); if(!b) return; const i = +b.dataset.i; if(i === bg.free) return;
+      if(bg.marks.has(i)) bg.marks.delete(i); else if(bg.called.includes(bg.cells[i])) bg.marks.add(i); else { $("ph-bmsg").textContent = "아직 나오지 않은 단어입니다."; return; }
+      bgDraw(); };
+    if($("ph-bgo")) $("ph-bgo").onclick = () => { up({t: "bingo", n: bg.n}); $("ph-bmsg").textContent = "확인하고 있습니다"; };
+  };
   const waitMsg = () => view(`<p class="ph-ok">답을 냈습니다</p><p class="ph-msg">정답 공개를 기다리십시오.</p>`);
   const join = (name, team) => { try { sessionStorage.setItem(meKey, JSON.stringify({name, team})); } catch(e){} up({t: "join", name, team}); };
   const answer = v => { if(sent || !cur) return; sent = true; up({t: "ans", qid: cur.qid, v}); waitMsg(); };
@@ -2238,7 +2374,7 @@ function phoneBoot(code){
       $("ph-name").oninput = chk;
       $("ph-join").onclick = () => join($("ph-name").value.trim(), tk);
     } else if(m.t === "joined"){
-      if(step === "q") return;
+      if(step === "q" || step === "bg") return;
       view(`<p class="ph-ok">${esc(m.name)} · ${esc(m.team)}</p><p class="ph-msg">${m.vote ? "들어왔습니다. 큰 화면에서 투표가 시작되면 여기서 고르십시오." : "들어왔습니다. 큰 화면에 문제가 나오면 여기서 답하십시오."}</p>${m.score === null || m.score === undefined ? "" : `<p class="ph-score">${m.score}점</p>`}`, "in");
     } else if(m.t === "q"){
       if(cur && cur.qid === m.qid && (step === "q" || sent)) return;
@@ -2320,6 +2456,17 @@ function phoneBoot(code){
       /* 진행 화면이 받았다 */
     } else if(m.t === "nres"){
       view(`<p class="ph-msg">정답</p><p class="ph-big ok" style="font-size:38px">${esc(m.ans)}</p><p class="ph-ok" style="color:${m.delta > 0 ? "var(--mint)" : m.delta < 0 ? "#ff8a8a" : "var(--g400)"}">${m.delta > 0 ? "+" + m.delta : m.delta}점</p><p class="ph-msg">${[m.bet ? (m.ok ? "건 답이 맞았습니다" : "건 답이 틀렸습니다") : "걸지 않았습니다", m.wrote ? "내 답이 가장 가까웠습니다" : ""].filter(Boolean).join(" · ")}</p>${m.expl ? `<p class="ph-sm">${esc(m.expl)}</p>` : ""}<p class="ph-score">${m.score}점 · ${m.total}명 중 ${m.rank}위</p>`, "res");
+    } else if(m.t === "bboard"){
+      const sameGame = bg && bg.n === m.n;
+      bg = {n: m.n, size: m.size, cells: m.cells || [], free: m.free, goal: m.goal, called: m.called || [], marks: sameGame ? bg.marks : new Set(), done: sameGame ? bg.done : 0};
+      bgDraw();
+    } else if(m.t === "bcall"){
+      if(!bg || bg.n !== m.n) return; bg.called = m.called || []; bg.last = m.word; if(step === "bg") bgDraw();
+    } else if(m.t === "bres"){
+      if(!bg || bg.n !== m.n) return;
+      if(m.ok){ bg.done = m.place; bgDraw(); } else { const e = $("ph-bmsg"); if(e) e.textContent = `아직 ${m.lines}줄입니다. 큰 화면에 나온 단어만 셉니다.`; }
+    } else if(m.t === "bwin"){
+      if(!bg || bg.n !== m.n) return; const e = $("ph-bwin"); if(e) e.textContent = `${m.name} ${m.place}등 빙고!`;
     } else if(m.t === "tmigot"){
       /* 진행 화면이 TMI를 받았다 */
     } else if(m.t === "res" && m.own){
