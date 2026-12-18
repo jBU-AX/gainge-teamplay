@@ -117,6 +117,11 @@ header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1p
 .ri .m{margin-top:auto;font-size:13px;color:var(--g700);padding-top:6px;border-top:1px solid var(--g200)}
 .ri .run{margin-top:6px;background:var(--navy);color:var(--white);font-weight:700;font-size:14px;padding:9px;border-radius:var(--r);text-align:center}
 .ri:hover .run{background:var(--blue)}
+.ri .phn{display:flex;align-items:center;gap:8px;margin:-16px -16px 4px;padding:9px 16px;background:var(--blue);color:var(--white);font-size:13px;font-weight:800;border-radius:var(--r) var(--r) 0 0}
+.ri .phn svg{width:16px;height:16px;flex:none}
+.ri .phn small{font-weight:600;color:var(--sky);font-size:12px;margin-left:auto}
+.ri.ph{border-color:var(--blue)}
+.ri.ph.best{border:2px solid var(--blue)}
 
 /* 게임 진행 화면 */
 .game{position:fixed;inset:0;background:var(--navy);color:var(--white);z-index:100;display:none;flex-direction:column}
@@ -2862,12 +2867,12 @@ document.addEventListener("keydown", e => { if(e.key === "Escape" && $("game").c
 
 let recTab = "전체";
 function renderRec(){
-  $("rec-tabs").innerHTML = REC_KINDS.map(k => `<button class="${k===recTab?"on":""}" onclick="recTab='${k}';renderRec()">${k}</button>`).join("");
+  $("rec-tabs").innerHTML = REC_KINDS.map(k => `<button class="${k===recTab?"on":""}" onclick="recTab='${k}';renderRec()">${k}${k==="휴대폰 참여"?` ${R.filter(r => r.kind===k).length}종`:""}</button>`).join("");
   const list = R.filter(r => recTab === "전체" || r.kind === recTab)
     .map((r, i) => [r, i]).sort((a, b) => (a[0].best || 99) - (b[0].best || 99) || a[1] - b[1]).map(x => x[0]);
   $("rec-grid").innerHTML = list.map(r =>
-    `<button class="ri${r.best?" best":""}${r.orig?" orig":""}" onclick="openGame('${r.id}')">${r.best||r.orig||r.isNew?`<span class="tags">${r.best?`<span class="bdg">베스트 ${r.best}</span>`:""}${r.isNew?`<span class="bdg nw">새 기능</span>`:""}${r.orig?`<span class="org"><i>G</i>가인지 오리지널</span>`:""}</span>`:""}<span class="kind">${r.kind}</span><b>${r.name}</b><p>${r.desc}</p>
-      <div class="m">${r.place} · ${r.mins}분</div><span class="run">바로 실행</span></button>`).join("");
+    `<button class="ri${r.best?" best":""}${r.orig?" orig":""}${r.kind==="휴대폰 참여"?" ph":""}" onclick="openGame('${r.id}')">${r.kind==="휴대폰 참여"?`<span class="phn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>참가자 휴대폰 필요<small>QR 찍고 참여</small></span>`:""}${r.best||r.orig||r.isNew?`<span class="tags">${r.best?`<span class="bdg">베스트 ${r.best}</span>`:""}${r.isNew?`<span class="bdg nw">새 기능</span>`:""}${r.orig?`<span class="org"><i>G</i>가인지 오리지널</span>`:""}</span>`:""}${r.kind==="휴대폰 참여"?"":`<span class="kind">${r.kind}</span>`}<b>${r.name}</b><p>${r.desc}</p>
+      <div class="m">${r.place} · ${r.mins}분</div><span class="run">${r.kind==="휴대폰 참여"?"바로 실행 · 진행 노트북과 휴대폰":"바로 실행"}</span></button>`).join("");
 }
 
 initCust(); renderOcc(); renderGrid(); renderRec(); route();
